@@ -60,6 +60,7 @@
       d.dataset.lang = lang === 'en' ? 'en' : 'pt';
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!s.seen && !reduce && !location.hash) d.classList.add('press');
+      d.classList.add('loading');   // some até o script.js montar a edição: nada pula de lugar enquanto os dados chegam
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,7 +113,7 @@
   </nav>
 
   <!-- Masthead compacto ao rolar -->
-  <div class="mini" id="mini" aria-hidden="true">
+  <div class="mini" id="mini" aria-hidden="true" inert>
     <div class="wrap mini-inner">
       <a href="#capa" class="mini-title" id="miniName">O Jopes</a>
       <span class="mini-links">

@@ -789,7 +789,14 @@ function boot() {
   heliModel.scale.setScalar(1.3);
   /* the real helicopter: a yellow EC135 (assets/models/heli.glb). Its main and tail rotors get their
      own pivots so they still spin; the pilot figures that came with the model were removed. */
-  gltfLoader().loadAsync('assets/models/heli.glb').then(g => {
+  /* helicopter, airliner and train (~1.9 MB) are only decoration: they download after the city is built,
+     so they don't compete with the loading screen. The hand-built stand-ins show until then. */
+  const afterCity = (fn) => {
+    let done = false; const go = () => { if (done) return; done = true; window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 0); };
+    window.addEventListener('city3d:ready', () => setTimeout(go, 400), { once: true });
+    setTimeout(go, 15000);   // the city never reported in (slow device / no WebGL): load them anyway
+  };
+  afterCity(() => gltfLoader().loadAsync('assets/models/heli.glb').then(g => {
     { // the exported model is not upright: pick the orientation where it is flattest (rotor disc horizontal)
       let best = null; for (const [ax, an] of [['x', 0], ['x', Math.PI / 2], ['x', -Math.PI / 2], ['z', Math.PI / 2], ['z', -Math.PI / 2]]) {
         g.scene.rotation.set(0, 0, 0); g.scene.rotation[ax] = an; g.scene.updateMatrixWorld(true);
@@ -804,7 +811,7 @@ function boot() {
     heliModel.clear(); heliModel.add(w); heliModel.scale.setScalar(1);
     heliModel.userData = { rotor, tailRotor, disc: new THREE.Object3D(), rotorAxis: 'z', tailAxis: 'x', rotor0: rotor.rotation.z, tail0: tailRotor.rotation.x };
     if (lastHeli) drawHeli(lastHeli);
-  }).catch(e => console.warn('[heli] modelo não carregou', e));
+  }).catch(e => console.warn('[heli] modelo não carregou', e)));
   const planeModel = buildPlane();
   /* the airliner: a real 737 in Gol colours (assets/models/plane.glb) replaces the simple one once loaded.
      Scale: the biggest thing in the sky — about twice the helicopter's length. */
@@ -812,12 +819,12 @@ function boot() {
   // its own, bigger drawing box: a 737 dwarfs everything else in town
   const PLANE_BOX = { x: -320, y: -260, w: 640, h: 440 };
   const planeCanvases = new Map();
-  gltfLoader().loadAsync(PLANE.file).then(g => {
+  afterCity(() => gltfLoader().loadAsync(PLANE.file).then(g => {
     const w = normalizeGLB(g.scene, 'plane', { length: PLANE.length, rotY: PLANE.rotY, env: 1.2 });
     w.position.y = PLANE.alt;
     planeModel.clear(); planeModel.add(w);
     planeCanvases.forEach((flip, cv) => drawPlane(cv, flip));
-  }).catch(e => console.warn('[plane] modelo não carregou', e));
+  }).catch(e => console.warn('[plane] modelo não carregou', e)));
 
   // vb = the screen box the model is drawn in (css px, origin = the vehicle's ground point)
   const CAR_BOX = { x: -130, y: -95, w: 260, h: 170 };
@@ -1049,12 +1056,12 @@ function boot() {
      Each car ~2x a car's length; the underframe/platform props that came with the model are hidden. */
   const TRAIN = { file: 'assets/models/train.glb', length: 130, deck: 71,
     hide: '^(Cubo00[1-35689]_0|Cubo01[02356]_0|Cilindro_0|corte_porta_0|Plano_0|Plano001_0)$' };
-  gltfLoader().loadAsync(TRAIN.file).then(g => {
+  afterCity(() => gltfLoader().loadAsync(TRAIN.file).then(g => {
     const w = normalizeGLB(g.scene, 'train', { length: TRAIN.length, rotY: window.TRAIN_ROTY ?? Math.PI / 2, hide: TRAIN.hide, env: 1.2 });
     w.position.y = TRAIN.deck;
     for (const m of [trainModels.cab, trainModels.mid]) { m.userData.body = null; m.clear(); m.add(m === trainModels.cab ? w : w.clone(true)); }
     window.dispatchEvent(new Event('train:model'));
-  }).catch(e => console.warn('[train] modelo não carregou', e));
+  }).catch(e => console.warn('[train] modelo não carregou', e)));
   function drawTrain(o) {
     const m = o.cab ? trainModels.cab : trainModels.mid;
     // the front car's cab faces the direction of travel, the rear one faces backwards

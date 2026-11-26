@@ -1,0 +1,6 @@
+# Arquivos de trabalho que não devem ir para o site publicado
+.claude/
+.agents/
+skills-lock.json
+README.md
+serve.ps1

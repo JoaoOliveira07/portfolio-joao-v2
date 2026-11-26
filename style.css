@@ -7,7 +7,7 @@
   --paper-2: #e7dfcd;
   --ink: #1b1814;
   --ink-2: #4a443b;
-  --ink-3: #847b6c;
+  --ink-3: #6b6355;   /* contraste 5:1 sobre o papel (WCAG AA para texto pequeno) */
   --red: #b8321f;
   --up: #2f7d4a;
   --river: #2f5d73;
@@ -115,6 +115,9 @@ img { display: block; max-width: 100%; }
 .more-link { font-family: var(--mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--red); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
 .more-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 code { font-family: var(--mono); font-size: .85em; background: var(--paper-2); padding: 1px 5px; }
+
+/* enquanto os dados não chegam, a edição fica invisível (sem deslocamento de layout quando ela é montada) */
+.loading main, .loading .colophon { visibility: hidden; }
 
 /* imagens "impressas" */
 .print-img { position: relative; overflow: hidden; background: var(--paper-2); }

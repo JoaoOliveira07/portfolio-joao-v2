@@ -36,7 +36,13 @@ const locale = () => (LANG === 'en' ? 'en-US' : 'pt-BR');
 const num = (n, d = 1) => n.toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d });
 const press = (p) => C().press[p.slug] || { kicker: p.type === 'personal' ? t('reader.personal') : 'Tech', headline: p.title };
 // imagem principal: infográfico > foto
-const img = (p, alt) => (p.diagram ? diagram(p) : `<div class="print-img"><img src="${esc(p.image)}" alt="${esc(alt || p.title)}" loading="lazy"></div>`);
+// largura × altura reais de cada foto: o navegador reserva o espaço antes de a imagem chegar (sem pulo de layout)
+const IMG_SIZE = { 'img/rpg-preview.webp': [1240, 700], 'img/commitclock.jpg': [720, 450], 'img/finance-dashboard.jpg': [720, 720], 'img/kira-semi-joias.jpg': [720, 720] };
+const img = (p, alt) => {
+  if (p.diagram) return diagram(p);
+  const wh = IMG_SIZE[p.image];
+  return `<div class="print-img"><img src="${esc(p.image)}"${wh ? ` width="${wh[0]}" height="${wh[1]}"` : ''} alt="${esc(alt || p.title)}" loading="lazy" decoding="async"></div>`;
+};
 
 const diagram = (p) => window.renderDiagram(p, { L, t, esc });
 const store = {
@@ -69,12 +75,14 @@ Promise.all(['data/edicao.json', 'data/profissionais.json', 'data/entrevista.jso
     RAW = { ...edicao, projects: [...profissionais, ...edicao.personal], interview: entrevista };
     initUI();
     render();
+    root.classList.remove('loading');
     routeFromHash();
     fetchLive();
     countVisit();
   })
   .catch((err) => {
     console.error(err);
+    root.classList.remove('loading');
     $('main').innerHTML = '<p style="padding:60px 0;font-style:italic">A rotativa emperrou: não foi possível carregar os dados. Abra o site por um servidor local (veja o serve.ps1).</p>';
   });
 
@@ -397,7 +405,9 @@ function buildInterview() {
 
 /* ---------- carreira: o pregão da JPO3 ---------- */
 function buildCareer() {
+  // a projeção do Sênior fica só no gráfico (como "projeção de analistas"), não na lista de cargos reais
   $('#positions').innerHTML = CAREER.map((pos, i) => {
+    if (pos.locked) return '';
     const delta = Math.round(((pos.close - IPO) / IPO) * 100);
     return `<li class="pos${pos.locked ? ' locked' : ''}" data-i="${i}">
       <div class="pos-meta"><span class="kicker">${esc(pos.period)}</span><span class="pos-level">JPO3 ${num(pos.close)} pts · ${i ? t('career.since', { p: delta }).replace('▲ ', '') : t('career.opening')}</span></div>
@@ -635,7 +645,7 @@ function buildAds() {
   const cvs = LANG === 'en' ? ['cv/cv-en.pdf', 'cv/cv-pt.pdf'] : ['cv/cv-pt.pdf', 'cv/cv-en.pdf'];
   const cv = `<div class="ad"><h3>${ch}</h3>${ct}<a class="contact" href="${cvs[0]}" target="_blank" rel="noopener">${c1}</a><a class="contact" href="${cvs[1]}" target="_blank" rel="noopener">${c2}</a></div>`;
   const puzzleAd = `<div class="ad"><h3>${LANG === 'en' ? 'Bored?' : 'Entediado?'}</h3>${LANG === 'en' ? 'There is a crossword on the Puzzles page. Every answer comes with a story.' : 'Tem palavra cruzada na página de Passatempos. Cada resposta vem com uma história.'}<a class="contact" href="#passatempos">${LANG === 'en' ? 'Go to Puzzles →' : 'Ir para Passatempos →'}</a></div>`;
-  const order = [big, skillAds[0], secretAds[0], secretAds[3], skillAds[1], game, secretAds[4], skillAds[2], puzzleAd, secretAds[1], cv, skillAds[3], secretAds[2], secretAds[5]];
+  const order = [big, skillAds[0], secretAds[0], skillAds[1], game, skillAds[2], puzzleAd, secretAds[1], cv, skillAds[3]];
   $('#ads').innerHTML = order.filter(Boolean).join('');
 }
 
@@ -878,7 +888,11 @@ function initUI() {
 
   // masthead compacto + seção ativa
   const mini = $('#mini');
-  new IntersectionObserver(([en]) => mini.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#sections'));
+  // escondido = fora do Tab e do leitor de tela (inert); visível = navegável
+  new IntersectionObserver(([en]) => {
+    const show = !en.isIntersecting && en.boundingClientRect.top < 0;
+    mini.classList.toggle('show', show); mini.inert = !show; mini.setAttribute('aria-hidden', String(!show));
+  }).observe($('#sections'));
   const miniLinks = $$('.mini-links a');
   const secIO = new IntersectionObserver((ens) => ens.forEach((en) => {
     if (en.isIntersecting) miniLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${en.target.id}`));

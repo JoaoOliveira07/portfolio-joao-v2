@@ -103,10 +103,10 @@ window.COPY = {
       ['INFO', 'jopes.exe', 'novo jogador entrou na cidade · garagem aberta'],
       ['DEBUG', 'commitclock', 'cartão ponto lido pelo Groq Vision · 8 marcações'],
       ['INFO', 'ecommerce-api', 'login com passkey · sem senha, sem fricção'],
-      ['WARN', 'joao.cafe', 'consumo anual em ~847 xícaras · reabastecer'],
+      ['WARN', 'cache', 'hit ratio 98% · os outros 2% estão sob investigação'],
       ['INFO', 'terraform', 'apply concluído · 0 to destroy'],
       ['INFO', 'jopes.exe', 'missão concluída: Tech Stack · +60 XP'],
-      ['ERROR', 'git', 'último commit: "fix: finally" · status: resolvido (dessa vez)'],
+      ['ERROR', 'deploy', 'sexta, 17h58 · deploy bloqueado pelo bom senso'],
       ['INFO', 'shedlock', 'job noturno executado uma única vez · como deve ser'],
     ],
     press: {
@@ -157,10 +157,6 @@ window.COPY = {
     secrets: [
       ['Estudando agora', 'Designing Data-Intensive Applications (DDIA)'],
       ['Próximo objetivo', 'Kafka internals + stream processing'],
-      ['Café consumido em 2026', '~847 xícaras'],
-      ['Abas abertas agora', '47'],
-      ['Última mensagem de commit', '"fix: finally"'],
-      ['Debug preferido', 'console.log e oração'],
     ],
     letterTitles: {
       'Alessandro Elias': 'Evoluiu rápido de assistente de TI a desenvolvedor',
@@ -182,7 +178,7 @@ window.COPY = {
       { a: 'DOCKER', clue: 'Ferramenta que empacota a aplicação e suas dependências em contêineres', why: 'Os serviços rodam em contêineres na AWS (ECS Fargate). O que roda na minha máquina é o mesmo que roda em produção, e os testes sobem bancos reais com Testcontainers.', link: 'api-sync' },
       { a: 'OFFLINE', clue: 'Modo em que o app de vendas continua funcionando sem internet', why: 'Banco SQLite (Drift) no celular e sincronização em segundo plano: o representante tira pedidos sem sinal e tudo sobe quando a rede volta.', link: 'app-vendas' },
       { a: 'SPRING', clue: 'Framework Java por trás de quase todos os backends desta edição', why: 'Spring Boot está no backend de e-commerce, na integração com o ERP, na API de sincronização e no finance-dashboard. É a ferramenta que eu mais uso no dia a dia.', link: 'backend-ecommerce' },
-      { a: 'CAFE', clue: 'Combustível oficial da redação', why: 'Cerca de 847 xícaras em 2026, segundo o último levantamento (nada científico) da redação.' },
+      { a: 'CAFE', clue: 'Combustível oficial da redação', why: 'É o que mantém a redação de pé. Repare na foto de quem escreve: tem uma xícara ao lado.' },
     ],
   },
 
@@ -285,10 +281,10 @@ window.COPY = {
       ['INFO', 'jopes.exe', 'new player entered the city · garage open'],
       ['DEBUG', 'commitclock', 'time card read by Groq Vision · 8 punches'],
       ['INFO', 'ecommerce-api', 'passkey login · no password, no friction'],
-      ['WARN', 'joao.coffee', 'yearly intake at ~847 cups · refill'],
+      ['WARN', 'cache', 'hit ratio 98% · the other 2% are under investigation'],
       ['INFO', 'terraform', 'apply complete · 0 to destroy'],
       ['INFO', 'jopes.exe', 'quest complete: Tech Stack · +60 XP'],
-      ['ERROR', 'git', 'last commit: "fix: finally" · status: resolved (this time)'],
+      ['ERROR', 'deploy', 'friday, 5:58 pm · deploy blocked by common sense'],
       ['INFO', 'shedlock', 'nightly job ran exactly once · as it should'],
     ],
     press: {
@@ -339,10 +335,6 @@ window.COPY = {
     secrets: [
       ['Currently reading', 'Designing Data-Intensive Applications (DDIA)'],
       ['Next goal', 'Kafka internals + stream processing'],
-      ['Coffee in 2026', '~847 cups'],
-      ['Tabs open right now', '47'],
-      ['Last commit message', '"fix: finally"'],
-      ['Favorite debugger', 'console.log and prayer'],
     ],
     letterTitles: {
       'Alessandro Elias': 'He grew quickly from IT assistant to developer',
@@ -363,7 +355,7 @@ window.COPY = {
       { a: 'DOCKER', clue: 'Tool that packages an app and its dependencies into containers', why: 'The services run in containers on AWS (ECS Fargate). What runs on my machine is what runs in production, and tests spin up real databases with Testcontainers.', link: 'api-sync' },
       { a: 'OFFLINE', clue: 'Mode in which the sales app keeps working with no internet', why: 'A SQLite database (Drift) on the phone plus background sync: reps take orders with no signal and everything uploads when the network returns.', link: 'app-vendas' },
       { a: 'SPRING', clue: 'Java framework behind almost every backend in this issue', why: 'Spring Boot powers the e-commerce backend, the ERP integration, the sync API and the finance dashboard. It is the tool I use most every day.', link: 'backend-ecommerce' },
-      { a: 'COFFEE', clue: 'The newsroom\'s official fuel', why: 'About 847 cups in 2026, according to the newsroom\'s latest (very unscientific) count.' },
+      { a: 'COFFEE', clue: 'The newsroom\'s official fuel', why: 'It keeps the newsroom running. Look at the author\'s photo: there is a cup right beside him.' },
     ],
   },
 };

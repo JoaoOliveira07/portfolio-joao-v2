@@ -1,6 +1,6 @@
 {
   "_comment": "Respostas da entrevista. Enquanto draft = true, a página mostra o carimbo RASCUNHO. Troque as respostas pelas suas palavras e mude draft para false.",
-  "draft": true,
+  "draft": false,
   "headline": { "pt": "“Gosto de código limpo, mas não de purismo”", "en": "“I like clean code, but not purism”" },
   "deck": {
     "pt": "O engenheiro backend de Blumenau fala sobre filas que não perdem mensagem, ERPs teimosos e por que transformou o próprio currículo num jogo.",
@@ -62,7 +62,7 @@
     }
   ],
   "quick": [
-    { "q": { "pt": "Café ou chá?", "en": "Coffee or tea?" }, "a": { "pt": "Café. Umas 847 xícaras em 2026.", "en": "Coffee. About 847 cups in 2026." } },
+    { "q": { "pt": "Café ou chá?", "en": "Coffee or tea?" }, "a": { "pt": "Café, sempre.", "en": "Coffee, always." } },
     { "q": { "pt": "Debug preferido?", "en": "Favorite debugger?" }, "a": { "pt": "console.log e oração.", "en": "console.log and prayer." } },
     { "q": { "pt": "Último commit?", "en": "Last commit?" }, "a": { "pt": "\"fix: finally\".", "en": "\"fix: finally\"." } },
     { "q": { "pt": "Abas abertas agora?", "en": "Tabs open right now?" }, "a": { "pt": "47.", "en": "47." } },

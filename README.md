@@ -64,3 +64,13 @@ O `vercel.json` marca o site como estático (sem build) e redireciona os endere�
 Se o endereço mudar, atualize `og:url`, `og:image` e `canonical` no `index.html` e o link em `tools/cv.html`.
 
 O contador de visitas usa o serviço gratuito [abacus.jasoncameron.dev](https://abacus.jasoncameron.dev) (sem dados pessoais).
+
+## Skills para agentes de IA
+
+Em `.claude/skills/` (lista e versões em `skills-lock.json`; o `.vercelignore` impede que vão para o site):
+
+- `web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `seo`, `best-practices` (addyosmani/web-quality-skills)
+- `web-design-guidelines` (vercel-labs/agent-skills)
+- `threejs-*` (cloudai-x/threejs-skills) e `three-js` (noklip-io/agent-skills), para o JOPES.EXE
+
+Atualizar: `npx skills update`

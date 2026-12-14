@@ -37,8 +37,10 @@ body { background: #0b1020; color: #fff; overflow: hidden; touch-action: none;
 .bld { position: relative; flex: 0 0 auto; margin-right: 6px; background: #121a33;
   background-image: linear-gradient(90deg, transparent 0 30%, rgba(255,214,140,.0) 30% 100%); }
 .front .bld { background: #0c1226; }
-.bld i { position: absolute; width: 5px; height: 7px; background: #ffd27a; opacity: .0;
-  animation: lamp 5s steps(1) infinite; }
+.bld { contain: layout paint; }
+.bld i { position: absolute; width: 5px; height: 7px; background: #ffd27a; opacity: .75; }
+.bld i.f { animation: lamp 5s steps(1) infinite; will-change: opacity; }
+.bld i.o { opacity: .12; }
 @keyframes lamp { 0%, 60% { opacity: .85; } 61%, 100% { opacity: .15; } }
 
 /* rua com carro */
@@ -72,7 +74,8 @@ body { background: #0b1020; color: #fff; overflow: hidden; touch-action: none;
 .bar { height: 10px; border-radius: 10px; background: rgba(255,255,255,.15); overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,.4); }
 .bar > div { height: 100%; width: 0%; border-radius: 10px; background: linear-gradient(90deg, #3aa0ff, #8be0ff);
   transition: width .3s ease; box-shadow: 0 0 14px #5cc0ff; }
-.stage { margin-top: .7em; font-size: 15px; color: #e8eefc; min-height: 1.4em; }
+.stage { margin-top: .7em; font-size: 15px; color: #e8eefc; min-height: 1.4em; display: flex; justify-content: space-between; gap: 1em; }
+.pct { font-variant-numeric: tabular-nums; color: #8be0ff; font-weight: 700; }
 .tip { margin-top: 1.4em; font-size: 14px; color: rgba(255,255,255,.75); min-height: 2.6em; transition: opacity .4s; }
 .tip b { color: #ffd27a; }
 #go { margin-top: 1.4em; display: none; padding: 14px 34px; font-size: 18px; font-weight: 800; letter-spacing: .08em;
@@ -103,7 +106,7 @@ body { background: #0b1020; color: #fff; overflow: hidden; touch-action: none;
     <h1>CIDADE PORTFÓLIO</h1>
     <h2>João Paulo Oliveira · Backend Engineer</h2>
     <div class="bar"><div id="fill"></div></div>
-    <div class="stage" id="stage">Preparando…</div>
+    <div class="stage"><span id="stage">Preparando…</span><span class="pct" id="pct">0%</span></div>
     <button id="go">ENTRAR NA CIDADE ▸</button>
     <div class="tip" id="tip"></div>
   </div>
@@ -112,7 +115,7 @@ body { background: #0b1020; color: #fff; overflow: hidden; touch-action: none;
 
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":58489388,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":58492060,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -127,7 +130,11 @@ const engine = new Engine(GODOT_CONFIG);
         const w = 40 + rnd() * 70, h = hmin + rnd() * (hmax - hmin);
         let wins = '';
         for (let y = 10; y < h - 12; y += 16) for (let x = 7; x < w - 9; x += 12)
-          if (rnd() < .45) wins += `<i style="left:${x}px;top:${y}px;animation-delay:${(-rnd() * 5).toFixed(2)}s;animation-duration:${(4 + rnd() * 6).toFixed(1)}s"></i>`;
+          if (rnd() < .45) {
+            const r = rnd();
+            const cls = r < .1 ? 'f' : (r < .45 ? 'o' : '');
+            wins += `<i class="${cls}" style="left:${x}px;top:${y}px${cls === 'f' ? `;animation-delay:${(-rnd() * 5).toFixed(2)}s` : ''}"></i>`;
+          }
         html += `<div class="bld" style="width:${w | 0}px;height:${h | 0}%">${wins}</div>`;
       }
     }
@@ -158,7 +165,8 @@ const engine = new Engine(GODOT_CONFIG);
   // progresso: 0–70% download, 70–100% montagem/aquecimento (avisado pelo jogo)
   let shown = 0, target = 0;
   function setPct(p) { target = Math.max(target, Math.min(100, p)); }
-  (function tick() { shown += (target - shown) * 0.12; fill.style.width = shown.toFixed(1) + '%'; requestAnimationFrame(tick); })();
+  const pctEl = document.getElementById('pct');
+  (function tick() { shown += (target - shown) * 0.12; fill.style.width = shown.toFixed(1) + '%'; pctEl.textContent = Math.round(shown) + '%'; requestAnimationFrame(tick); })();
 
   // chamadas do jogo (JavaScriptBridge)
   window.p3dStage = function (text, pct) { stage.textContent = text; setPct(70 + pct * 30); };

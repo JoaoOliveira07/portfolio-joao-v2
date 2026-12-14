@@ -5,7 +5,7 @@
           data/edicao.json (perfil, carreira, skills, cartas e projetos pessoais)
    Textos de jornal: i18n.js
    ========================================================= */
-const GAME_URL = 'rpg/';
+const GAME_URL = 'cidade/';   // jogo antigo (SVG/three.js) continua em rpg/
 const GH_USER = 'JoaoOliveira07';
 const LEAD = 'integracao-erp';
 const ROW3 = ['backend-ecommerce', 'app-vendas', 'commitclock'];
@@ -37,7 +37,7 @@ const num = (n, d = 1) => n.toLocaleString(locale(), { minimumFractionDigits: d,
 const press = (p) => C().press[p.slug] || { kicker: p.type === 'personal' ? t('reader.personal') : 'Tech', headline: p.title };
 // imagem principal: infográfico > foto
 // largura × altura reais de cada foto: o navegador reserva o espaço antes de a imagem chegar (sem pulo de layout)
-const IMG_SIZE = { 'img/rpg-preview.webp': [1240, 700], 'img/commitclock.jpg': [720, 450], 'img/finance-dashboard.jpg': [720, 720], 'img/kira-semi-joias.jpg': [720, 720] };
+const IMG_SIZE = { 'img/rpg-preview.webp': [1240, 700], 'img/cidade-preview.webp': [1200, 750], 'img/commitclock.jpg': [720, 450], 'img/finance-dashboard.jpg': [720, 720], 'img/kira-semi-joias.jpg': [720, 720] };
 const img = (p, alt) => {
   if (p.diagram) return diagram(p);
   const wh = IMG_SIZE[p.image];
@@ -97,8 +97,8 @@ function localize() {
     image: p.img || `img/${p.slug}.jpg`, diagram: p.diagram,
   }));
   PROJECTS.push({
-    slug: 'jopes-exe', ...g, year: 2026, type: 'personal', image: 'img/rpg-preview.webp',
-    techStack: ['JavaScript', 'SVG', 'three.js', 'GLTF', 'Web Audio', 'Next.js (API)', 'Prisma + Neon'],
+    slug: 'jopes-exe', ...g, year: 2026, type: 'personal', image: 'img/cidade-preview.webp',
+    techStack: ['Godot 4', 'GDScript', 'WebAssembly', 'WebGL 2', 'Jolt Physics', 'GLTF', 'Poly Haven (CC0)'],
     challenges: [], technicalDecisions: [],
   });
   const { company, positions } = RAW.experience;

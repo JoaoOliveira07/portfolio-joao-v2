@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>João Paulo Oliveira · Backend e Flutter</title>
-<meta name="claude:search" content="Portfólio animado de um engenheiro backend e Flutter. Abre com uma simulação interativa de um pedido feito sem sinal que sincroniza quando a conexão volta, depois demonstrações que ensinam motor de preço com Strategy, lock de job agendado, CDC contra BULK e testes com relógio controlado. Também traz números reais do git, projetos, carreira, recomendações e um jogo 3D.">
+<title>João Paulo Oliveira · JOPES.EXE</title>
+<meta name="claude:search" content="Portfólio de um engenheiro backend e Flutter montado como a tela de um jogo pixel art. O personagem dele fica num cenário com céu e cidade, uma caixa de diálogo de RPG faz a apresentação e o diário de missões traz demonstrações interativas de pedido offline, motor de preço, lock de job, CDC contra BULK e teste com relógio. Também tem ficha do personagem com commits reais, inventário de projetos e recomendações de colegas.">
 <meta name="description" content="João Paulo Oliveira, engenheiro backend (Java, Spring Boot, AWS) e Flutter offline-first em Blumenau, SC.">
-<meta name="theme-color" content="#0b0e14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230b0e14%27/%3E%3Ccircle cx=%2712%27 cy=%2716%27 r=%275%27 fill=%27%233ee6a8%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%275%27 fill=%27%234cc2ff%27 fill-opacity=%27.85%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#9fd3f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 8 8%27 shape-rendering=%27crispEdges%27%3E%3Crect width=%278%27 height=%278%27 fill=%27%231b1d2a%27/%3E%3Crect x=%272%27 y=%272%27 width=%274%27 height=%274%27 fill=%27%23ffd43b%27/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/og.png">
   <!-- Prévia ao compartilhar (LinkedIn, WhatsApp, X...). Endereço do site: www.jopes.com.br (troque aqui se o domínio mudar). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="O Jopes">
   <meta property="og:title" content="João Paulo Oliveira, backend e Flutter">
-  <meta property="og:description" content="Backend em Java, Spring Boot e AWS, e apps Flutter offline-first. Demonstrações interativas, projetos em produção e um jogo 3D do currículo.">
+  <meta property="og:description" content="Backend em Java, Spring Boot e AWS, e apps Flutter offline-first, num portfólio em forma de jogo: missões interativas, projetos e uma cidade 3D.">
   <meta property="og:url" content="https://www.jopes.com.br/">
   <meta property="og:image" content="https://www.jopes.com.br/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
     "@type": "ProfilePage",
     "inLanguage": "pt-BR",
     "url": "https://www.jopes.com.br/",
-    "name": "João Paulo Oliveira · Backend e Flutter",
+    "name": "João Paulo Oliveira · JOPES.EXE",
     "mainEntity": {
       "@type": "Person",
       "name": "João Paulo Oliveira",
@@ -47,444 +47,376 @@
   </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0e14;--s1:#11151e;--s2:#171d29;--line:#222a39;--ink:#e6ebf2;--mute:#8d97a8;--dim:#5c6577;--back:#3ee6a8;--flut:#4cc2ff;--hot:#ff7a59;--ease:cubic-bezier(.23,1,.32,1)}
+:root{color-scheme:light;--ink:#1b1d2a;--ink2:#4a4f63;--paper:#fffdf7;--bg:#eef6fb;--sky1:#7cc4f0;--sky2:#cdeafb;--yel:#ffd43b;--grn:#37b24d;--blu:#228be6;--red:#f0543c;--line:#1b1d2a;--px:'Pixelify Sans','Courier New',monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.08}
-h2{font-size:clamp(28px,3.2vw,42px);font-weight:600}
-.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.b{color:var(--back)}.f{color:var(--flut)}.h{color:var(--hot)}
-.lead{color:var(--mute);font-size:17px;max-width:600px;margin:14px 0 0}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--s2);border:1px solid var(--line);color:var(--mute)}
-.tag i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.sec{padding:clamp(80px,10vw,130px) 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px Inter,sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .16s var(--ease),background .2s,border-color .2s,color .2s}
-.btn:active{transform:scale(.97)}
-.btn.p{background:var(--back);color:#04130d}.btn.p:hover{background:#6ff0c1}
-.btn.g{background:transparent;border-color:var(--line);color:var(--ink)}.btn.g:hover{border-color:#3a4458;background:var(--s1)}
-:focus-visible{outline:2px solid var(--flut);outline-offset:3px;border-radius:8px}
-::selection{background:var(--back);color:#000}
-.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,-20%),#3ee6a80d,transparent 60%)}
-main,header,footer{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--px);font-weight:700;margin:0;line-height:1.1;letter-spacing:.01em}
+h2{font-size:clamp(28px,3.2vw,40px)}
+.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.box{background:var(--paper);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;font:700 17px var(--px);color:var(--ink);background:var(--yel);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--line)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--line)}
+.btn.w{background:var(--paper)}
+.sec{padding:clamp(64px,8vw,100px) 0}
+.kick{font:700 15px var(--px);color:var(--blu);display:block;margin-bottom:10px}
+.sub{color:var(--ink2);max-width:600px;margin:12px 0 0}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+::selection{background:var(--yel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="glow" id="glow" aria-hidden="true"></div>
 
 <style>
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:2px;padding:5px;border:1px solid #ffffff12;border-radius:999px;background:#0e121acc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:14px;max-width:calc(100% - 24px)}
-.nav a{padding:8px 13px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s;white-space:nowrap}
-.nav a:hover,.nav a.on{color:var(--ink);background:#ffffff0d}
-.nav .logo{font-family:Sora,Inter,sans-serif;font-weight:700;color:var(--ink);display:flex;gap:6px;align-items:center}
-.nav .logo span{width:8px;height:8px;border-radius:50%;background:var(--back);box-shadow:10px 0 0 var(--flut);margin-right:12px}
-.nav .cta{background:var(--ink);color:#0b0e14;font-weight:600}.nav .cta:hover{background:#fff;color:#000}
-@media(max-width:820px){.nav .opt{display:none}}
+.scene{position:relative;height:min(100svh,860px);min-height:620px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 70%);cursor:crosshair;isolation:isolate}
+.top{position:absolute;top:18px;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font:700 22px var(--px);text-decoration:none;background:var(--ink);color:var(--yel);padding:4px 12px;box-shadow:4px 4px 0 #0003}
+.menu{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.menu a{font:700 15px var(--px);text-decoration:none;padding:6px 12px;background:#ffffffb3;border:2px solid var(--ink)}
+.menu a:hover{background:var(--yel)}
+@media(max-width:720px){.menu .o{display:none}}
+.cloud{position:absolute;height:22px;background:#fff;box-shadow:16px -14px 0 -2px #fff,40px -8px 0 0 #fff,-14px 4px 0 -6px #fff;animation:drift linear infinite;opacity:.95}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 200px))}}
+.sun{position:absolute;top:12%;right:12%;width:64px;height:64px;background:var(--yel);box-shadow:0 0 0 8px #ffd43b55,0 0 0 16px #ffd43b22}
+.city{position:absolute;left:0;right:0;bottom:96px;height:46%;z-index:1}
+.ground{position:absolute;left:0;right:0;bottom:0;height:100px;background:linear-gradient(#5fbf4a 0 14px,#3f9b37 14px 20px,#8a5a34 20px 26px,#a7703f 26px);z-index:2}
+.ground::before{content:"";position:absolute;inset:26px 0 0;background:repeating-linear-gradient(90deg,transparent 0 26px,#0000000f 26px 30px)}
+.hero-ui{position:absolute;z-index:5;left:0;right:0;top:clamp(84px,14vh,130px)}
+.dlg{position:relative;max-width:620px;padding:26px 26px 20px;background:var(--paper)}
+.dlg .name{position:absolute;top:-17px;left:18px;font:700 16px var(--px);background:var(--ink);color:var(--yel);padding:3px 12px}
+.dlg h1{font-size:clamp(26px,3vw,38px)}
+.dlg p{margin:12px 0 0;font-size:17px;min-height:4.8em}
+.caret{display:inline-block;width:10px;height:18px;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.opts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px}
+.opts a{display:flex;gap:10px;align-items:center;font:700 18px var(--px);text-decoration:none;padding:6px 8px;min-height:44px}
+.opts a::before{content:"▶";visibility:hidden;color:var(--red)}
+.opts a:hover::before,.opts a:focus-visible::before,.opts a.sel::before{visibility:visible}
+.opts a:hover,.opts a.sel{background:#ffd43b55}
+.hint{position:absolute;z-index:5;bottom:112px;left:50%;transform:translateX(-50%);font:700 14px var(--px);color:#fff;text-shadow:2px 2px 0 var(--ink);white-space:nowrap;animation:blink 1.6s steps(1) infinite}
+.hero-dude{position:absolute;z-index:4;bottom:88px;left:0;width:144px;height:144px;pointer-events:none;will-change:transform}
+.hero-dude img{width:100%;height:100%;image-rendering:pixelated}
+.hero-dude .sh{position:absolute;left:46px;right:46px;bottom:8px;height:8px;background:#00000030}
+.bub{position:absolute;bottom:136px;left:50%;transform:translateX(-50%) scale(.8);opacity:0;white-space:nowrap;font:700 15px var(--px);background:var(--paper);border:3px solid var(--ink);padding:4px 10px;transition:opacity .15s,transform .15s}
+.bub.on{opacity:1;transform:translateX(-50%) scale(1)}
+@media(max-width:720px){.dlg{padding:22px 18px 14px}.dlg p{font-size:16px;min-height:6.4em}.hero-dude{width:112px;height:112px}.hint{display:none}}
 </style>
-<nav class="nav" aria-label="Seções">
-  <a class="logo" href="#topo"><span></span>JOPES</a>
-  <a class="opt" href="#backend">Backend</a>
-  <a class="opt" href="#flutter">Flutter</a>
-  <a class="opt" href="#projetos">Projetos</a>
-  <a class="opt" href="#carreira">Carreira</a>
-  <a href="cidade/">Jogar</a>
-  <a class="cta" href="#contato">Contato</a>
-</nav>
-
-<header id="topo">
-<style>
-.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 60px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(32px,3.5vw,52px);font-weight:600;margin-top:18px}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .ln>span{display:inline-block}
-.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.me{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--mute);font-size:14px}
-.me img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--s2)}
-.demo{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 30px 80px -30px #000}
-.demo-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
-.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:500 13px Inter;color:var(--ink);background:none;border:0;padding:6px 0;min-height:44px}
-.sw b{width:40px;height:24px;border-radius:999px;background:var(--back);position:relative;transition:background .25s}
-.sw b::after{content:"";position:absolute;top:3px;left:19px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .25s var(--ease)}
-.sw[aria-checked=false] b{background:#3a4253}.sw[aria-checked=false] b::after{left:3px}
-.pipe{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 16px;align-items:center}
-.pipe::before{content:"";position:absolute;left:12%;right:12%;top:50%;height:2px;background:repeating-linear-gradient(90deg,#2b3446 0 8px,transparent 8px 14px)}
-.pipe.off .seg0{opacity:1}
-.seg0{position:absolute;left:12%;width:26%;top:calc(50% - 1px);height:2px;background:var(--hot);opacity:0;transition:opacity .3s}
-.node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:12px;color:var(--mute)}
-.node .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--ink);transition:border-color .3s,box-shadow .3s}
-.node.hit .ic{border-color:var(--back);box-shadow:0 0 0 6px #3ee6a81a}
-.node.ph .ic{width:52px;height:84px;border-radius:14px;border-color:#2e3a50}
-.node.ph.hit .ic{border-color:var(--flut);box-shadow:0 0 0 6px #4cc2ff1a}
-.q{position:absolute;top:-8px;right:calc(50% - 40px);min-width:22px;height:22px;border-radius:999px;background:var(--hot);color:#1a0a05;font:600 12px Inter;display:grid;place-items:center;padding:0 6px;transform:scale(0);transition:transform .25s var(--ease)}
-.q.on{transform:scale(1)}
-.pk{position:absolute;z-index:2;top:calc(50% - 6px);left:0;width:12px;height:12px;border-radius:50%;background:var(--flut);box-shadow:0 0 14px var(--flut);pointer-events:none}
-.pk.b2{background:var(--back);box-shadow:0 0 14px var(--back)}
-.nosig{position:absolute;left:21%;top:calc(50% - 26px);font-size:11px;color:var(--hot);opacity:0;transition:opacity .3s}
-.pipe.off .nosig{opacity:1}
-.log{background:#080a0f;border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:148px;overflow:hidden;font:12.5px/1.75 'JetBrains Mono',monospace;color:#aab3c2;display:flex;flex-direction:column;justify-content:flex-end}
-.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:lin .35s var(--ease)}
-@keyframes lin{from{opacity:0;transform:translateY(6px)}}
-.log .ok{color:var(--back)}.log .wa{color:var(--hot)}.log .in{color:var(--flut)}
-.demo-act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
-.demo-act small{color:var(--dim);font-size:12px;margin-left:auto}
-.dude{position:absolute;bottom:calc(100% - 12px);right:150px;width:120px;height:120px;background:none;border:0;padding:0;cursor:pointer;z-index:3;filter:drop-shadow(0 10px 8px #0008)}
-.dude img{width:100%;height:100%;image-rendering:pixelated;display:block}
-.dude:active img{transform:translateY(2px)}
-.bub{position:absolute;bottom:calc(100% + 104px);right:130px;max-width:230px;background:var(--ink);color:#0b0e14;font:600 13px/1.35 Inter,sans-serif;padding:9px 12px;border-radius:12px 12px 4px 12px;opacity:0;transform:translateY(6px) scale(.96);transform-origin:bottom right;transition:opacity .2s,transform .25s var(--ease);pointer-events:none;z-index:4}
-.bub.on{opacity:1;transform:none}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:96px}.demo{margin-top:70px}}
-@media(max-width:480px){.node .ic{width:52px;height:52px;border-radius:14px}.node.ph .ic{width:44px;height:72px}.node{font-size:11px}}
-</style>
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="tag"><i class="b"></i>Engenheiro backend · Flutter · Blumenau, SC</span>
-      <h1 id="h1"><span class="ln"><span><span class="b">Backend</span> que aguenta</span></span><span class="ln"><span>o tranco. <span class="f">Apps</span> que</span></span><span class="ln"><span>funcionam sem sinal.</span></span></h1>
-      <p class="lead">Sou João Paulo. Escrevo as duas pontas de um e-commerce B2B: as APIs em Java e Spring que falam com um ERP de décadas, e o app Flutter que o vendedor usa no interior, com ou sem internet.</p>
-      <div class="acts"><a class="btn p" href="#backend">Ver como eu resolvo</a><a class="btn g" href="cv/cv-pt.pdf">Currículo PDF</a></div>
-      <div class="me"><img src="img/eu.webp" alt="" width="42" height="42">Desde 2023 na Segala's Alimentos · pleno desde set/2025</div>
+<header class="scene" id="scene" aria-label="Cenário de jogo com o personagem do João">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="cloud" style="top:14%;width:90px;animation-duration:70s;animation-delay:-20s" aria-hidden="true"></div>
+  <div class="cloud" style="top:26%;width:60px;animation-duration:95s;animation-delay:-60s" aria-hidden="true"></div>
+  <div class="cloud" style="top:9%;width:120px;animation-duration:120s;animation-delay:-5s" aria-hidden="true"></div>
+  <svg class="city" id="city" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" shape-rendering="crispEdges"></svg>
+  <div class="ground" aria-hidden="true"></div>
+  <div class="top wrap"><a class="logo" href="#scene">JOPES.EXE</a><nav class="menu" aria-label="Seções"><a class="o" href="#ficha">Ficha</a><a class="o" href="#missoes">Missões</a><a class="o" href="#inventario">Projetos</a><a href="cidade/">Jogar 3D</a><a href="#salvar">Contato</a></nav></div>
+  <div class="hero-ui"><div class="wrap">
+    <div class="dlg box">
+      <span class="name">JOÃO PAULO</span>
+      <h1>Backend que aguenta o tranco. Apps que funcionam sem sinal.</h1>
+      <p id="say" aria-live="polite">Oi! Sou engenheiro backend em Blumenau. Escrevo as APIs em Java e Spring que conversam com um ERP de décadas, e o app Flutter que o vendedor usa no interior, com ou sem internet.</p>
+      <ul class="opts" id="opts">
+        <li><a href="#missoes" class="sel">Ver as missões que eu resolvo</a></li>
+        <li><a href="cv/cv-pt.pdf">Abrir o currículo</a></li>
+        <li><a href="cidade/">Entrar na cidade 3D</a></li>
+      </ul>
     </div>
-
-    <div class="demo" id="demo" aria-label="Simulação de um pedido feito no app e enviado ao ERP">
-      <button class="dude" id="dude" type="button" aria-label="O João em pixel art. Clique para ele andar."><img id="dudeimg" src="rpg/assets/player/Idle/rotations/south.png" alt="" width="48" height="48"></button>
-      <div class="bub" id="bub" role="status"></div>
-      <div class="demo-top"><span>Experimente: um pedido do app até o ERP</span><button class="sw" id="sig" role="switch" aria-checked="true" type="button"><b></b><span id="sigl">Com sinal</span></button></div>
-      <div class="pipe" id="pipe">
-        <span class="seg0"></span><span class="nosig mono">offline</span>
-        <div class="node ph" data-n="0"><span class="q" id="qn">0</span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></span>App Flutter</div>
-        <div class="node" data-n="1"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>API Spring</div>
-        <div class="node" data-n="2"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="4" rx="1"/><rect x="3" y="11" width="18" height="4" rx="1"/><rect x="3" y="17" width="12" height="3" rx="1"/></svg></span>Fila</div>
-        <div class="node" data-n="3"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>ERP legado</div>
-      </div>
-      <div class="log mono" id="log" aria-live="polite"></div>
-      <div class="demo-act"><button class="btn p" id="order" type="button">Fazer um pedido</button><button class="btn g" id="dup" type="button">Reenviar o último</button><small>simulação</small></div>
-    </div>
-  </div>
-</section>
+  </div></div>
+  <div class="hero-dude" id="dude" aria-hidden="true"><span class="sh"></span><span class="bub" id="bub"></span><img id="dimg" src="rpg/assets/player/Idle/rotations/south.png" alt="" width="48" height="48"></div>
+  <div class="hint" aria-hidden="true">clique no chão para andar</div>
 </header>
 
 <main>
 <style>
-.mq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.mq-in{display:flex;gap:44px;width:max-content;animation:mq 40s linear infinite;color:var(--mute);font:500 15px Sora,sans-serif}
-.mq-in span{display:flex;align-items:center;gap:44px}
-.mq-in span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
-@keyframes mq{to{transform:translateX(-50%)}}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;margin-top:34px;align-items:stretch}
+.card{padding:22px}
+.who{display:flex;gap:16px;align-items:center}
+.who img{width:84px;height:84px;object-fit:cover;border:3px solid var(--ink);image-rendering:auto}
+.who b{font:700 22px var(--px);display:block}
+.who span{color:var(--ink2);font-size:14px}
+.attrs{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0;font-size:15px}
+.attrs dt{font:700 15px var(--px);color:var(--ink2)}.attrs dd{margin:0}
+.lv{list-style:none;margin:0;padding:0;display:grid;gap:8px;border-top:3px dashed #1b1d2a33;padding-top:16px}
+.lv li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;font-size:15px}
+.lv i{font:700 14px var(--px);font-style:normal;background:var(--ink);color:#fff;text-align:center;padding:2px 0}
+.lv li:last-child i{background:var(--grn)}
+.lv small{color:var(--ink2);font-size:13px}
+.xp{display:grid;gap:14px}
+.xp h3{font-size:20px}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:20px;border:3px solid var(--ink);background:#fff}
+.bar .t i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--c) 0 10px,color-mix(in srgb,var(--c),#000 12%) 10px 12px);transition:width 1.4s steps(14)}
+.bar b{font:700 16px var(--px);text-align:right}
+.cols{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:3px solid var(--ink);margin-top:6px}
+.cols i{flex:1;background:var(--blu);transform-origin:bottom}
+.cols i:nth-child(n+26){background:var(--grn)}
+.yrs{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tot div{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.tot b{display:block;font:700 26px var(--px);line-height:1}
+.tot span{font-size:13px;color:var(--ink2)}
+@media(max-width:860px){.sheet{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 48px}}
 </style>
-<div class="mq" aria-hidden="true"><div class="mq-in" id="mq"></div></div>
-
-<style>
-.git .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:end}
-.cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
-.cnt div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px}
-.cnt b{display:block;font:600 clamp(28px,3vw,38px)/1 Sora,sans-serif;letter-spacing:-.03em}
-.cnt span{font-size:13px;color:var(--mute)}
-.chart{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:20px 20px 14px}
-.chart-h{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:16px;gap:10px;flex-wrap:wrap}
-.bars{display:flex;align-items:flex-end;gap:3px;height:190px}
-.bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(to top,#3ee6a866,var(--back));transform-origin:bottom;position:relative}
-.bars i:hover{background:var(--flut)}
-.bars i:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11px Inter;background:#000;color:#fff;padding:4px 7px;border-radius:6px}
-.yrs{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:8px}
-@media(max-width:900px){.git .wrap{grid-template-columns:1fr}}
-</style>
-<section class="sec git" aria-labelledby="git-t">
+<section class="sec" id="ficha" aria-labelledby="fi-t">
   <div class="wrap">
-    <div class="rv">
-      <span class="tag"><i class="f"></i>Direto do git</span>
-      <h2 id="git-t" style="margin-top:16px">Três anos de commits em produção.</h2>
-      <p class="lead">Contei os meus commits nos três repositórios do ecossistema: a API principal, o app de vendas e o integrador offline.</p>
-      <div class="cnt">
-        <div><b data-n="1408">1.408</b><span>commits meus</span></div>
-        <div><b data-n="399" data-pre="+" data-suf=" mil">+399 mil</b><span>linhas adicionadas</span></div>
-        <div><b data-n="166">166</b><span>commits sobre testes</span></div>
-        <div><b data-n="3">3</b><span>repositórios em produção</span></div>
+    <span class="kick">// ficha do personagem</span>
+    <h2 id="fi-t">Nível: pleno. Classe: backend + Flutter.</h2>
+    <div class="sheet">
+      <div class="card box rv">
+        <div class="who"><img src="img/eu.webp" alt="Foto do João Paulo programando" width="84" height="84"><div><b>João Paulo Oliveira</b><span>Segala's Alimentos · Blumenau, SC</span></div></div>
+        <dl class="attrs"><dt>Arma</dt><dd>Java 21 · Spring Boot</dd><dt>Magia</dt><dd>Flutter · Dart · offline-first</dd><dt>Território</dt><dd>AWS · Terraform · PostgreSQL · Oracle</dd><dt>Ponto fraco</dt><dd>café frio</dd></dl>
+        <ol class="lv">
+          <li><i>LV 1</i><span>Assistente de TI</span><small>ago/23</small></li>
+          <li><i>LV 2</i><span>Trainee</span><small>mar/24</small></li>
+          <li><i>LV 3</i><span>Desenvolvedor júnior</span><small>ago/24</small></li>
+          <li><i>LV 4</i><span>Desenvolvedor pleno</span><small>set/25 — hoje</small></li>
+        </ol>
       </div>
-    </div>
-    <div class="chart rv">
-      <div class="chart-h"><span>Commits por mês</span><span>dez/2023 — dez/2026</span></div>
-      <div class="bars" id="bars"></div>
-      <div class="yrs"><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="card box xp rv">
+        <h3>XP vem de commit.</h3>
+        <div class="tot"><div><b data-n="1408">1.408</b><span>commits meus</span></div><div><b data-n="399" data-p="+" data-s=" mil">+399 mil</b><span>linhas</span></div><div><b data-n="166">166</b><span>sobre testes</span></div></div>
+        <div class="bar" style="--c:var(--grn)"><span>API principal</span><span class="t"><i data-w="100"></i></span><b>1.019</b></div>
+        <div class="bar" style="--c:var(--blu)"><span>App de vendas</span><span class="t"><i data-w="28"></i></span><b>286</b></div>
+        <div class="bar" style="--c:var(--yel)"><span>Integrador offline</span><span class="t"><i data-w="10"></i></span><b>103</b></div>
+        <div><div class="cols" id="cols" aria-label="Commits por mês, de dezembro de 2023 a dezembro de 2026"></div><div class="yrs"><span>2024</span><span>2025</span><span>2026</span></div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-.hs{position:relative}
-.hs-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
-.hs-track{display:flex;gap:18px;padding-inline:max(20px,calc((100vw - 1180px)/2));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
-.hs-track::-webkit-scrollbar{display:none}
-.pin .hs-track{overflow:visible;scroll-snap-type:none}
-.lab{flex:0 0 min(560px,88vw);scroll-snap-align:start;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.lab h3{font-size:22px;font-weight:600}
-.lab>p{margin:0;color:var(--mute);font-size:15px}
-.lab .lk{font-size:12px;font-weight:600;color:var(--back);font-family:'JetBrains Mono',monospace}
-.box{background:#0a0d13;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 13px Inter;cursor:pointer;transition:all .2s}
-.chip[aria-pressed=true]{background:#3ee6a81f;border-color:var(--back);color:var(--ink)}
-.lab .note{font-size:12px;color:var(--dim);margin:0}
-.hs-nav{display:flex;gap:8px}
-.hs-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.pin .hs-nav{display:none}
-/* motor de preço */
-.steps{display:grid;gap:6px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px}
-.steps div{display:flex;justify-content:space-between;padding:6px 10px;border-radius:8px;background:#ffffff06;animation:lin .35s var(--ease)}
-.price{font:600 34px/1 Sora,sans-serif;letter-spacing:-.03em}
-/* lock */
-.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.inst div{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--mute);transition:border-color .3s}
-.inst b{display:block;color:var(--ink);font-size:14px;margin-bottom:6px}
-.inst .run{border-color:var(--back)}.inst .skip{border-color:#3a4253}.inst .dup{border-color:var(--hot)}
-.prog{height:6px;border-radius:9px;background:#ffffff0d;overflow:hidden;margin-top:8px}
-.prog i{display:block;height:100%;width:0;background:var(--back)}
-/* cdc */
-.tbl{display:grid;gap:4px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
-.tbl div{display:flex;justify-content:space-between;padding:5px 10px;border-radius:7px;background:#ffffff05;transition:background .3s,color .3s}
-.tbl .chg{background:#4cc2ff26;color:var(--ink)}
-.tbl .sent{background:#3ee6a826;color:var(--ink)}
-/* relógio */
-.clock{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.clock input{flex:1;min-width:160px;accent-color:var(--flut);height:44px}
-.clock output{font:600 24px Sora,Inter,sans-serif;min-width:70px}
-.tres{display:grid;gap:8px;margin-top:12px}
-.tres div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-family:'JetBrains Mono',monospace}
-.pass{color:var(--back)}.fail{color:var(--hot)}
-pre.code{margin:0;padding:14px 16px;border-radius:12px;background:#080a0f;border:1px solid var(--line);font:12.5px/1.7 'JetBrains Mono',monospace;color:#b7c0cf;overflow-x:auto}
-pre.code .k{color:#ff9e7a}pre.code .s{color:var(--back)}pre.code .c{color:var(--dim)}pre.code .a{color:var(--flut)}
+.ms{background:var(--ink);color:#fff;border-block:3px solid var(--ink)}
+.ms .kick{color:var(--yel)}
+.ms .sub{color:#c8ccda}
+.ms .box{box-shadow:6px 6px 0 var(--yel)}
+.log-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;margin-top:34px}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.qlist button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:12px 14px;background:#262a3b;color:#fff;border:3px solid #3a3f55;font:500 15px Rubik;cursor:pointer;min-height:44px}
+.qlist button b{font:700 16px var(--px);grid-column:2}
+.qlist button small{grid-column:2;color:#aab0c4;font-size:12.5px}
+.qlist button::before{content:"□";grid-row:1/3;font-family:var(--px);color:#8c92a8}
+.qlist button.done::before{content:"■";color:var(--grn)}
+.qlist button[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--yel);box-shadow:4px 4px 0 var(--yel)}
+.qlist button[aria-selected=true] small{color:var(--ink2)}
+.qp{color:var(--ink);padding:24px;min-height:430px}
+.qp[hidden]{display:none}
+.qp .tg{display:flex;gap:6px;margin-bottom:10px}
+.qp .tg span{font:700 13px var(--px);padding:2px 8px;border:2px solid var(--ink)}
+.tb{background:#d3f9d8}.tf{background:#d0ebff}
+.qp h3{font-size:clamp(22px,2.2vw,28px)}
+.qp>p{color:var(--ink2);margin:10px 0 16px;max-width:620px}
+.qp .rw{font-size:14px;margin:16px 0 0;color:var(--ink2)}
+.qp .rw b{font-family:var(--px);color:var(--ink)}
+.stage{border:3px solid var(--ink);background:#f4f8fb;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 12px;font:700 15px var(--px);border:2px solid var(--ink);background:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--yel)}
+/* missão 1 */
+.pipe{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 14px;align-items:center}
+.pipe::before{content:"";position:absolute;left:12.5%;right:12.5%;top:30px;height:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px)}
+.pipe.off::after{content:"";position:absolute;left:12.5%;width:25%;top:30px;height:4px;background:var(--red)}
+.nd{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;font:700 14px var(--px);text-align:center}
+.nd .ic{width:64px;height:64px;display:grid;place-items:center;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:background .2s}
+.nd.hit .ic{background:var(--yel)}
+.q{position:absolute;top:-10px;right:calc(50% - 44px);background:var(--red);color:#fff;font:700 13px var(--px);padding:1px 7px;border:2px solid var(--ink);transform:scale(0);transition:transform .2s}
+.q.on{transform:scale(1)}
+.pk{position:absolute;z-index:2;top:24px;left:0;width:16px;height:16px;background:var(--blu);border:3px solid var(--ink)}
+.pk.g{background:var(--grn)}
+.cons{background:var(--ink);color:#d8dceb;font:12.5px/1.75 'IBM Plex Mono',monospace;padding:10px 12px;height:132px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.cons div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cons .ok{color:#69db7c}.cons .wa{color:#ffa8a8}.cons .in{color:#74c0fc}
+/* missão 2 */
+.steps{display:grid;gap:4px;margin-top:12px;font:13.5px 'IBM Plex Mono',monospace}
+.steps div{display:flex;justify-content:space-between;padding:5px 10px;background:#fff;border:2px solid #1b1d2a22}
+.price{font:700 34px var(--px)}
+/* missão 3 */
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.inst div{border:3px solid var(--ink);background:#fff;padding:12px;font-size:14px}
+.inst b{display:block;font:700 16px var(--px)}
+.inst .run{background:#d3f9d8}.inst .skip{background:#e9ecef}.inst .dup{background:#ffe3e3}
+.pg{height:14px;border:2px solid var(--ink);margin-top:8px;background:#fff}
+.pg i{display:block;height:100%;width:0;background:var(--grn)}
+/* missão 4 */
+.tbl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:12px;font:13px 'IBM Plex Mono',monospace}
+.tbl div{display:flex;justify-content:space-between;padding:5px 9px;background:#fff;border:2px solid #1b1d2a22;transition:background .2s}
+.tbl .chg{background:#d0ebff}.tbl .sent{background:#d3f9d8}
+/* missão 5 */
+.clk{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.clk input{flex:1;min-width:160px;height:44px;accent-color:var(--ink)}
+.clk output{font:700 28px var(--px);min-width:80px}
+.tres{display:grid;gap:6px;margin-top:10px}
+.tres div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:#fff;border:2px solid #1b1d2a22;font:13px 'IBM Plex Mono',monospace}
+.pass{color:#2b8a3e;font-weight:600}.fail{color:#c92a2a;font-weight:600}
+pre.code{margin:12px 0 0;padding:12px 14px;background:var(--ink);color:#d8dceb;font:12.5px/1.65 'IBM Plex Mono',monospace;white-space:pre-wrap;word-break:break-word}
+pre.code .k{color:#ffa8a8}pre.code .s{color:#8ce99a}pre.code .c{color:#868e96}pre.code .a{color:#74c0fc}
+.note{font-size:12px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:860px){.log-grid{grid-template-columns:1fr}.qlist{grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto;padding-bottom:6px}.qp{min-height:0}}
+@media(max-width:480px){.nd .ic{width:52px;height:52px}.pipe::before,.pipe.off::after{top:24px}.pk{top:18px}.tbl{grid-template-columns:1fr}}
 </style>
-<section class="sec hs" id="backend" aria-labelledby="be-t">
-  <div class="wrap hs-head rv">
-    <div><span class="tag"><i class="b"></i>Backend · Java 21 · Spring Boot · AWS</span><h2 id="be-t" style="margin-top:16px">Quatro problemas que eu resolvo no backend.</h2><p class="lead">Mexa em cada um. São simplificações do que está nos meus commits, sem dados da empresa.</p></div>
-    <div class="hs-nav"><button type="button" id="hp" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="hn" aria-label="Próximo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
-  </div>
-  <div class="hs-track" id="track">
-    <article class="lab">
-      <span class="lk">01 · padrão Strategy</span>
-      <h3>Um motor de preço com regras que se encaixam.</h3>
-      <p>Desconto do cliente, faixa de comissão, preço autorizado, substituição tributária: cada regra é uma classe com a mesma interface, aplicada em ordem. O mesmo cálculo roda no backend e no app offline.</p>
-      <div class="box">
-        <div class="chips" id="rules"></div>
-        <div class="steps" id="steps"></div>
-        <div class="row" style="margin-top:14px"><span style="color:var(--mute)">Preço final</span><span class="price b" id="final">R$ 100,00</span></div>
-      </div>
-      <p class="note">Valores ilustrativos.</p>
-    </article>
-    <article class="lab">
-      <span class="lk">02 · concorrência</span>
-      <h3>Um job agendado, várias instâncias, uma execução.</h3>
-      <p>Com duas tarefas no ECS, um job das 2h rodaria duas vezes e mandaria tudo em dobro. Um lock no banco garante que só uma pega o trabalho; a outra pula.</p>
-      <div class="box">
-        <div class="row" style="margin-bottom:12px"><button class="chip" id="lockon" aria-pressed="true" type="button">Com lock</button><button class="btn g" id="fire" type="button" style="min-height:38px">Disparar às 02:00</button></div>
-        <div class="inst"><div id="iA"><b>Instância A</b><span>aguardando</span><div class="prog"><i></i></div></div><div id="iB"><b>Instância B</b><span>aguardando</span><div class="prog"><i></i></div></div></div>
-        <p id="lockres" style="margin:12px 0 0;font-size:13px;color:var(--mute)">&nbsp;</p>
-      </div>
-    </article>
-    <article class="lab">
-      <span class="lk">03 · integração com ERP</span>
-      <h3>Sincronizar só o que mudou.</h3>
-      <p>O integrador tem dois modos. CDC manda só as linhas alteradas; BULK manda tudo. Antes de rodar, uma consulta barata confere se algo mudou, e uma query nova que falha volta sozinha para a versão anterior.</p>
-      <div class="box">
-        <div class="row" style="margin-bottom:12px"><div class="chips"><button class="chip" data-m="cdc" aria-pressed="true" type="button">CDC</button><button class="chip" data-m="bulk" aria-pressed="false" type="button">BULK</button></div><button class="btn g" id="sync" type="button" style="min-height:38px">Sincronizar</button></div>
-        <div class="tbl" id="tbl"></div>
-        <p id="syncres" style="margin:12px 0 0;font-size:13px;color:var(--mute)">&nbsp;</p>
-      </div>
-    </article>
-    <article class="lab">
-      <span class="lk">04 · testes</span>
-      <h3>O teste que só quebrava depois das 21h.</h3>
-      <p>O servidor roda em UTC. Às 21h de Brasília já é amanhã em UTC, e um teste que usa a data do sistema passa a falhar. A correção: um relógio injetável, fixo nos testes.</p>
-      <div class="box">
-        <div class="clock"><label for="hr" style="font-size:13px;color:var(--mute)">Hora em Brasília</label><input type="range" id="hr" min="1080" max="1439" step="5" value="1230"><output id="hro" for="hr">20:30</output></div>
-        <div class="tres"><div><span>LocalDate.now()</span><span id="t1" class="pass">passou</span></div><div><span>LocalDate.now(appClock)</span><span class="pass">passou</span></div></div>
-      </div>
+<section class="sec ms" id="missoes" aria-labelledby="ms-t">
+  <div class="wrap">
+    <span class="kick">// diário de missões</span>
+    <h2 id="ms-t">Cinco problemas reais. Mexa em cada um.</h2>
+    <p class="sub">Simplificações do que está nos meus commits, sem dados da empresa. Valores ilustrativos.</p>
+    <div class="log-grid">
+      <ul class="qlist" role="tablist" aria-label="Missões" id="qlist">
+        <li><button role="tab" aria-selected="true" aria-controls="q0" id="t0" type="button"><b>Vender sem sinal</b><small>Flutter + backend</small></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="q1" id="t1" type="button" tabindex="-1"><b>Motor de preço</b><small>padrão Strategy</small></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="q2" id="t2" type="button" tabindex="-1"><b>Um job, uma execução</b><small>concorrência</small></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="q3" id="t3" type="button" tabindex="-1"><b>Só o que mudou</b><small>integração com ERP</small></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="q4" id="t4" type="button" tabindex="-1"><b>O bug das 21h</b><small>testes</small></button></li>
+      </ul>
+      <div>
+        <div class="qp box" role="tabpanel" id="q0" aria-labelledby="t0">
+          <div class="tg"><span class="tf">Flutter</span><span class="tb">Backend</span></div>
+          <h3>O vendedor está sem sinal. O pedido não pode se perder.</h3>
+          <p>O app guarda o pedido no SQLite do celular. Quando a conexão volta, um job em segundo plano envia tudo; a API usa uma chave de idempotência para não gravar duas vezes, publica um evento na fila e o ERP confirma.</p>
+          <div class="stage">
+            <div class="row"><button class="chip" id="sig" aria-pressed="true" type="button">Sinal: ligado</button><span class="mono" style="font-size:12px;color:var(--ink2)">simulação</span></div>
+            <div class="pipe" id="pipe">
+              <div class="nd"><span class="q" id="qn">0</span><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="1"/><path d="M11 18h2"/></svg></span>App</div>
+              <div class="nd"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>API</div>
+              <div class="nd"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="4"/><rect x="3" y="11" width="18" height="4"/><rect x="3" y="17" width="12" height="3"/></svg></span>Fila</div>
+              <div class="nd"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>ERP</div>
+            </div>
+            <div class="cons" id="cons" aria-live="polite"></div>
+            <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn" id="order" type="button">Fazer pedido</button><button class="btn w" id="dup" type="button">Reenviar o último</button></div>
+          </div>
+          <p class="rw">Recompensa: <b>offline-first + idempotência</b></p>
+        </div>
+
+        <div class="qp box" role="tabpanel" id="q1" aria-labelledby="t1" hidden>
+          <div class="tg"><span class="tb">Backend</span><span class="tf">Flutter</span></div>
+          <h3>Cada regra de preço é uma peça que se encaixa.</h3>
+          <p>Desconto do cliente, faixa de comissão, preço autorizado e ST: cada regra implementa a mesma interface e o motor aplica em ordem. O mesmo cálculo roda no backend e no app offline. Ligue e desligue as regras.</p>
+          <div class="stage">
+            <div class="row" id="rules" style="justify-content:flex-start;gap:6px"></div>
+            <div class="steps" id="steps"></div>
+            <div class="row" style="margin-top:12px"><span>Preço final</span><span class="price" id="final">R$ 100,00</span></div>
+          </div>
+          <p class="rw">Recompensa: <b>padrão Strategy</b></p>
+        </div>
+
+        <div class="qp box" role="tabpanel" id="q2" aria-labelledby="t2" hidden>
+          <div class="tg"><span class="tb">Backend</span></div>
+          <h3>Duas instâncias, um job das 2h, nenhum e-mail em dobro.</h3>
+          <p>Com duas tarefas rodando no ECS, o job agendado dispararia nas duas. Um lock no banco deixa só uma pegar o trabalho; a outra pula.</p>
+          <div class="stage">
+            <div class="row"><button class="chip" id="lockon" aria-pressed="true" type="button">Com lock</button><button class="btn" id="fire" type="button">Disparar às 02:00</button></div>
+            <div class="inst"><div id="iA"><b>Instância A</b><span>aguardando</span><div class="pg"><i></i></div></div><div id="iB"><b>Instância B</b><span>aguardando</span><div class="pg"><i></i></div></div></div>
+            <p id="lockres" style="margin:12px 0 0;font-size:15px">&nbsp;</p>
+          </div>
+          <p class="rw">Recompensa: <b>lock distribuído</b></p>
+        </div>
+
+        <div class="qp box" role="tabpanel" id="q3" aria-labelledby="t3" hidden>
+          <div class="tg"><span class="tb">Backend</span></div>
+          <h3>Sincronizar com o ERP só o que mudou.</h3>
+          <p>O integrador tem dois modos: CDC manda só as linhas alteradas, BULK manda tudo. Antes de rodar, uma consulta barata confere se algo mudou; se a query nova falhar, volta sozinha para a versão anterior.</p>
+          <div class="stage">
+            <div class="row"><div style="display:flex;gap:6px"><button class="chip" data-m="cdc" aria-pressed="true" type="button">CDC</button><button class="chip" data-m="bulk" aria-pressed="false" type="button">BULK</button></div><button class="btn" id="sync" type="button">Sincronizar</button></div>
+            <div class="tbl" id="tbl"></div>
+            <p id="syncres" style="margin:12px 0 0;font-size:15px">&nbsp;</p>
+          </div>
+          <p class="rw">Recompensa: <b>CDC, check query e rollback</b></p>
+        </div>
+
+        <div class="qp box" role="tabpanel" id="q4" aria-labelledby="t4" hidden>
+          <div class="tg"><span class="tb">Backend</span></div>
+          <h3>O teste que só quebrava depois das 21h.</h3>
+          <p>O servidor roda em UTC. Às 21h de Brasília já é amanhã em UTC, e um teste que usa a data do sistema passa a falhar. Arraste o relógio.</p>
+          <div class="stage">
+            <div class="clk"><label for="hr" style="font:700 15px var(--px)">Hora em Brasília</label><input type="range" id="hr" min="1080" max="1439" step="5" value="1230"><output id="hro" for="hr">20:30</output></div>
+            <div class="tres"><div><span>LocalDate.now()</span><span id="tA" class="pass">passou</span></div><div><span>LocalDate.now(appClock)</span><span class="pass">passou</span></div></div>
 <pre class="code"><span class="c">// produção usa o relógio real; o teste injeta um fixo</span>
-<span class="a">@Bean</span> Clock appClock() { <span class="k">return</span> Clock.system(ZoneId.of(<span class="s">"America/Sao_Paulo"</span>)); }</pre>
-    </article>
-  </div>
-</section>
-
-<style>
-.fl .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(30px,6vw,90px)}
-.fl-steps{display:grid;gap:clamp(40px,14vh,120px);padding:8vh 0}
-.fs{opacity:.35;transition:opacity .4s}
-.fs.on{opacity:1}
-.fs .n{font:600 13px 'JetBrains Mono',monospace;color:var(--flut)}
-.fs h3{font-size:clamp(22px,2.2vw,28px);margin:8px 0 10px;font-weight:600}
-.fs p{color:var(--mute);margin:0 0 14px;max-width:520px}
-.fs pre.code{max-width:520px}
-.phone-col{position:sticky;top:90px;align-self:start;height:calc(100svh - 120px);display:grid;place-items:center}
-.phone{width:300px;height:610px;border-radius:44px;background:#05070b;border:10px solid #1b2230;box-shadow:0 0 0 1px #2c3547,0 40px 90px -30px #000,0 0 120px -40px #4cc2ff55;position:relative;overflow:hidden}
-.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:20px;background:#000;z-index:5}
-.scr{position:absolute;inset:0;padding:48px 16px 16px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .45s var(--ease),transform .45s var(--ease);font-size:13px;background:#0d1118}
-.scr.on{opacity:1;transform:none}
-.sb{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);position:absolute;top:16px;left:26px;right:24px}
-.ttl{font:600 18px Sora,Inter,sans-serif;margin-top:4px}
-.it{background:#161c27;border:1px solid #232c3b;border-radius:14px;padding:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.it small{display:block;color:var(--mute);font-size:11px}
-.pill{font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:#ff7a5926;color:var(--hot);white-space:nowrap}
-.pill.ok{background:#3ee6a826;color:var(--back)}
-.pill.bl{background:#4cc2ff26;color:var(--flut)}
-.bar2{height:5px;border-radius:9px;background:#ffffff10;overflow:hidden;margin-top:6px;width:110px}
-.bar2 i{display:block;height:100%;background:var(--flut);width:0;transition:width 1.4s var(--ease)}
-.scr.on .bar2 i{width:100%}
-.cam{flex:1;border-radius:18px;background:repeating-linear-gradient(90deg,#1b2230 0 3px,#0d1118 3px 7px);position:relative;overflow:hidden;display:grid;place-items:center}
-.cam::before{content:"";width:70%;height:42%;border:2px solid var(--flut);border-radius:14px}
-.cam::after{content:"";position:absolute;left:15%;right:15%;height:2px;background:var(--hot);box-shadow:0 0 12px var(--hot);animation:scan 1.8s ease-in-out infinite alternate;top:32%}
-@keyframes scan{to{top:66%}}
-.big{font:600 30px Sora,Inter,sans-serif;letter-spacing:-.03em}
-@media(max-width:900px){.fl .wrap{grid-template-columns:1fr}.phone-col{position:relative;top:0;height:auto;order:-1;padding:10px 0}.fl-steps{padding:0;gap:56px}.fs{opacity:1}.phone{width:270px;height:540px}}
-</style>
-<section class="sec fl" id="flutter" aria-labelledby="fl-t">
-  <div class="wrap">
-    <div>
-      <div class="rv"><span class="tag"><i class="f"></i>Flutter · Dart · offline-first</span><h2 id="fl-t" style="margin-top:16px">O app de vendas, por dentro.</h2><p class="lead">O representante visita cliente onde não pega sinal. O app precisa vender mesmo assim, com o preço certo, e acertar tudo depois.</p></div>
-      <div class="fl-steps" id="fsteps">
-        <div class="fs on" data-s="0"><span class="n">1 · sem sinal</span><h3>O pedido é salvo no aparelho.</h3><p>Clientes, produtos e preços ficam num banco local. Sem internet, o pedido entra numa fila no próprio celular e o vendedor segue o dia.</p>
-<pre class="code"><span class="k">await</span> db.pedidos.insert(pedido.copyWith(
-  status: <span class="a">Status.pendenteSync</span>,
-));</pre></div>
-        <div class="fs" data-s="1"><span class="n">2 · mesmo cálculo</span><h3>As regras de preço rodam offline.</h3><p>O app aplica as mesmas regras do backend: descontos, faixas de comissão e preço autorizado. Envia junto a memória de cálculo, para o servidor conferir.</p></div>
-        <div class="fs" data-s="2"><span class="n">3 · sincronização</span><h3>Quando o sinal volta, tudo acerta sozinho.</h3><p>Um job em segundo plano envia os pedidos e baixa as mudanças, sem sobrescrever o que a integração já atualizou.</p></div>
-        <div class="fs" data-s="3"><span class="n">4 · no balcão</span><h3>Leitor de código de barras e monitoramento.</h3><p>A câmera vira leitor para achar o produto na hora. Erros vão para o Sentry desde a abertura do app.</p></div>
-      </div>
-    </div>
-    <div class="phone-col" aria-hidden="true">
-      <div class="phone">
-        <div class="scr on" data-s="0"><div class="sb"><span>09:41</span><span class="h">sem sinal</span></div><div class="ttl">Pedidos de hoje</div>
-          <div class="it"><span>Mercado Bom Preço<small>12 itens · R$ 1.284,90</small></span><span class="pill">no aparelho</span></div>
-          <div class="it"><span>Padaria Central<small>5 itens · R$ 412,30</small></span><span class="pill">no aparelho</span></div>
-          <div class="it"><span>Empório da Vila<small>8 itens · R$ 906,00</small></span><span class="pill ok">enviado</span></div>
-          <div style="margin-top:auto;color:var(--mute);font-size:11px;text-align:center">2 pedidos aguardando sinal</div></div>
-        <div class="scr" data-s="1"><div class="sb"><span>09:52</span><span class="h">sem sinal</span></div><div class="ttl">Queijo prato 500 g</div>
-          <div class="it" style="display:block"><div class="row"><span>Tabela</span><span>R$ 32,00</span></div><div class="row" style="color:var(--mute)"><span>Desconto do cliente</span><span>− R$ 2,56</span></div><div class="row" style="color:var(--mute)"><span>Faixa de comissão</span><span>− R$ 0,88</span></div><div class="row" style="color:var(--mute)"><span>Preço autorizado</span><span>piso ok</span></div></div>
-          <div class="it"><span>Preço final<small>calculado no aparelho</small></span><span class="big f">R$ 28,56</span></div>
-          <div style="margin-top:auto;color:var(--mute);font-size:11px;text-align:center">produto e valores ilustrativos</div></div>
-        <div class="scr" data-s="2"><div class="sb"><span>10:07</span><span class="b">4G</span></div><div class="ttl">Sincronizando</div>
-          <div class="it"><span>Pedidos<div class="bar2"><i></i></div></span><span class="pill ok">2 enviados</span></div>
-          <div class="it"><span>Preços<div class="bar2"><i style="transition-delay:.2s"></i></div></span><span class="pill bl">atualizado</span></div>
-          <div class="it"><span>Estoque<div class="bar2"><i style="transition-delay:.4s"></i></div></span><span class="pill bl">atualizado</span></div>
-          <div class="it"><span>Clientes<div class="bar2"><i style="transition-delay:.6s"></i></div></span><span class="pill bl">atualizado</span></div></div>
-        <div class="scr" data-s="3"><div class="sb"><span>10:15</span><span class="b">4G</span></div><div class="ttl">Buscar produto</div><div class="cam"></div>
-          <div class="it"><span>7891234567895<small>lido pela câmera</small></span><span class="pill ok">achado</span></div></div>
+<span class="a">@Bean</span> Clock appClock() {
+  <span class="k">return</span> Clock.system(ZoneId.of(<span class="s">"America/Sao_Paulo"</span>));
+}</pre>
+          </div>
+          <p class="rw">Recompensa: <b>testes determinísticos</b></p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-.pj-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.inv-h{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
 .flt{display:flex;gap:6px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .3s;transform-style:preserve-3d}
-.card:hover{border-color:#34405a}
-.card[hidden]{display:none}
-.shot{aspect-ratio:16/10;overflow:hidden;background:#141a24}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.card:hover .shot img{transform:scale(1.05)}
-.meta{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.meta .kd{font-size:12px;font-weight:600}
-.card h3{font-size:18px;font-weight:600}
-.card p{margin:0;color:var(--mute);font-size:14px}
-.st{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:10px}
-.st span{font-size:11.5px;padding:3px 8px;border-radius:999px;background:#ffffff08;color:#aeb7c6}
-.go{color:var(--flut);font-weight:600;font-size:14px;padding:4px 0;align-self:flex-start}
-.go:hover{text-decoration:underline}
-@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.it{display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.it:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+.it[hidden]{display:none}
+.it .im{aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--ink);background:#dfe9f0}
+.it .im img{width:100%;height:100%;object-fit:cover}
+.it .mt{padding:12px 14px 14px;display:grid;gap:4px}
+.it .ty{font:700 13px var(--px)}
+.it h3{font:600 16px/1.3 Rubik,sans-serif;letter-spacing:0}
+.it p{margin:0;font-size:13.5px;color:var(--ink2)}
+.it .go{font:700 14px var(--px);color:var(--blu)}
+@media(max-width:960px){.inv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.inv{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.it p{display:none}}
 </style>
-<section class="sec" id="projetos" aria-labelledby="pj-t">
+<section class="sec" id="inventario" aria-labelledby="iv-t">
   <div class="wrap">
-    <div class="pj-head rv"><div><span class="tag"><i class="h"></i>11 projetos</span><h2 id="pj-t" style="margin-top:16px">O que já está no ar.</h2></div><div class="flt" id="flt" role="group" aria-label="Filtrar projetos"></div></div>
-    <div class="grid" id="grid"></div>
+    <div class="inv-h"><div><span class="kick">// inventário</span><h2 id="iv-t">11 itens coletados.</h2></div><div class="flt" id="flt" role="group" aria-label="Filtrar projetos"></div></div>
+    <div class="inv" id="inv"></div>
   </div>
 </section>
 
 <style>
-.game a{position:relative;display:block;border-radius:26px;overflow:hidden;min-height:clamp(320px,42vw,460px);isolation:isolate}
-.game img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;z-index:-2}
-.game a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0e14f2 0%,#0b0e14b3 45%,transparent 75%)}
-.game .in{padding:clamp(26px,4vw,52px);max-width:520px;display:flex;flex-direction:column;gap:14px;min-height:inherit;justify-content:center}
-.game h2{font-size:clamp(26px,3vw,38px)}
-.game p{margin:0;color:#c3cad6}
-.keys{display:flex;gap:6px;flex-wrap:wrap}
-.keys kbd{font:600 12px 'JetBrains Mono';padding:5px 9px;border-radius:7px;background:#ffffff14;border:1px solid #ffffff22}
+.party{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.por{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.por button{width:72px;height:72px;padding:0;border:3px solid var(--ink);background:#fff;cursor:pointer;box-shadow:3px 3px 0 var(--ink);overflow:hidden}
+.por button img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .2s}
+.por button[aria-pressed=true]{outline:3px solid var(--yel);outline-offset:2px}
+.por button[aria-pressed=true] img,.por button:hover img{filter:none}
+.qd{position:relative;padding:28px 26px 22px;min-height:200px}
+.qd .name{position:absolute;top:-17px;left:18px;font:700 16px var(--px);background:var(--ink);color:var(--yel);padding:3px 12px}
+.qd blockquote{margin:0;font-size:clamp(18px,1.8vw,22px);line-height:1.45;min-height:3em}
+.qd small{display:block;margin-top:14px;color:var(--ink2)}
+.game{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin-top:clamp(56px,7vw,84px);background:var(--yel);text-decoration:none}
+.game img{width:100%;height:100%;object-fit:cover;border-right:3px solid var(--ink);min-height:260px}
+.game div{padding:clamp(22px,3vw,36px);display:grid;gap:12px;align-content:center}
+.game h3{font-size:clamp(24px,2.6vw,32px)}
+.game p{margin:0}
+@media(max-width:860px){.party,.game{grid-template-columns:1fr}.game img{border-right:0;border-bottom:3px solid var(--ink);min-height:200px}}
 </style>
-<section class="game" aria-label="Jogo 3D">
-  <div class="wrap rv">
-    <a href="cidade/">
-      <img src="img/cidade-preview.webp" alt="" loading="lazy" id="gimg">
-      <div class="in"><span class="tag" style="align-self:flex-start"><i class="h"></i>JOPES.EXE · jogo 3D</span><h2>O currículo virou uma cidade. Entre e dirija.</h2><p>Cada prédio guarda uma parte do portfólio. Tem garagem com 11 carros e motos, helicóptero e os colegas como personagens.</p><div class="keys"><kbd>W A S D</kbd><kbd>E entrar</kbd><kbd>H helicóptero</kbd></div><span class="btn p" style="align-self:flex-start;margin-top:6px">Jogar agora ↗</span></div>
-    </a>
-  </div>
-</section>
-
-<style>
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px;position:relative}
-.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
-.tl-fill{position:absolute;left:0;top:9px;height:2px;width:100%;background:linear-gradient(90deg,var(--flut),var(--back));transform-origin:left}
-.tl div{position:relative;padding-top:34px}
-.tl div::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--back)}
-.tl div:last-of-type::before{background:var(--back);box-shadow:0 0 0 6px #3ee6a822}
-.tl small{color:var(--mute);font-size:13px}
-.tl h3{font-size:19px;margin:6px 0;font-weight:600}
-.tl p{margin:0;color:var(--mute);font-size:14px}
-@media(max-width:820px){.tl{grid-template-columns:1fr 1fr}.tl::before,.tl-fill{display:none}}
-@media(max-width:480px){.tl{grid-template-columns:1fr}}
-</style>
-<section class="sec" id="carreira" aria-labelledby="cr-t">
-  <div class="wrap rv">
-    <span class="tag"><i class="b"></i>Carreira</span>
-    <h2 id="cr-t" style="margin-top:16px">De assistente de TI a pleno em dois anos.</h2>
-    <p class="lead">Entrei em 2023 sem formação técnica e aprendi no código de produção.</p>
-    <div class="tl" id="tl"><span class="tl-fill" id="tlf"></span>
-      <div><small>ago 2023</small><h3>Assistente de TI</h3><p>Java, Spring e os primeiros testes.</p></div>
-      <div><small>mar 2024</small><h3>Trainee</h3><p>Tarefas do backlog com cadência.</p></div>
-      <div><small>ago 2024</small><h3>Júnior</h3><p>Entregas de ponta a ponta na AWS.</p></div>
-      <div><small>set 2025 — hoje</small><h3>Pleno</h3><p>Arquitetura, revisão e infraestrutura.</p></div>
+<section class="sec" style="padding-top:0" aria-labelledby="pt-t">
+  <div class="wrap">
+    <div class="party">
+      <div><span class="kick">// grupo</span><h2 id="pt-t">Quem jogou comigo.</h2><p class="sub">Escolha um colega para ouvir o que ele disse.</p><div class="por" id="por"></div></div>
+      <div class="qd box"><span class="name" id="qn2">KAUAN</span><blockquote id="qq"></blockquote><small id="qr"></small></div>
     </div>
+    <a class="game box rv" href="cidade/"><img src="img/cidade-preview.webp" alt="A cidade 3D do jogo" loading="lazy"><div><span class="kick" style="margin:0;color:var(--ink)">// fase bônus</span><h3>O currículo também virou uma cidade 3D.</h3><p>Dirija, voe de helicóptero e entre nos prédios. Cada um guarda uma parte do portfólio.</p><span class="btn w" style="justify-self:start">Jogar agora ↗</span></div></a>
   </div>
-</section>
-
-<style>
-.lt{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding:4px 0}
-.lt-in{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
-.lt:hover .lt-in{animation-play-state:paused}
-.lt figure{margin:0;width:380px;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px;justify-content:space-between}
-.lt blockquote{margin:0;font-size:16px;line-height:1.5}
-.lt figcaption{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
-.lt figcaption img{width:38px;height:38px;border-radius:50%;object-fit:cover}
-.lt figcaption b{display:block;color:var(--ink);font-weight:600}
-@media(prefers-reduced-motion:reduce){.lt{overflow-x:auto}}
-</style>
-<section class="sec" style="padding-top:0" aria-labelledby="lt-t">
-  <div class="wrap rv"><h2 id="lt-t" style="font-size:clamp(24px,2.6vw,32px);margin-bottom:24px">O que dizem os colegas.</h2></div>
-  <div class="lt"><div class="lt-in" id="lt"></div></div>
 </section>
 </main>
 
 <style>
-.ct{border-top:1px solid var(--line);padding:clamp(80px,10vw,130px) 0 36px;position:relative;overflow:hidden}
-.ct h2{font-size:clamp(36px,6vw,80px);font-weight:600;letter-spacing:-.04em}
-.ct .row2{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
-.ct .mail{font:500 clamp(18px,2vw,24px) Sora,Inter,sans-serif}
-.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;color:var(--mute);font-size:15px}
-.links a:hover{color:var(--ink)}
-.fine{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.save{background:var(--ink);color:#fff;padding:clamp(64px,8vw,100px) 0 28px}
+.save .dlg{max-width:720px;margin-inline:auto;color:var(--ink);text-align:center;padding:34px 26px 26px}
+.save h2{font-size:clamp(28px,3.4vw,44px)}
+.save .em{font:500 clamp(17px,2vw,22px) 'IBM Plex Mono',monospace;margin:16px 0 20px;word-break:break-all}
+.save .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.links a{text-decoration:none;border-bottom:2px solid var(--yel)}
+.fine{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;font-size:13px;color:#aab0c4}
 </style>
-<footer class="ct" id="contato">
-  <div class="wrap rv">
-    <h2>Vamos <span class="b">construir</span> algo?</h2>
-    <div class="row2"><span class="mail">jpauloo.2003@gmail.com</span><button class="btn p" id="copy" type="button">Copiar e-mail</button></div>
-    <div class="links"><a href="https://www.linkedin.com/in/joaooliveira07/">LinkedIn ↗</a><a href="https://github.com/JoaoOliveira07">GitHub ↗</a><a href="cv/cv-pt.pdf">Currículo PT ↗</a><a href="cv/cv-en.pdf">CV in English ↗</a><a href="jornal.html">O Jopes, a versão jornal ↗</a></div>
-    <div class="fine"><span>© 2026 João Paulo Oliveira</span><span>HTML, CSS e JavaScript · animações com GSAP</span></div>
+<footer class="save" id="salvar">
+  <div class="wrap">
+    <div class="dlg box"><span class="name">SALVAR O JOGO?</span>
+      <h2>Bora construir algo juntos?</h2>
+      <div class="em">jpauloo.2003@gmail.com</div>
+      <div class="acts"><button class="btn" id="copy" type="button">Copiar e-mail</button><a class="btn w" href="https://www.linkedin.com/in/joaooliveira07/">LinkedIn ↗</a><a class="btn w" href="https://github.com/JoaoOliveira07">GitHub ↗</a></div>
+      <div class="links"><a href="cv/cv-pt.pdf">Currículo PT</a><a href="cv/cv-en.pdf">CV in English</a><a href="jornal.html">O Jopes, a versão jornal</a></div>
+    </div>
+    <div class="fine"><span>© 2026 João Paulo Oliveira</span><span>Feito à mão em HTML, CSS e JavaScript</span></div>
   </div>
 </footer>
 
@@ -495,274 +427,256 @@ pre.code .k{color:#ff9e7a}pre.code .s{color:var(--back)}pre.code .c{color:var(--
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const brl = (v) => 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-const wait = (ms) => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
-/* brilho que segue o mouse */
-const glow = $('#glow');
-addEventListener('pointermove', e => { glow.style.setProperty('--mx', e.clientX + 'px'); glow.style.setProperty('--my', e.clientY + 'px'); }, { passive: true });
+/* ---------- cidade em pixel ---------- */
+{
+  const svg = $('#city'); let x = 0, h = '', seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const tones = ['#6f8fb3', '#7f9dbf', '#5f7ea3', '#8aa7c6'];
+  while (x < 1440) {
+    const w = 60 + Math.floor(rnd() * 70), ht = 120 + Math.floor(rnd() * 220), c = tones[Math.floor(rnd() * tones.length)];
+    h += `<rect x="${x}" y="${360 - ht}" width="${w}" height="${ht}" fill="${c}"/>`;
+    for (let wy = 360 - ht + 14; wy < 350; wy += 22) for (let wx = x + 10; wx < x + w - 14; wx += 18) if (rnd() > .35) h += `<rect x="${wx}" y="${wy}" width="8" height="10" fill="${rnd() > .8 ? '#ffe28a' : '#a9c4de'}"/>`;
+    x += w + 6;
+  }
+  h += `<rect x="1040" y="40" width="120" height="320" fill="#4d6a8f"/><rect x="1040" y="40" width="120" height="8" fill="#ffd43b"/><text x="1100" y="96" text-anchor="middle" font-family="Pixelify Sans, monospace" font-size="16" font-weight="700" fill="#ffd43b">JOPES</text>`;
+  svg.innerHTML = h;
+}
 
-/* ---------- demo: pedido do app até o ERP ---------- */
-const pipe = $('#pipe'), logEl = $('#log'), qn = $('#qn'), sig = $('#sig');
+/* ---------- o João andando pelo cenário ---------- */
+const P = 'rpg/assets/player/Idle/', dirs = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'];
+const scene = $('#scene'), dude = $('#dude'), dimg = $('#dimg'), bub = $('#bub');
+dirs.forEach(d => { new Image().src = P + 'rotations/' + d + '.png'; });
+['east', 'west'].forEach(d => { for (let i = 0; i < 6; i++) new Image().src = `${P}animations/Walk/${d}/frame_00${i}.png`; });
+let dx = Math.round(scene.clientWidth * .7), walking = false, face = 'south', bt;
+dude.style.transform = `translateX(${dx}px)`;
+function say(t, ms = 2200) { bub.textContent = t; bub.classList.add('on'); clearTimeout(bt); bt = setTimeout(() => bub.classList.remove('on'), ms); }
+scene.addEventListener('pointermove', e => {
+  if (walking) return;
+  const r = dude.getBoundingClientRect(), a = Math.atan2(e.clientY - (r.top + r.height * .35), e.clientX - (r.left + r.width / 2));
+  const d = dirs[(Math.round(a / (Math.PI / 4)) + 8) % 8];
+  if (d !== face) { face = d; dimg.src = P + 'rotations/' + d + '.png'; }
+});
+const quips = ['Opa!', 'Bora codar?', 'Café primeiro.', 'Já rodou os testes?', 'Deploy na sexta? Não.', 'Tem cidade 3D lá embaixo.'];
+let qi = 0;
+async function walkTo(x) {
+  if (walking) return; walking = true;
+  const max = scene.clientWidth - dude.offsetWidth; x = Math.max(0, Math.min(max, x - dude.offsetWidth / 2));
+  const dir = x < dx ? 'west' : 'east';
+  if (!reduce) {
+    let f = 0; const iv = setInterval(() => { dimg.src = `${P}animations/Walk/${dir}/frame_00${f++ % 6}.png`; }, 100);
+    await dude.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${x}px)` }], { duration: Math.abs(x - dx) * 4 + 200, easing: 'linear', fill: 'forwards' }).finished;
+    clearInterval(iv);
+  }
+  dude.style.transform = `translateX(${x}px)`; dx = x;
+  face = 'south'; dimg.src = P + 'rotations/south.png'; walking = false;
+  say(quips[qi++ % quips.length]);
+}
+scene.addEventListener('click', e => { if (e.target.closest('a,button,.dlg')) return; walkTo(e.clientX - scene.getBoundingClientRect().left); });
+
+/* ---------- diálogo digitado ---------- */
+const sayEl = $('#say'), full = sayEl.textContent;
+if (!reduce) {
+  sayEl.textContent = ''; let i = 0; const caret = document.createElement('span'); caret.className = 'caret';
+  const tick = () => { sayEl.textContent = full.slice(0, i); sayEl.append(caret); if (i++ < full.length) setTimeout(tick, full[i - 2] === '.' ? 220 : 18); };
+  setTimeout(tick, 500);
+}
+const opts = $$('#opts a');
+opts.forEach(a => a.addEventListener('mouseenter', () => { opts.forEach(o => o.classList.toggle('sel', o === a)); }));
+
+/* ---------- ficha: commits por mês ---------- */
+const months = [4,27,24,16,30,25,31,38,25,6,40,22,29,38,45,8,6,21,9,5,8,39,53,45,36,47,27,34,43,88,79,78,91,51,132,73,35];
+const mx = Math.max(...months);
+$('#cols').innerHTML = months.map(n => `<i style="height:${Math.max(3, n / mx * 100)}%"></i>`).join('');
+
+/* ---------- missões: abas ---------- */
+const tabs = $$('#qlist button');
+function openTab(i, focus) {
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; $('#q' + k).hidden = k !== i; });
+  if (focus) tabs[i].focus();
+  if (window.gsap && !reduce) gsap.from('#q' + i, { y: 10, opacity: 0, duration: .3, ease: 'steps(4)' });
+}
+tabs.forEach((t, i) => t.addEventListener('click', () => openTab(i)));
+$('#qlist').addEventListener('keydown', e => {
+  const i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+  if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); openTab((i + 1) % tabs.length, true); }
+  if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); openTab((i + tabs.length - 1) % tabs.length, true); }
+});
+const done = i => tabs[i].classList.add('done');
+
+/* missão 1: vender sem sinal */
+const pipe = $('#pipe'), cons = $('#cons'), qn = $('#qn'), sig = $('#sig'), nds = $$('.nd', pipe);
 let online = true, queue = [], seq = 48210, last = null, busy = Promise.resolve(), touched = false;
-const nodes = $$('.node', pipe);
-function log(t, c = '') {
-  const d = new Date(), hh = [d.getHours(), d.getMinutes(), d.getSeconds()].map(v => String(v).padStart(2, '0')).join(':');
-  const el = document.createElement('div'); el.className = c; el.textContent = `${hh}  ${t}`;
-  logEl.append(el); while (logEl.children.length > 7) logEl.firstChild.remove();
+function log(t, c = '') { const el = document.createElement('div'); el.className = c; el.textContent = '> ' + t; cons.append(el); while (cons.children.length > 6) cons.firstChild.remove(); }
+const cx = i => { const p = pipe.getBoundingClientRect(), r = $('.ic', nds[i]).getBoundingClientRect(); return r.left - p.left + r.width / 2 - 8; };
+async function hop(i, g) {
+  const pk = document.createElement('span'); pk.className = 'pk' + (g ? ' g' : ''); pipe.append(pk);
+  if (!reduce) await pk.animate([{ transform: `translateX(${cx(i)}px)` }, { transform: `translateX(${cx(i + 1)}px)` }], { duration: 480, easing: 'steps(8)' }).finished;
+  pk.remove(); nds[i + 1].classList.add('hit'); setTimeout(() => nds[i + 1].classList.remove('hit'), 300);
 }
-function center(i) { const p = pipe.getBoundingClientRect(), r = $('.ic', nodes[i]).getBoundingClientRect(); return r.left - p.left + r.width / 2 - 6; }
-async function hop(i, cls) {
-  const pk = document.createElement('span'); pk.className = 'pk ' + cls; pipe.append(pk);
-  const a = center(i), b = center(i + 1);
-  if (!reduce) await pk.animate([{ transform: `translateX(${a}px) scale(.6)` }, { transform: `translateX(${b}px) scale(1)` }], { duration: 520, easing: 'cubic-bezier(.65,0,.35,1)' }).finished;
-  pk.remove(); nodes[i + 1].classList.add('hit'); setTimeout(() => nodes[i + 1].classList.remove('hit'), 380);
-}
-function setQ() { qn.textContent = queue.length; qn.classList.toggle('on', queue.length > 0); }
+const setQ = () => { qn.textContent = queue.length; qn.classList.toggle('on', queue.length > 0); };
 async function send(id, dup) {
-  log(`POST /pedidos #${id}${dup ? ' (reenvio)' : ''}`, 'in');
-  await hop(0, '');
-  if (dup) { log(`#${id} já recebido: chave de idempotência, ignorado`, 'wa'); return; }
-  log(`201 Created · #${id} validado e salvo`, 'ok');
-  await hop(1, 'b2'); log(`evento PedidoCriado publicado na fila`);
-  await hop(2, 'b2'); log(`ERP confirmou o pedido #${id}`, 'ok');
+  log(`POST /pedidos #${id}${dup ? ' (reenvio)' : ''}`, 'in'); await hop(0);
+  if (dup) { log(`#${id} já existe: chave de idempotência, ignorado`, 'wa'); done(0); return; }
+  log(`201 Created #${id}`, 'ok'); await hop(1, 1); log('evento PedidoCriado na fila'); await hop(2, 1); log(`ERP confirmou #${id}`, 'ok');
 }
 function order() {
   const id = ++seq; last = id;
-  nodes[0].classList.add('hit'); setTimeout(() => nodes[0].classList.remove('hit'), 300);
-  if (!online) { queue.push(id); setQ(); log(`sem sinal: #${id} salvo no SQLite do aparelho`, 'wa'); return; }
+  if (!online) { queue.push(id); setQ(); log(`sem sinal: #${id} salvo no SQLite do celular`, 'wa'); return; }
   busy = busy.then(() => send(id));
 }
 function setOnline(v) {
-  online = v; sig.setAttribute('aria-checked', v); $('#sigl').textContent = v ? 'Com sinal' : 'Sem sinal'; pipe.classList.toggle('off', !v);
-  if (!v) { log('conexão perdida, app segue funcionando', 'wa'); return; }
-  if (!queue.length) { log('sinal de volta', 'in'); return; }
-  const q = queue.splice(0); setQ(); log(`sinal de volta: sincronizando ${q.length} pedido(s)`, 'in');
-  q.forEach(id => { busy = busy.then(() => send(id)); });
+  online = v; sig.setAttribute('aria-pressed', v); sig.textContent = 'Sinal: ' + (v ? 'ligado' : 'desligado'); pipe.classList.toggle('off', !v);
+  if (!v) return log('conexão caiu, o app segue vendendo', 'wa');
+  if (!queue.length) return log('sinal de volta', 'in');
+  const q = queue.splice(0); setQ(); log(`sinal de volta: enviando ${q.length} da fila`, 'in'); q.forEach(id => { busy = busy.then(() => send(id)); });
+  if (q.length) done(0);
 }
 const human = () => { touched = true; };
 $('#order').addEventListener('click', () => { human(); order(); });
-$('#dup').addEventListener('click', () => { human(); if (!last) return log('faça um pedido primeiro'); if (!online) return log('sem sinal: o reenvio fica para depois', 'wa'); busy = busy.then(() => send(last, true)); });
+$('#dup').addEventListener('click', () => { human(); if (!last) return log('faça um pedido primeiro'); if (!online) return log('sem sinal: reenvio fica para depois', 'wa'); busy = busy.then(() => send(last, true)); });
 sig.addEventListener('click', () => { human(); setOnline(!online); });
-log('app aberto · 0 pedidos na fila local');
+log('app aberto · fila local vazia');
 async function autoplay() {
   if (reduce) return;
-  await wait(1400);
   const steps = [() => order(), () => setOnline(false), () => order(), () => order(), () => setOnline(true), () => { busy = busy.then(() => send(last, true)); }];
-  while (!touched) {
-    for (const s of steps) { if (touched) return; s(); await wait(2300); }
-    await wait(3000);
-  }
+  while (!touched) { for (const s of steps) { if (touched || $('#q0').hidden) return; s(); await wait(2200); } await wait(3000); }
 }
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); autoplay(); } }).observe($('#demo'));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); autoplay(); } }, { threshold: .5 }).observe(pipe);
 
-/* ---------- o João em pixel art ---------- */
-const P = 'rpg/assets/player/Idle/';
-const dirs = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'];
-const dude = $('#dude'), dimg = $('#dudeimg'), bub = $('#bub');
-dirs.forEach(d => { new Image().src = P + 'rotations/' + d + '.png'; });
-['east', 'west', 'south', 'north'].forEach(d => { for (let i = 0; i < 6; i++) new Image().src = `${P}animations/Walk/${d}/frame_00${i}.png`; });
-let facing = 'south', walking = false, bt;
-function say(t, ms = 2600) { bub.textContent = t; bub.classList.add('on'); clearTimeout(bt); bt = setTimeout(() => bub.classList.remove('on'), ms); }
-addEventListener('pointermove', e => {
-  if (walking) return;
-  const r = dude.getBoundingClientRect(), a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
-  const d = dirs[(Math.round(a / (Math.PI / 4)) + 8) % 8];
-  if (d !== facing) { facing = d; dimg.src = P + 'rotations/' + d + '.png'; }
-}, { passive: true });
-const lines = ['Bora codar?', 'Já testou depois das 21h?', 'Clica em "Fazer um pedido" ali embaixo.', 'Desliga o sinal e vê o que acontece.', 'Tem uma cidade 3D lá embaixo, viu?', 'Café primeiro, deploy depois.'];
-let li = 0, pos = 0;
-dude.addEventListener('click', async () => {
-  human();
-  if (walking) return; walking = true;
-  const box = $('#demo').clientWidth - 160, to = Math.max(-box, Math.min(0, pos + (Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 120)));
-  const dir = to < pos ? 'west' : 'east';
-  say(lines[li++ % lines.length]);
-  if (!reduce) {
-    let f = 0; const iv = setInterval(() => { dimg.src = `${P}animations/Walk/${dir}/frame_00${f++ % 6}.png`; }, 110);
-    await dude.animate([{ transform: `translateX(${pos}px)` }, { transform: `translateX(${to}px)` }], { duration: Math.abs(to - pos) * 9 + 300, easing: 'linear', fill: 'forwards' }).finished;
-    clearInterval(iv);
-  } else dude.style.transform = `translateX(${to}px)`;
-  pos = to; facing = 'south'; dimg.src = P + 'rotations/south.png'; walking = false;
-});
-const _order = order;
-order = function () { const was = online; _order(); if (!was) say('Sem sinal. O pedido fica no celular até voltar.'); else if (Math.random() < .5) say('Lá vai pro ERP!', 1800); };
-const _setOnline = setOnline;
-setOnline = function (v) { const q = queue.length; _setOnline(v); if (v && q) say(`Voltou! Mandando os ${q} da fila.`); };
-
-/* ---------- faixa de tecnologias ---------- */
-const stack = ['Java 21', 'Spring Boot', 'Spring Integration', 'JPA / Hibernate', 'PostgreSQL', 'Oracle', 'Redis', 'AWS Lambda', 'SQS', 'ECS', 'S3', 'DynamoDB', 'Terraform', 'Docker', 'GitHub Actions', 'Prometheus', 'Flutter', 'Dart', 'BLoC', 'SQLite', 'Sentry', 'Next.js'];
-const half = stack.map(s => `<span>${s}</span>`).join('');
-$('#mq').innerHTML = half + half;
-
-/* ---------- commits por mês (do git) ---------- */
-const months = [["2023-12",4],["2024-01",27],["2024-02",24],["2024-03",16],["2024-04",30],["2024-05",25],["2024-06",31],["2024-07",38],["2024-08",25],["2024-09",6],["2024-10",40],["2024-11",22],["2024-12",29],["2025-01",38],["2025-02",45],["2025-03",8],["2025-04",6],["2025-05",21],["2025-06",9],["2025-07",5],["2025-08",8],["2025-09",39],["2025-10",53],["2025-11",45],["2025-12",36],["2026-01",47],["2026-02",27],["2026-03",34],["2026-04",43],["2026-05",88],["2026-06",79],["2026-07",78],["2026-08",91],["2026-09",51],["2026-10",132],["2026-11",73],["2026-12",35]];
-const mx = Math.max(...months.map(m => m[1]));
-const mn = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-$('#bars').innerHTML = months.map(([m, n]) => `<i style="height:${Math.max(3, n / mx * 100)}%" data-t="${mn[+m.slice(5) - 1]}/${m.slice(2, 4)}: ${n}"></i>`).join('');
-
-/* ---------- 01 motor de preço ---------- */
+/* missão 2: motor de preço */
 const rules = [
   { id: 'cli', n: 'Desconto do cliente', f: p => p * .92, d: '−8%' },
   { id: 'com', n: 'Faixa de comissão', f: p => p * .97, d: '−3%' },
-  { id: 'aut', n: 'Preço autorizado', f: p => Math.max(p, 90), d: 'piso R$ 90' },
+  { id: 'aut', n: 'Preço autorizado', f: p => Math.max(p, 90), d: 'piso 90' },
   { id: 'st', n: 'ST + MVA', f: p => p * 1.12, d: '+12%' },
 ];
-const on = new Set(['cli', 'com', 'aut']);
-let shown = 100;
+const on = new Set(['cli', 'com', 'aut']); let shown = 100;
 function price() {
-  let p = 100; const rows = [`<div><span>preço de tabela</span><span>${brl(100)}</span></div>`];
-  for (const r of rules) if (on.has(r.id)) { const q = r.f(p); rows.push(`<div><span>${r.n} <span style="color:var(--dim)">${r.d}</span></span><span>${brl(q)}</span></div>`); p = q; }
+  let p = 100; const rows = [`<div><span>tabela</span><span>${brl(100)}</span></div>`];
+  for (const r of rules) if (on.has(r.id)) { p = r.f(p); rows.push(`<div><span>${r.n} <span style="opacity:.55">${r.d}</span></span><span>${brl(p)}</span></div>`); }
   $('#steps').innerHTML = rows.join('');
   const el = $('#final'), from = shown; shown = p;
-  if (window.gsap && !reduce) { const o = { v: from }; gsap.to(o, { v: p, duration: .6, ease: 'power3.out', onUpdate: () => el.textContent = brl(o.v) }); } else el.textContent = brl(p);
+  if (window.gsap && !reduce) { const o = { v: from }; gsap.to(o, { v: p, duration: .5, ease: 'steps(10)', onUpdate: () => el.textContent = brl(o.v) }); } else el.textContent = brl(p);
 }
 $('#rules').innerHTML = rules.map(r => `<button class="chip" type="button" data-r="${r.id}" aria-pressed="${on.has(r.id)}">${r.n}</button>`).join('');
-$('#rules').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.r; on.has(id) ? on.delete(id) : on.add(id); b.setAttribute('aria-pressed', on.has(id)); price(); });
+$('#rules').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.r; on.has(id) ? on.delete(id) : on.add(id); b.setAttribute('aria-pressed', on.has(id)); price(); done(1); });
 price();
 
-/* ---------- 02 lock de job ---------- */
-const lockBtn = $('#lockon');
+/* missão 3: lock */
+const lockBtn = $('#lockon'); let firing = false;
 lockBtn.addEventListener('click', () => { const v = lockBtn.getAttribute('aria-pressed') !== 'true'; lockBtn.setAttribute('aria-pressed', v); lockBtn.textContent = v ? 'Com lock' : 'Sem lock'; });
-let firing = false;
 $('#fire').addEventListener('click', async () => {
   if (firing) return; firing = true;
-  const withLock = lockBtn.getAttribute('aria-pressed') === 'true';
-  const inst = [$('#iA'), $('#iB')]; const res = $('#lockres');
-  inst.forEach(i => { i.className = ''; $('span', i).textContent = 'tentando pegar o lock…'; $('.prog i', i).style.cssText = 'width:0'; });
+  const wl = lockBtn.getAttribute('aria-pressed') === 'true', inst = [$('#iA'), $('#iB')], res = $('#lockres');
+  inst.forEach(i => { i.className = ''; $('span', i).textContent = 'tentando pegar o lock…'; $('.pg i', i).style.width = '0'; });
   res.innerHTML = '&nbsp;'; await wait(500);
   const win = Math.random() < .5 ? 0 : 1;
   inst.forEach((i, k) => {
-    const runs = !withLock || k === win;
-    i.className = runs ? (withLock ? 'run' : 'dup') : 'skip';
-    $('span', i).textContent = runs ? 'executando o job' : 'lock ocupado: pula';
-    if (runs) { const bar = $('.prog i', i); bar.style.background = withLock ? 'var(--back)' : 'var(--hot)'; if (reduce) bar.style.width = '100%'; else bar.animate([{ width: '0%' }, { width: '100%' }], { duration: 1400, easing: 'ease-out', fill: 'forwards' }); }
+    const runs = !wl || k === win; i.className = runs ? (wl ? 'run' : 'dup') : 'skip';
+    $('span', i).textContent = runs ? 'executando' : 'lock ocupado: pula';
+    if (runs) { const b = $('.pg i', i); b.style.background = wl ? 'var(--grn)' : 'var(--red)'; reduce ? b.style.width = '100%' : b.animate([{ width: '0%' }, { width: '100%' }], { duration: 1300, easing: 'steps(10)', fill: 'forwards' }); }
   });
-  await wait(1500);
-  res.innerHTML = withLock ? '<span class="b">1 execução.</span> Cada cliente recebe o aviso uma vez.' : '<span class="h">2 execuções.</span> Cada cliente recebe o aviso em dobro.';
-  firing = false;
+  await wait(1400);
+  res.innerHTML = wl ? '<b>1 execução.</b> Cada cliente recebe o aviso uma vez.' : '<b style="color:#c92a2a">2 execuções.</b> Cada cliente recebe o aviso em dobro.';
+  firing = false; done(2);
 });
 
-/* ---------- 03 CDC x BULK ---------- */
-const items = ['Arroz 5 kg', 'Feijão 1 kg', 'Óleo 900 ml', 'Café 500 g', 'Queijo prato', 'Presunto', 'Leite 1 l', 'Manteiga 200 g'];
-$('#tbl').innerHTML = items.map(n => `<div><span>${n}</span><span class="v">v${1 + Math.floor(Math.random() * 3)}</span></div>`).join('');
+/* missão 4: CDC x BULK */
+const items = ['Arroz 5 kg', 'Feijão 1 kg', 'Óleo 900 ml', 'Café 500 g', 'Queijo prato', 'Presunto', 'Leite 1 l', 'Manteiga'];
+$('#tbl').innerHTML = items.map((n, i) => `<div><span>${n}</span><span class="v">v${1 + i % 3}</span></div>`).join('');
 let mode = 'cdc', syncing = false;
 $$('[data-m]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
 $('#sync').addEventListener('click', async () => {
   if (syncing) return; syncing = true;
-  const rows = $$('#tbl div'), res = $('#syncres');
-  rows.forEach(r => r.className = '');
-  const changed = new Set(); while (changed.size < 2) changed.add(Math.floor(Math.random() * rows.length));
-  res.textContent = 'check query: algo mudou desde a última execução?'; await wait(700);
-  changed.forEach(i => rows[i].className = 'chg'); res.textContent = `sim, ${changed.size} produtos mudaram.`; await wait(800);
+  const rows = $$('#tbl div'), res = $('#syncres'); rows.forEach(r => r.className = '');
+  const ch = new Set(); while (ch.size < 2) ch.add(Math.floor(Math.random() * rows.length));
+  res.textContent = 'check query: algo mudou?'; await wait(600);
+  ch.forEach(i => rows[i].className = 'chg'); res.textContent = `sim, ${ch.size} produtos mudaram.`; await wait(700);
   let n = 0;
-  for (let i = 0; i < rows.length; i++) {
-    if (mode === 'cdc' && !changed.has(i)) continue;
-    rows[i].className = 'sent'; const v = $('.v', rows[i]); if (changed.has(i)) v.textContent = 'v' + (+v.textContent.slice(1) + 1);
-    n++; await wait(140);
-  }
-  res.innerHTML = mode === 'cdc' ? `<span class="b">CDC: ${n} linhas enviadas</span> em vez de ${rows.length}.` : `<span class="h">BULK: ${n} linhas enviadas</span>, inclusive as que não mudaram.`;
-  syncing = false;
+  for (let i = 0; i < rows.length; i++) { if (mode === 'cdc' && !ch.has(i)) continue; rows[i].className = 'sent'; const v = $('.v', rows[i]); if (ch.has(i)) v.textContent = 'v' + (+v.textContent.slice(1) + 1); n++; await wait(120); }
+  res.innerHTML = mode === 'cdc' ? `<b>CDC: ${n} linhas</b> em vez de ${rows.length}.` : `<b style="color:#c92a2a">BULK: ${n} linhas</b>, inclusive as que não mudaram.`;
+  syncing = false; done(3);
 });
 
-/* ---------- 04 relógio dos testes ---------- */
-const hr = $('#hr'), hro = $('#hro'), t1 = $('#t1');
-function clock() {
-  const m = +hr.value, h = Math.floor(m / 60), mm = m % 60;
-  hro.textContent = `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
-  const bad = h >= 21; t1.textContent = bad ? 'falhou: em UTC já é amanhã' : 'passou'; t1.className = bad ? 'fail' : 'pass';
-}
+/* missão 5: relógio */
+const hr = $('#hr'), hro = $('#hro'), tA = $('#tA');
+function clock() { const m = +hr.value, h = Math.floor(m / 60); hro.textContent = `${String(h).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; const bad = h >= 21; tA.textContent = bad ? 'falhou: em UTC já é amanhã' : 'passou'; tA.className = bad ? 'fail' : 'pass'; if (bad) done(4); }
 hr.addEventListener('input', clock); clock();
 
-/* ---------- Flutter: celular que acompanha o texto ---------- */
-const fs = $$('.fs'), scr = $$('.scr');
-const show = (i) => { fs.forEach(x => x.classList.toggle('on', +x.dataset.s === i)); scr.forEach(x => x.classList.toggle('on', +x.dataset.s === i)); };
-const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(+e.target.dataset.s); }), { rootMargin: '-45% 0px -45% 0px' });
-fs.forEach(x => fio.observe(x));
-
-/* ---------- projetos ---------- */
+/* ---------- inventário ---------- */
 const projects = [
-  { g:'back', img:'segalas-ecommerce.jpg', k:'Backend', t:'Um backend, quatro aplicativos', d:'Monolito Spring Boot multi-tenant que serve a loja B2B, o painel admin, o onboarding e o app de vendas.', s:['Java 21','Spring Boot','PostgreSQL','Redis'] },
-  { g:'back', img:'integration-platform.jpg', k:'Backend', t:'ERP legado e nuvem trocando pedidos', d:'Client on-premise, middleware com fila e orquestrador entre o ERP Oracle e a plataforma B2B.', s:['Java','Oracle','SQS'] },
-  { g:'back', img:'offline-integrator.jpg', k:'Backend', t:'O integrador do app offline', d:'Jobs em duas fases, CDC e BULK, check query, versionamento com rollback automático e configs no DynamoDB.', s:['Spring Boot 3.5','DynamoDB','Prometheus'] },
-  { g:'flutter', img:'salesforce-mobile.jpg', k:'Flutter', t:'Vender até sem sinal', d:'App offline-first da força de vendas, com preço calculado no aparelho e sincronização em segundo plano.', s:['Flutter','SQLite','Sentry'] },
-  { g:'flutter', img:'register-flow.jpg', k:'Flutter', t:'Cadastro em etapas', d:'Onboarding de clientes com upload de documentos e geocoding.', s:['Flutter','Multi-step'] },
-  { g:'back', img:'infra-terraform.jpg', k:'Infra', t:'Nenhum clique no console', d:'Boa parte da AWS do ecossistema versionada em Terraform, em quatro ambientes.', s:['Terraform','AWS','Actions'] },
-  { g:'web', img:'backoffice.jpg', k:'Web', t:'Painel admin com assistente de IA', d:'Next.js 16 com Server Components e Vercel AI SDK.', s:['Next.js','React 19'] },
-  { g:'web', img:'ecommerce-front.jpg', k:'Web', t:'Loja B2B white-label', d:'SPA React + Vite multi-tenant para clientes e representantes.', s:['React','Vite'] },
-  { g:'pessoal', img:'nossomes.jpg', k:'Pessoal', t:'Nosso Mês', d:'As finanças do casal num lugar só: cada um lança o seu, e os dois veem o mês inteiro.', s:['PWA'], url:'https://nossomes.jopes.com.br/?demo=exemplo', cta:'Abrir a demonstração' },
-  { g:'pessoal', img:'commitclock.jpg', k:'Pessoal', t:'CommitClock', d:'Foto do cartão ponto vira lançamentos no Clockify, cruzados com os commits.', s:['Groq','GitHub API'] },
-  { g:'pessoal', img:'kira-semi-joias.jpg', k:'Pessoal', t:'Kira Semi Joias', d:'Loja Next.js com checkout pelo WhatsApp e backoffice editável.', s:['Next.js'] },
+  { g:'back', img:'segalas-ecommerce.jpg', t:'Um backend, quatro apps', d:'Monolito Spring Boot multi-tenant.' },
+  { g:'back', img:'integration-platform.jpg', t:'ERP legado ↔ nuvem', d:'Client, middleware com fila e orquestrador.' },
+  { g:'back', img:'offline-integrator.jpg', t:'Integrador do app offline', d:'Jobs em duas fases, CDC e BULK.' },
+  { g:'flutter', img:'salesforce-mobile.jpg', t:'App de vendas offline', d:'Preço no aparelho e sync em segundo plano.' },
+  { g:'flutter', img:'register-flow.jpg', t:'Cadastro em etapas', d:'Documentos e geocoding.' },
+  { g:'back', img:'infra-terraform.jpg', t:'AWS em Terraform', d:'Quatro ambientes versionados.' },
+  { g:'web', img:'backoffice.jpg', t:'Painel admin com IA', d:'Next.js 16 e AI SDK.' },
+  { g:'web', img:'ecommerce-front.jpg', t:'Loja B2B white-label', d:'React + Vite multi-tenant.' },
+  { g:'pessoal', img:'nossomes.jpg', t:'Nosso Mês', d:'As finanças do casal num lugar só.', url:'https://nossomes.jopes.com.br/?demo=exemplo' },
+  { g:'pessoal', img:'commitclock.jpg', t:'CommitClock', d:'Cartão ponto vira timesheet.' },
+  { g:'pessoal', img:'kira-semi-joias.jpg', t:'Kira Semi Joias', d:'Loja com checkout no WhatsApp.' },
 ];
-const col = { back: 'var(--back)', flutter: 'var(--flut)', web: '#c7a6ff', pessoal: 'var(--hot)' };
-$('#grid').innerHTML = projects.map(p => `<article class="card" data-g="${p.g}"><div class="shot"><img src="img/${p.img}" alt="" loading="lazy"></div><div class="meta"><span class="kd" style="color:${col[p.g]}">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p>${p.url ? `<a class="go" href="${p.url}">${p.cta} ↗</a>` : ''}<div class="st">${p.s.map(x => `<span>${x}</span>`).join('')}</div></div></article>`).join('');
+const lab = { back: ['Backend', '#2b8a3e'], flutter: ['Flutter', '#1971c2'], web: ['Web', '#7048e8'], pessoal: ['Pessoal', '#d9480f'] };
+$('#inv').innerHTML = projects.map(p => {
+  const tag = p.url ? 'a' : 'article', href = p.url ? ` href="${p.url}"` : '';
+  return `<${tag} class="it"${href} data-g="${p.g}"><div class="im"><img src="img/${p.img}" alt="" loading="lazy"></div><div class="mt"><span class="ty" style="color:${lab[p.g][1]}">${lab[p.g][0]}</span><h3>${p.t}</h3><p>${p.d}</p>${p.url ? '<span class="go">Abrir demo ↗</span>' : ''}</div></${tag}>`;
+}).join('');
 const groups = [['all', 'Tudo'], ['back', 'Backend'], ['flutter', 'Flutter'], ['web', 'Web'], ['pessoal', 'Pessoais']];
 $('#flt').innerHTML = groups.map(([g, l], i) => `<button class="chip" type="button" data-g="${g}" aria-pressed="${i === 0}">${l}</button>`).join('');
 $('#flt').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   $$('#flt button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  const cards = $$('.card');
-  cards.forEach(c => c.hidden = b.dataset.g !== 'all' && c.dataset.g !== b.dataset.g);
-  if (window.gsap && !reduce) gsap.fromTo(cards.filter(c => !c.hidden), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .05, ease: 'power3.out' });
-  if (window.ScrollTrigger) ScrollTrigger.refresh();
-});
-if (!reduce) $$('.card').forEach(c => {
-  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(800px) rotateX(${-y * 5}deg) rotateY(${x * 6}deg) translateY(-3px)`; });
-  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  const shown = $$('.it').filter(c => !(c.hidden = b.dataset.g !== 'all' && c.dataset.g !== b.dataset.g));
+  if (window.gsap && !reduce) gsap.from(shown, { y: 12, opacity: 0, duration: .3, stagger: .04, ease: 'steps(4)' });
 });
 
-/* ---------- cartas ---------- */
-const letters = [
-  { q:'Peça-chave na construção do backend. Entrega rápido, sem abrir mão de boas práticas.', n:'Kauan Curbani', r:'Supervisionou o João por 2 anos', a:'kauan-curbani.webp' },
-  { q:'Evoluiu rápido de assistente de TI a desenvolvedor.', n:'Alessandro Elias', r:'Tech Lead', a:'alessandro.webp' },
-  { q:'Será peça fundamental em qualquer equipe que atuar.', n:'Fernando Junior', r:'Engenheiro de software sênior', a:'fernando.webp' },
-  { q:'Trabalhar com ele eleva o nível de quem está ao redor.', n:'Joao Vargas', r:'Trabalhou na mesma equipe', a:'vargas.webp' },
-  { q:'Seu trabalho é excepcional.', n:'Felipe Baer', r:'Desenvolvedor full-stack', a:'baer.webp' },
+/* ---------- grupo ---------- */
+const party = [
+  { k:'KAUAN', q:'Peça-chave na construção do backend. Entrega rápido, sem abrir mão de boas práticas e organização.', r:'Kauan Curbani · supervisionou o João por 2 anos', a:'kauan-curbani.webp' },
+  { k:'ALESSANDRO', q:'Evoluiu rápido de assistente de TI a desenvolvedor.', r:'Alessandro Elias · Tech Lead', a:'alessandro.webp' },
+  { k:'FERNANDO', q:'Será peça fundamental em qualquer equipe que atuar.', r:'Fernando Junior · engenheiro de software sênior', a:'fernando.webp' },
+  { k:'VARGAS', q:'Trabalhar com ele eleva o nível de quem está ao redor.', r:'Joao Vargas · trabalhou na mesma equipe', a:'vargas.webp' },
+  { k:'BAER', q:'Seu trabalho é excepcional.', r:'Felipe Baer · desenvolvedor full-stack', a:'baer.webp' },
 ];
-const lh = letters.map(l => `<figure><blockquote>“${l.q}”</blockquote><figcaption><img src="img/avatars/${l.a}" alt="" loading="lazy"><span><b>${l.n}</b>${l.r}</span></figcaption></figure>`).join('');
-$('#lt').innerHTML = reduce ? lh : lh + lh.replaceAll('<figure>', '<figure aria-hidden="true">');
+$('#por').innerHTML = party.map((p, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="Ouvir ${p.r.split(' · ')[0]}"><img src="img/avatars/${p.a}" alt=""></button>`).join('');
+let typing;
+function speak(i) {
+  const p = party[i]; $('#qn2').textContent = p.k; $('#qr').textContent = p.r;
+  $$('#por button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  const el = $('#qq'); clearTimeout(typing);
+  if (reduce) { el.textContent = `“${p.q}”`; return; }
+  const t = `“${p.q}”`; let n = 0; const go = () => { el.textContent = t.slice(0, ++n); if (n < t.length) typing = setTimeout(go, 16); }; go();
+}
+$$('#por button').forEach((b, i) => b.addEventListener('click', () => speak(i)));
+speak(0);
 
-/* ---------- copiar e-mail ---------- */
+/* ---------- contato ---------- */
 const copy = $('#copy');
 copy.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('jpauloo.2003@gmail.com'); copy.textContent = 'Copiado ✓'; }
-  catch (e) { copy.textContent = 'Selecione o e-mail ao lado'; }
+  try { await navigator.clipboard.writeText('jpauloo.2003@gmail.com'); copy.textContent = 'Salvo! ✓'; }
+  catch (e) { copy.textContent = 'Selecione o e-mail acima'; }
   setTimeout(() => { copy.textContent = 'Copiar e-mail'; }, 2200);
 });
 
-/* ---------- navegação lateral do backend (sem pin) ---------- */
-const track = $('#track');
-const stepX = d => track.scrollBy({ left: d * (track.firstElementChild.offsetWidth + 18), behavior: reduce ? 'auto' : 'smooth' });
-$('#hp').addEventListener('click', () => stepX(-1)); $('#hn').addEventListener('click', () => stepX(1));
-
-/* ---------- animações (GSAP) ---------- */
-function countUp(el) {
-  const n = +el.dataset.n, pre = el.dataset.pre || '', suf = el.dataset.suf || '', o = { v: 0 };
-  gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', onUpdate: () => el.textContent = pre + Math.round(o.v).toLocaleString('pt-BR') + suf });
-}
+/* ---------- animações ---------- */
+const fillBars = () => $$('.bar .t i').forEach(i => i.style.width = i.dataset.w + '%');
 if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.from('#h1 .ln>span', { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .12 });
-  gsap.from('.hero .lead, .hero .acts, .me, .hero .tag', { y: 18, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, delay: .35 });
-  gsap.from('#demo', { y: 40, opacity: 0, scale: .97, duration: 1.1, ease: 'power3.out', delay: .25 });
-  gsap.from('.node', { y: 14, opacity: 0, duration: .6, stagger: .1, delay: .7, ease: 'back.out(2)' });
-  ScrollTrigger.batch('.rv', { start: 'top 85%', once: true, onEnter: els => gsap.from(els, { y: 30, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1 }) });
-  ScrollTrigger.create({ trigger: '.cnt', start: 'top 85%', once: true, onEnter: () => $$('.cnt b').forEach(countUp) });
-  gsap.from('#bars i', { scaleY: 0, duration: .8, ease: 'power3.out', stagger: .02, scrollTrigger: { trigger: '#bars', start: 'top 85%' } });
-  ScrollTrigger.batch('.card', { start: 'top 90%', once: true, onEnter: els => gsap.from(els, { y: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08 }) });
-  gsap.fromTo('#tlf', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#tl', start: 'top 85%', end: 'bottom 60%', scrub: true } });
-  gsap.from('#tl > div', { y: 20, opacity: 0, stagger: .15, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: '#tl', start: 'top 85%' } });
-  gsap.to('#gimg', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.game', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.ct h2', { y: 60, opacity: 0, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '.ct', start: 'top 80%' } });
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1000px)', () => {
-    const sec = $('#backend'); sec.classList.add('pin');
-    const dist = () => track.scrollWidth - innerWidth + 40;
-    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 } });
-    return () => { sec.classList.remove('pin'); tw.scrollTrigger && tw.scrollTrigger.kill(); gsap.set(track, { x: 0 }); };
-  });
-  addEventListener('load', () => ScrollTrigger.refresh());
-}
+  gsap.from('.dlg', { y: 30, opacity: 0, duration: .5, ease: 'steps(6)' });
+  gsap.from('#dude', { y: -260, duration: .7, ease: 'bounce.out', delay: .2 });
+  ScrollTrigger.batch('.rv', { start: 'top 88%', once: true, onEnter: els => gsap.from(els, { y: 24, opacity: 0, duration: .5, ease: 'steps(6)', stagger: .1 }) });
+  ScrollTrigger.create({ trigger: '.xp', start: 'top 80%', once: true, onEnter: () => {
+    fillBars();
+    $$('.tot b').forEach(el => { const n = +el.dataset.n, o = { v: 0 }; gsap.to(o, { v: n, duration: 1.4, ease: 'power2.out', onUpdate: () => el.textContent = (el.dataset.p || '') + Math.round(o.v).toLocaleString('pt-BR') + (el.dataset.s || '') }); });
+    gsap.from('#cols i', { scaleY: 0, duration: .5, ease: 'steps(5)', stagger: .015 });
+  } });
+  ScrollTrigger.batch('.it', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { y: 20, opacity: 0, duration: .4, ease: 'steps(5)', stagger: .05 }) });
+  gsap.from('.save .dlg', { scale: .9, opacity: 0, duration: .4, ease: 'steps(5)', scrollTrigger: { trigger: '.save', start: 'top 80%' } });
+} else fillBars();
 }
 </script>
 </body>

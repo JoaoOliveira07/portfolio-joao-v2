@@ -10,12 +10,12 @@ Inclui o **JOPES.EXE** (o currículo como jogo 3D) em [`rpg/`](rpg/).
 
 ## Página inicial nova (dez/2026)
 
-A página inicial (`index.html`) é o portfólio em forma de jogo, no estilo do JOPES.EXE: cenário pixel com o boneco
-do jogo (`rpg/assets/player`) e diálogo de RPG, ficha do personagem com commits reais, diário de missões com cinco
-demos (pedido offline, motor de preço, lock de job, CDC x BULK, relógio dos testes), inventário de projetos e o grupo
-de colegas. Animações com GSAP pela cdnjs. O jornal continua inteiro em `jornal.html`, e os endereços antigos do
-`vercel.json` apontam para ele. Os dados ficam em listas no `<script>` do fim do `index.html`: `months`, `rules`,
-`projects`, `party` e `quips`.
+A página inicial (`index.html`) é o portfólio profissional: topo com nível, experiência e contatos, casos técnicos
+com cinco demos (pedido offline, motor de preço, lock de job, CDC x BULK, relógio dos testes), experiência, stack,
+projetos e recomendações. O boneco do jogo (`rpg/assets/player`) aparece como assinatura no topo e no bônus.
+Animações com GSAP pela cdnjs. O jornal continua inteiro em `jornal.html`, e os endereços antigos do `vercel.json`
+apontam para ele. Os dados ficam no `<script>` do fim do `index.html` (`rules`, `projects`, `quips`); experiência e
+stack estão no HTML.
 
 ## Rodar localmente
 

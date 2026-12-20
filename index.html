@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="O Jopes">
   <meta property="og:title" content="João Paulo Oliveira, engenheiro backend e Flutter">
-  <meta property="og:description" content="Engenheiro backend pleno (Java, Spring Boot, AWS) que também entrega Flutter. Casos técnicos interativos, experiência, projetos e contato.">
+  <meta property="og:description" content="Engenheiro backend pleno (Java, Spring Boot, AWS) que também entrega Flutter. Casos técnicos interativos, experiência, projetos e recomendações. Em português e inglês.">
   <meta property="og:url" content="https://www.jopes.com.br/">
   <meta property="og:image" content="https://www.jopes.com.br/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -24,6 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.jopes.com.br/">
   <link rel="alternate" hreflang="pt-BR" href="https://www.jopes.com.br/">
+  <link rel="alternate" hreflang="en" href="https://www.jopes.com.br/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://www.jopes.com.br/">
   <!-- Dados estruturados: ajudam o Google a entender que a página é o perfil de uma pessoa. -->
   <script type="application/ld+json">
@@ -85,14 +86,15 @@ h2{font-size:clamp(26px,2.6vw,34px)}
 .nav nav a{font-size:15px;color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:6px}
 .nav nav a:hover{color:var(--ink);background:var(--soft)}
 .nav .btn{min-height:38px;padding:0 14px;font-size:14px}
+.lang{min-width:44px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;font:600 13px Geist,sans-serif;color:var(--ink2);cursor:pointer}.lang:hover{border-color:#c9ccd3;color:var(--ink)}
 .nav nav a.btn{color:#fff}.nav nav a.btn:hover{background:#2a2f37;color:#fff}
 @media(max-width:760px){.nav nav .o{display:none}}
-@media(max-width:440px){.brand .ln{display:none}.facts b{font-size:14px}.facts div{padding:10px 12px}}
+@media(max-width:440px){.nav nav a[href="#contato"]{display:none}.brand .ln{display:none}.facts b{font-size:14px}.facts div{padding:10px 12px}}
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#topo"><i>JP</i>João Paulo<span class="ln">&nbsp;Oliveira</span></a>
-    <nav aria-label="Seções"><a class="o" href="#casos">Casos</a><a class="o" href="#experiencia">Experiência</a><a class="o" href="#projetos">Projetos</a><a href="#contato">Contato</a><a class="btn" href="cv/cv-pt.pdf">Currículo</a></nav>
+    <a class="brand" href="#topo"><i>JP</i><span>João Paulo<span class="ln"> Oliveira</span></span></a>
+    <nav aria-label="Seções"><a data-t="t1" class="o" href="#casos">Casos</a><a data-t="t2" class="o" href="#experiencia">Experiência</a><a data-t="t3" class="o" href="#projetos">Projetos</a><a data-t="t4" href="#contato">Contato</a><button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button><a class="btn" href="cv/cv-pt.pdf" data-cv data-t="cvn">Currículo</a></nav>
   </div>
 </header>
 
@@ -129,18 +131,18 @@ h2{font-size:clamp(26px,2.6vw,34px)}
 <section class="hero" id="topo">
   <div class="wrap">
     <div>
-      <span class="avail"><i></i>Pleno na Segala's Alimentos</span>
-      <h1>Engenheiro backend que também entrega <em>Flutter</em>.</h1>
-      <p class="lead">Construo APIs e integrações em Java, Spring Boot e AWS, e apps Flutter offline-first. Hoje cuido das duas pontas do e-commerce B2B da Segala's Alimentos.</p>
-      <div class="facts"><div><small>Nível</small><b>Pleno</b></div><div><small>Experiência</small><b>3 anos</b></div><div><small>Local</small><b>Blumenau, SC</b></div></div>
-      <div class="acts"><a class="btn" href="#casos">Ver casos técnicos</a><a class="btn o" href="cv/cv-pt.pdf">Baixar currículo</a><a class="btn o" href="https://www.linkedin.com/in/joaooliveira07/">LinkedIn</a></div>
+      <span data-t="t5" class="avail"><i></i>Pleno na Segala's Alimentos</span>
+      <h1 data-t="t6">Engenheiro backend que também entrega <em>Flutter</em>.</h1>
+      <p data-t="t7" class="lead">No time do e-commerce B2B da Segala's Alimentos, trabalho nas APIs, nas integrações com o ERP e no app de vendas em Flutter.</p>
+      <div class="facts"><div><small data-t="t8">Nível</small><b data-t="t9">Pleno</b></div><div><small data-t="t10">Experiência</small><b data-t="t11">3 anos</b></div><div><small data-t="t12">Local</small><b data-t="t13">Blumenau, SC</b></div></div>
+      <div class="acts"><a data-t="t14" class="btn" href="#casos">Ver casos técnicos</a><a class="btn o" href="cv/cv-pt.pdf" data-cv data-t="cvd">Baixar currículo</a><a class="btn o" href="https://www.linkedin.com/in/joaooliveira07/">LinkedIn</a></div>
     </div>
     <div class="stage" id="stage" aria-label="Personagem em pixel art do João; clique para ele andar">
       <span class="grid" aria-hidden="true"></span>
       <div class="card"><img src="img/eu.webp" alt="" width="36" height="36"><span><b>João Paulo Oliveira</b>Java · Spring Boot · AWS · Flutter</span></div>
       <span class="floor" aria-hidden="true"></span>
       <div class="dude" id="dude" aria-hidden="true"><span class="bub" id="bub"></span><img id="dimg" src="rpg/assets/player/Idle/rotations/south.png" alt="" width="48" height="48"></div>
-      <span class="cap" aria-hidden="true">eu, no meu jogo · clique</span>
+      <span data-t="t15" class="cap" aria-hidden="true">eu, no meu jogo · clique</span>
     </div>
   </div>
 </section>
@@ -156,10 +158,10 @@ h2{font-size:clamp(26px,2.6vw,34px)}
 </style>
 <section class="nums" aria-label="Números">
   <div class="wrap">
-    <div><b data-n="1408">1.408</b><span>commits em produção</span></div>
-    <div><b data-n="3">3</b><span>sistemas que mantenho</span></div>
-    <div><b data-n="166">166</b><span>commits de testes</span></div>
-    <div><b data-n="5">5</b><span>recomendações de colegas</span></div>
+    <div><b data-n="1408">1.408</b><span data-t="t16">commits em produção</span></div>
+    <div><b data-n="3">3</b><span data-t="t17">sistemas que mantenho</span></div>
+    <div><b data-n="166">166</b><span data-t="t18">commits de testes</span></div>
+    <div><b data-n="5">5</b><span data-t="t19">recomendações de colegas</span></div>
   </div>
 </section>
 
@@ -224,21 +226,21 @@ pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pr
 </style>
 <section class="sec" id="casos" aria-labelledby="cs-t">
   <div class="wrap">
-    <div class="head"><div><span class="lbl">Casos técnicos</span><h2 id="cs-t">Problemas reais, resolvidos em produção.</h2><p>Cada caso tem uma demonstração simplificada para você testar. Sem dados da empresa; valores ilustrativos.</p></div></div>
+    <div class="head"><div><span data-t="t20" class="lbl">Casos técnicos</span><h2 data-t="t21" id="cs-t">Problemas reais, resolvidos em produção.</h2><p data-t="t22">Cada caso tem uma demonstração simplificada para você testar. Sem dados da empresa; valores ilustrativos.</p></div></div>
     <div class="cases">
       <ul class="clist" role="tablist" aria-label="Casos" id="clist">
-        <li><button role="tab" type="button" id="t0" aria-controls="c0" aria-selected="true"><b>Vender sem sinal</b><small>Flutter + backend</small></button></li>
-        <li><button role="tab" type="button" id="t1" aria-controls="c1" aria-selected="false" tabindex="-1"><b>Motor de preço</b><small>Strategy · backend e app</small></button></li>
-        <li><button role="tab" type="button" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1"><b>Job agendado sem duplicar</b><small>concorrência</small></button></li>
-        <li><button role="tab" type="button" id="t3" aria-controls="c3" aria-selected="false" tabindex="-1"><b>Sincronizar com o ERP</b><small>CDC, BULK e rollback</small></button></li>
-        <li><button role="tab" type="button" id="t4" aria-controls="c4" aria-selected="false" tabindex="-1"><b>O teste das 21h</b><small>testes determinísticos</small></button></li>
+        <li><button role="tab" type="button" id="t0" aria-controls="c0" aria-selected="true"><b data-t="t23">Vender sem sinal</b><small data-t="t24">Flutter + backend</small></button></li>
+        <li><button role="tab" type="button" id="t1" aria-controls="c1" aria-selected="false" tabindex="-1"><b data-t="t25">Motor de preço</b><small data-t="t26">Strategy · backend e app</small></button></li>
+        <li><button role="tab" type="button" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1"><b data-t="t27">Job agendado sem duplicar</b><small data-t="t28">concorrência</small></button></li>
+        <li><button role="tab" type="button" id="t3" aria-controls="c3" aria-selected="false" tabindex="-1"><b data-t="t29">Sincronizar com o ERP</b><small data-t="t30">CDC, BULK e rollback</small></button></li>
+        <li><button role="tab" type="button" id="t4" aria-controls="c4" aria-selected="false" tabindex="-1"><b data-t="t31">O teste das 21h</b><small data-t="t32">testes determinísticos</small></button></li>
       </ul>
       <div>
         <article class="panel" role="tabpanel" id="c0" aria-labelledby="t0">
-          <h3>Pedidos que não se perdem sem internet</h3>
-          <div class="pm"><div><small>Problema</small><p>Vendedores visitam clientes sem sinal e não podem perder pedido nem gravar em duplicidade.</p></div><div><small>O que eu fiz</small><p>Fila local no app (SQLite), envio em segundo plano, chave de idempotência na API e evento na fila até o ERP.</p></div></div>
+          <h3 data-t="t33">Pedidos que não se perdem sem internet</h3>
+          <div class="pm"><div data-t="t34"><small>Problema</small><p>Vendedores visitam clientes sem sinal e não podem perder pedido nem gravar em duplicidade.</p></div><div data-t="t35"><small>O que eu fiz</small><p>Fila local no app (SQLite), envio em segundo plano, chave de idempotência na API e evento na fila até o ERP.</p></div></div>
           <div class="demo">
-            <div class="dt"><button class="sw" id="sig" role="switch" aria-checked="true" type="button"><b></b><span id="sigl">Com sinal</span></button><span>simulação</span></div>
+            <div class="dt"><button class="sw" id="sig" role="switch" aria-checked="true" type="button"><b></b><span id="sigl">Com sinal</span></button><span data-t="sim">simulação</span></div>
             <div class="pipe" id="pipe">
               <div class="nd"><span class="qb" id="qb">0</span><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span>App<span class="lx"> Flutter</span></span></div>
               <div class="nd"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span><span>API<span class="lx"> Spring</span></span></div>
@@ -246,37 +248,37 @@ pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pr
               <div class="nd"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>ERP</div>
             </div>
             <div class="cons" id="cons" aria-live="polite"></div>
-            <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn" id="order" type="button">Fazer pedido</button><button class="btn o" id="dup" type="button">Reenviar o último</button></div>
+            <div class="row" style="margin-top:12px;justify-content:flex-start"><button data-t="t36" class="btn" id="order" type="button">Fazer pedido</button><button data-t="t37" class="btn o" id="dup" type="button">Reenviar o último</button></div>
           </div>
           <div class="tags"><span>Flutter</span><span>SQLite</span><span>Spring Boot</span><span>Idempotência</span><span>SQS</span></div>
         </article>
 
         <article class="panel" role="tabpanel" id="c1" aria-labelledby="t1" hidden>
-          <h3>Um motor de preço com regras que se encaixam</h3>
-          <div class="pm"><div><small>Problema</small><p>Descontos, comissões, preço autorizado e impostos mudam com frequência e precisam dar o mesmo resultado no servidor e no app offline.</p></div><div><small>O que eu fiz</small><p>Cada regra virou uma Strategy com a mesma interface, aplicada em ordem. O app replica o cálculo e envia a memória para conferência.</p></div></div>
-          <div class="demo"><div class="dt"><span>Ligue e desligue as regras</span><span>valores ilustrativos</span></div><div class="row" id="rules" style="justify-content:flex-start;gap:6px"></div><div class="steps" id="steps"></div><div class="row" style="margin-top:12px"><span style="color:var(--ink2)">Preço final</span><span class="price" id="final">R$ 100,00</span></div></div>
+          <h3 data-t="t38">Um motor de preço com regras que se encaixam</h3>
+          <div class="pm"><div data-t="t39"><small>Problema</small><p>Descontos, comissões, preço autorizado e impostos mudam com frequência e precisam dar o mesmo resultado no servidor e no app offline.</p></div><div data-t="t40"><small>O que eu fiz</small><p>Cada regra virou uma Strategy com a mesma interface, aplicada em ordem. O app replica o cálculo e envia a memória para conferência.</p></div></div>
+          <div class="demo"><div class="dt"><span data-t="t41">Ligue e desligue as regras</span><span data-t="t42">valores ilustrativos</span></div><div class="row" id="rules" style="justify-content:flex-start;gap:6px"></div><div class="steps" id="steps"></div><div class="row" style="margin-top:12px"><span data-t="t43" style="color:var(--ink2)">Preço final</span><span class="price" id="final">R$ 100,00</span></div></div>
           <div class="tags"><span>Java 21</span><span>Strategy</span><span>Dart</span><span>Testes de regra</span></div>
         </article>
 
         <article class="panel" role="tabpanel" id="c2" aria-labelledby="t2" hidden>
-          <h3>Um job agendado, várias instâncias, uma execução</h3>
-          <div class="pm"><div><small>Problema</small><p>Com várias tarefas no ECS, o mesmo job agendado rodaria em todas e mandaria avisos em dobro.</p></div><div><small>O que eu fiz</small><p>Lock de execução no banco: só uma instância pega o job; as outras pulam.</p></div></div>
-          <div class="demo"><div class="row"><button class="chip" id="lockon" aria-pressed="true" type="button">Com lock</button><button class="btn" id="fire" type="button">Disparar às 02:00</button></div><div class="inst"><div id="iA"><b>Instância A</b><span>aguardando</span><div class="pg"><i></i></div></div><div id="iB"><b>Instância B</b><span>aguardando</span><div class="pg"><i></i></div></div></div><p id="lockres" style="margin:12px 0 0;font-size:15px">&nbsp;</p></div>
+          <h3 data-t="t44">Um job agendado, várias instâncias, uma execução</h3>
+          <div class="pm"><div data-t="t45"><small>Problema</small><p>Com várias tarefas no ECS, o mesmo job agendado rodaria em todas e mandaria avisos em dobro.</p></div><div data-t="t46"><small>O que eu fiz</small><p>Lock de execução no banco: só uma instância pega o job; as outras pulam.</p></div></div>
+          <div class="demo"><div class="row"><button class="chip" id="lockon" aria-pressed="true" type="button">Com lock</button><button data-t="t47" class="btn" id="fire" type="button">Disparar às 02:00</button></div><div class="inst"><div id="iA"><b>Instância A</b><span>aguardando</span><div class="pg"><i></i></div></div><div id="iB"><b>Instância B</b><span>aguardando</span><div class="pg"><i></i></div></div></div><p id="lockres" style="margin:12px 0 0;font-size:15px">&nbsp;</p></div>
           <div class="tags"><span>Spring Scheduling</span><span>ECS</span><span>PostgreSQL</span><span>Lock</span></div>
         </article>
 
         <article class="panel" role="tabpanel" id="c3" aria-labelledby="t3" hidden>
-          <h3>Sincronizar com o ERP só o que mudou</h3>
-          <div class="pm"><div><small>Problema</small><p>Copiar tudo do ERP a cada execução pesa no banco e atrasa o app de vendas.</p></div><div><small>O que eu fiz</small><p>Modos CDC e BULK, uma check query barata antes de rodar, versionamento das queries com rollback automático e limite de intervalo.</p></div></div>
-          <div class="demo"><div class="row"><div style="display:flex;gap:6px"><button class="chip" data-m="cdc" aria-pressed="true" type="button">CDC</button><button class="chip" data-m="bulk" aria-pressed="false" type="button">BULK</button></div><button class="btn" id="sync" type="button">Sincronizar</button></div><div class="tbl" id="tbl"></div><p id="syncres" style="margin:12px 0 0;font-size:15px">&nbsp;</p></div>
+          <h3 data-t="t48">Sincronizar com o ERP só o que mudou</h3>
+          <div class="pm"><div data-t="t49"><small>Problema</small><p>Copiar tudo do ERP a cada execução pesa no banco e atrasa o app de vendas.</p></div><div data-t="t50"><small>O que eu fiz</small><p>Modos CDC e BULK, uma check query barata antes de rodar, versionamento das queries com rollback automático e limite de intervalo.</p></div></div>
+          <div class="demo"><div class="row"><div style="display:flex;gap:6px"><button class="chip" data-m="cdc" aria-pressed="true" type="button">CDC</button><button class="chip" data-m="bulk" aria-pressed="false" type="button">BULK</button></div><button data-t="t51" class="btn" id="sync" type="button">Sincronizar</button></div><div class="tbl" id="tbl"></div><p id="syncres" style="margin:12px 0 0;font-size:15px">&nbsp;</p></div>
           <div class="tags"><span>Spring Boot 3.5</span><span>Oracle</span><span>Jobs em duas fases</span><span>Prometheus</span></div>
         </article>
 
         <article class="panel" role="tabpanel" id="c4" aria-labelledby="t4" hidden>
-          <h3>O teste que só quebrava depois das 21h</h3>
-          <div class="pm"><div><small>Problema</small><p>O servidor roda em UTC. Às 21h de Brasília já é amanhã em UTC, e testes que usavam a data do sistema falhavam.</p></div><div><small>O que eu fiz</small><p>Um relógio injetável na aplicação, fixo nos testes. Testes deixaram de depender da hora em que rodam.</p></div></div>
-          <div class="demo"><div class="clk"><label for="hr" style="font-size:14px;color:var(--ink2)">Hora em Brasília</label><input type="range" id="hr" min="1080" max="1439" step="5" value="1230"><output id="hro" for="hr">20:30</output></div><div class="tres"><div><span>LocalDate.now()</span><span id="tA" class="pass">passou</span></div><div><span>LocalDate.now(appClock)</span><span class="pass">passou</span></div></div>
-<pre class="code"><span class="c">// produção usa o relógio real; o teste injeta um fixo</span>
+          <h3 data-t="t52">O teste que só quebrava depois das 21h</h3>
+          <div class="pm"><div data-t="t53"><small>Problema</small><p>O servidor roda em UTC. Às 21h de Brasília já é amanhã em UTC, e testes que usavam a data do sistema falhavam.</p></div><div data-t="t54"><small>O que eu fiz</small><p>Um relógio injetável na aplicação, fixo nos testes. Testes deixaram de depender da hora em que rodam.</p></div></div>
+          <div class="demo"><div class="clk"><label data-t="t55" for="hr" style="font-size:14px;color:var(--ink2)">Hora em Brasília</label><input type="range" id="hr" min="1080" max="1439" step="5" value="1230"><output id="hro" for="hr">20:30</output></div><div class="tres"><div><span>LocalDate.now()</span><span id="tA" class="pass">passou</span></div><div><span>LocalDate.now(appClock)</span><span class="pass">passou</span></div></div>
+<pre class="code"><span class="c" data-t="cmt">// produção usa o relógio real; o teste injeta um fixo</span>
 <span class="a">@Bean</span> Clock appClock() {
   <span class="k">return</span> Clock.system(ZoneId.of(<span class="s">"America/Sao_Paulo"</span>));
 }</pre></div>
@@ -308,32 +310,32 @@ pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pr
 </style>
 <section class="sec" id="experiencia" aria-labelledby="ex-t">
   <div class="wrap">
-    <div class="head"><div><span class="lbl">Experiência</span><h2 id="ex-t">De assistente de TI a pleno em dois anos.</h2><p>Entrei em 2023 sem formação técnica e aprendi no código de produção.</p></div></div>
+    <div class="head"><div><span data-t="t56" class="lbl">Experiência</span><h2 data-t="t57" id="ex-t">De assistente de TI a pleno em dois anos.</h2><p data-t="t58">Entrei em 2023 sem formação técnica e aprendi no código de produção.</p></div></div>
     <div class="exp">
       <div>
-        <div class="co"><i>S</i><div><b>Segala's Alimentos</b><span>Gaspar, SC · ago/2023 — hoje</span></div></div>
+        <div class="co"><i>S</i><div><b>Segala's Alimentos</b><span data-t="t59">Gaspar, SC · ago/2023 — hoje</span></div></div>
         <ol class="roles">
-          <li><b>Desenvolvedor Pleno</b><small>set/2025 — hoje</small><p>Arquitetura, code review e infraestrutura AWS com Terraform.</p></li>
-          <li><b>Desenvolvedor Júnior</b><small>ago/2024 — ago/2025</small><p>Entregas de ponta a ponta com Lambda, SQS, ECS e S3.</p></li>
-          <li><b>Trainee</b><small>mar/2024 — jul/2024</small><p>Java, Spring Boot e bancos relacionais no dia a dia.</p></li>
-          <li><b>Assistente de TI</b><small>ago/2023 — fev/2024</small><p>Primeiros passos com TDD e design patterns.</p></li>
+          <li><b data-t="t60">Desenvolvedor Pleno</b><small data-t="t61">set/2025 — hoje</small><p data-t="t62">Arquitetura, code review e infraestrutura AWS com Terraform.</p></li>
+          <li><b data-t="t63">Desenvolvedor Júnior</b><small data-t="t64">ago/2024 — ago/2025</small><p data-t="t65">Entregas de ponta a ponta com Lambda, SQS, ECS e S3.</p></li>
+          <li><b data-t="t66">Trainee</b><small data-t="t67">mar/2024 — jul/2024</small><p data-t="t68">Java, Spring Boot e bancos relacionais no dia a dia.</p></li>
+          <li><b data-t="t69">Assistente de TI</b><small data-t="t70">ago/2023 — fev/2024</small><p data-t="t71">Primeiros passos com TDD e design patterns.</p></li>
         </ol>
       </div>
       <div>
-        <h3 style="font-size:18px;margin-bottom:14px">O que faço hoje</h3>
+        <h3 data-t="t72" style="font-size:18px;margin-bottom:14px">O que faço hoje</h3>
         <ul class="do">
-          <li>Entrego features críticas com código sustentável e testado.</li>
-          <li>Participo das decisões de arquitetura e design de sistemas.</li>
-          <li>Faço code review para manter qualidade e padrão do time.</li>
-          <li>Cuido de infraestrutura e automação na AWS com Terraform.</li>
+          <li data-t="t73">Entrego features críticas com código sustentável e testado.</li>
+          <li data-t="t74">Participo das decisões de arquitetura e design de sistemas.</li>
+          <li data-t="t75">Faço code review para manter qualidade e padrão do time.</li>
+          <li data-t="t76">Cuido de infraestrutura e automação na AWS com Terraform.</li>
         </ul>
         <h3 style="font-size:18px;margin-bottom:14px">Stack</h3>
         <div class="stack">
           <div><small>Backend</small><div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Spring Integration</span><span>JPA / Hibernate</span><span>REST</span></div></div>
           <div><small>Mobile</small><div class="tags"><span>Flutter</span><span>Dart</span><span>BLoC</span><span>SQLite</span></div></div>
           <div><small>Cloud</small><div class="tags"><span>AWS Lambda</span><span>SQS</span><span>ECS</span><span>S3</span><span>DynamoDB</span><span>Terraform</span></div></div>
-          <div><small>Dados</small><div class="tags"><span>PostgreSQL</span><span>Oracle</span><span>Redis</span></div></div>
-          <div><small>Qualidade</small><div class="tags"><span>JUnit</span><span>Testes E2E</span><span>GitHub Actions</span><span>Prometheus</span><span>Sentry</span></div></div>
+          <div><small data-t="t77">Dados</small><div class="tags"><span>PostgreSQL</span><span>Oracle</span><span>Redis</span></div></div>
+          <div><small data-t="t78">Qualidade</small><div class="tags"><span>JUnit</span><span data-t="t79">Testes E2E</span><span>GitHub Actions</span><span>Prometheus</span><span>Sentry</span></div></div>
         </div>
       </div>
     </div>
@@ -358,33 +360,39 @@ pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pr
 </style>
 <section class="sec" id="projetos" aria-labelledby="pj-t">
   <div class="wrap">
-    <div class="head"><div><span class="lbl">Projetos</span><h2 id="pj-t">O que já está no ar.</h2></div><div class="row" id="flt" role="group" aria-label="Filtrar projetos" style="gap:6px"></div></div>
+    <div class="head"><div><span data-t="t80" class="lbl">Projetos</span><h2 data-t="t81" id="pj-t">O que já está no ar.</h2></div><div class="row" id="flt" role="group" aria-label="Filtrar projetos" style="gap:6px"></div></div>
     <div class="pgrid" id="pgrid"></div>
-    <div class="more"><button class="btn o" id="moreb" type="button">Ver todos os 11 projetos</button></div>
+    <div class="more"><button data-t="t82" class="btn o" id="moreb" type="button">Ver todos os 11 projetos</button></div>
   </div>
 </section>
 
 <style>
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.qs figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.qs blockquote{margin:0;font-size:16px;line-height:1.55}
-.qs figcaption{display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--ink3)}
-.qs figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.qs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:start}
+.qs figure{grid-column:span 2;margin:0;border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.qs figure:nth-child(4),.qs figure:nth-child(5){grid-column:span 3}
+.qs blockquote{margin:0;font-size:17px;line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.qs details{font-size:14.5px;color:var(--ink2)}
+.qs summary{cursor:pointer;color:var(--acc);font-weight:500;list-style:none;min-height:32px;display:inline-flex;align-items:center}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:" +";white-space:pre}
+.qs details[open] summary::after{content:" −"}
+.qs details p{margin:8px 0 0;white-space:pre-line}
+.qs figcaption{display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--ink3);margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.qs figcaption img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
 .qs figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.qs figcaption a{margin-left:auto;color:var(--ink3);display:grid;place-items:center;width:36px;height:36px;border-radius:8px;flex:none}
+.qs figcaption a:hover{background:var(--soft);color:var(--ink)}
 .bonus{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--soft);text-decoration:none}
 .bonus img{width:72px;height:72px;image-rendering:pixelated}
 .bonus b{display:block;font-weight:600}.bonus span{color:var(--ink2);font-size:15px}
-@media(max-width:900px){.qs{grid-template-columns:1fr}.bonus{grid-template-columns:auto 1fr}.bonus .btn{grid-column:1/-1;justify-self:start}}
+@media(max-width:960px){.qs{grid-template-columns:1fr 1fr}.qs figure,.qs figure:nth-child(4),.qs figure:nth-child(5){grid-column:auto}}
+@media(max-width:640px){.qs{grid-template-columns:1fr}.bonus{grid-template-columns:auto 1fr}.bonus .btn{grid-column:1/-1;justify-self:start}}
 </style>
-<section class="sec" aria-labelledby="rc-t">
+<section class="sec" id="recomendacoes" aria-labelledby="rc-t">
   <div class="wrap">
-    <div class="head"><div><span class="lbl">Recomendações</span><h2 id="rc-t">O que dizem os colegas.</h2></div></div>
-    <div class="qs">
-      <figure class="rv"><blockquote>“Foi peça-chave na construção do backend. Entrega rápido, mas sem abrir mão de boas práticas e organização.”</blockquote><figcaption><img src="img/avatars/kauan-curbani.webp" alt="" loading="lazy"><span><b>Kauan Curbani</b>Supervisionou o João por 2 anos</span></figcaption></figure>
-      <figure class="rv"><blockquote>“Evoluiu rápido de assistente de TI a desenvolvedor.”</blockquote><figcaption><img src="img/avatars/alessandro.webp" alt="" loading="lazy"><span><b>Alessandro Elias</b>Tech Lead</span></figcaption></figure>
-      <figure class="rv"><blockquote>“Trabalhar com ele eleva o nível de quem está ao redor.”</blockquote><figcaption><img src="img/avatars/vargas.webp" alt="" loading="lazy"><span><b>Joao Vargas</b>Trabalhou na mesma equipe</span></figcaption></figure>
-    </div>
-    <a class="bonus rv" href="cidade/"><img src="rpg/assets/player/Idle/rotations/south-east.png" alt="" width="48" height="48"><div><b>Bônus: meu currículo também é um jogo 3D.</b><span>Uma cidade onde cada prédio guarda uma parte do portfólio, feita com Three.js.</span></div><span class="btn o">Jogar ↗</span></a>
+    <div class="head"><div><span class="lbl" data-t="rcl">Recomendações</span><h2 id="rc-t" data-t="rch">Cinco colegas, cinco recomendações.</h2><p data-t="rcp">Escritas no LinkedIn por quem me supervisionou ou trabalhou comigo.</p></div></div>
+    <div class="qs" id="qs"></div>
+    <a class="bonus rv" href="cidade/"><img src="rpg/assets/player/Idle/rotations/south-east.png" alt="" width="48" height="48"><div><b data-t="bnb">Bônus: meu currículo também é um jogo 3D.</b><span data-t="bns">Uma cidade onde cada prédio guarda uma parte do portfólio.</span></div><span class="btn o" data-t="bnp">Jogar ↗</span></a>
   </div>
 </section>
 </main>
@@ -405,10 +413,10 @@ pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pr
 <footer class="ct" id="contato">
   <div class="wrap">
     <div>
-      <div><h2>Vamos conversar?</h2><p>Vagas, projetos ou uma conversa sobre backend e Flutter.</p></div>
-      <div><div class="em">jpauloo.2003@gmail.com</div><div class="acts"><button class="btn" id="copy" type="button">Copiar e-mail</button><a class="btn o" href="https://www.linkedin.com/in/joaooliveira07/">LinkedIn</a><a class="btn o" href="https://github.com/JoaoOliveira07">GitHub</a></div></div>
+      <div><h2 data-t="t83">Vamos conversar?</h2><p data-t="t84">Vagas, projetos ou uma conversa sobre backend e Flutter.</p></div>
+      <div><div class="em">jpauloo.2003@gmail.com</div><div class="acts"><button data-t="t85" class="btn" id="copy" type="button">Copiar e-mail</button><a class="btn o" href="https://www.linkedin.com/in/joaooliveira07/">LinkedIn</a><a class="btn o" href="https://github.com/JoaoOliveira07">GitHub</a></div></div>
     </div>
-    <div class="fine"><span>© 2026 João Paulo Oliveira · Blumenau, SC</span><span><a href="cv/cv-pt.pdf">Currículo PT</a> · <a href="cv/cv-en.pdf">CV in English</a> · <a href="jornal.html">Versão jornal</a></span></div>
+    <div class="fine"><span>© 2026 João Paulo Oliveira · Blumenau, SC</span><span><a data-t="t86" href="cv/cv-pt.pdf">Currículo PT</a> · <a href="cv/cv-en.pdf">CV in English</a> · <a data-t="t87" href="jornal.html">Versão jornal</a></span></div>
   </div>
 </footer>
 
@@ -421,6 +429,33 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+/* ---------- idioma ---------- */
+const EN = {"t1": "Case studies", "t2": "Experience", "t3": "Projects", "t4": "Contact", "cvn": "Résumé", "t5": "<i></i>Mid-level engineer at Segala's Alimentos", "t6": "Backend engineer who also ships <em>Flutter</em>.", "t7": "On the B2B e-commerce team at Segala's Alimentos (Brazil), I work on the APIs, the integrations with the ERP and the Flutter sales app.", "t8": "Level", "t9": "Mid-level", "t10": "Experience", "t11": "3 years", "t12": "Location", "t13": "Blumenau, Brazil", "t14": "See case studies", "cvd": "Download résumé", "t15": "me, in my game · click", "t16": "commits in production", "t17": "systems I work on", "t18": "test-related commits", "t19": "recommendations from peers", "t20": "Case studies", "t21": "Real problems, solved in production.", "t22": "Each case has a simplified demo you can try. No company data; values are illustrative.", "t23": "Selling with no signal", "t24": "Flutter + backend", "t25": "Pricing engine", "t26": "Strategy · backend and app", "t27": "Scheduled job, no duplicates", "t28": "concurrency", "t29": "Syncing with the ERP", "t30": "CDC, BULK and rollback", "t31": "The 9 p.m. test", "t32": "deterministic tests", "t33": "Orders that never get lost offline", "t34": "<small>Problem</small><p>Sales reps visit customers with no signal and can neither lose an order nor save it twice.</p>", "t35": "<small>What I did</small><p>Local queue in the app (SQLite), background sending, an idempotency key in the API and a queue event all the way to the ERP.</p>", "sim": "simulation", "t36": "Place order", "t37": "Resend last one", "t38": "A pricing engine with pluggable rules", "t39": "<small>Problem</small><p>Discounts, commissions, authorized prices and taxes change often and must give the same result on the server and in the offline app.</p>", "t40": "<small>What I did</small><p>Each rule became a Strategy with the same interface, applied in order. The app replicates the calculation and sends its breakdown for verification.</p>", "t41": "Toggle the rules on and off", "t42": "illustrative values", "t43": "Final price", "t44": "One scheduled job, many instances, one run", "t45": "<small>Problem</small><p>With several tasks on ECS, the same scheduled job would run on all of them and send every notice twice.</p>", "t46": "<small>What I did</small><p>An execution lock in the database: only one instance takes the job; the others skip it.</p>", "t47": "Fire at 2:00 a.m.", "t48": "Sync only what changed in the ERP", "t49": "<small>Problem</small><p>Copying everything from the ERP on every run loads the database and slows the sales app down.</p>", "t50": "<small>What I did</small><p>CDC and BULK modes, a cheap check query before each run, versioned queries with automatic rollback and a minimum run interval.</p>", "t51": "Sync", "t52": "The test that only failed after 9 p.m.", "t53": "<small>Problem</small><p>The server runs on UTC. At 9 p.m. in Brasília it is already tomorrow in UTC, and tests that used the system date failed.</p>", "t54": "<small>What I did</small><p>An injectable clock in the application, fixed in tests. Tests no longer depend on the time they run.</p>", "t55": "Time in Brasília", "cmt": "// production uses the real clock; tests inject a fixed one", "t56": "Experience", "t57": "From IT assistant to mid-level engineer in two years.", "t58": "I started in 2023 with no technical degree and learned on production code.", "t59": "Gaspar, Brazil · Aug 2023 — present", "t60": "Mid-Level Software Developer", "t61": "Sep 2025 — present", "t62": "Architecture, code review and AWS infrastructure with Terraform.", "t63": "Junior Software Developer", "t64": "Aug 2024 — Aug 2025", "t65": "End-to-end delivery with Lambda, SQS, ECS and S3.", "t66": "Software Developer Trainee", "t67": "Mar 2024 — Jul 2024", "t68": "Java, Spring Boot and relational databases day to day.", "t69": "IT Assistant", "t70": "Aug 2023 — Feb 2024", "t71": "First steps with TDD and design patterns.", "t72": "What I do today", "t73": "I ship critical features with maintainable, tested code.", "t74": "I take part in architecture and system design decisions.", "t75": "I review code to keep the team's quality and standards.", "t76": "I work on AWS infrastructure and automation with Terraform.", "t77": "Data", "t78": "Quality", "t79": "E2E tests", "t80": "Projects", "t81": "Shipped and running.", "t82": "See all 11 projects", "rcl": "Recommendations", "rch": "Five peers, five recommendations.", "rcp": "Written on LinkedIn by people who supervised me or worked with me.", "bnb": "Bonus: my résumé is also a 3D game.", "bns": "A city where every building holds a part of the portfolio.", "bnp": "Play ↗", "t83": "Let's talk?", "t84": "Roles, projects or a chat about backend and Flutter.", "t85": "Copy e-mail", "t86": "Résumé (PT)", "t87": "Newspaper edition"};
+const TESTI = [{"n": "Kauan Curbani", "a": "kauan-curbani.webp", "li": "https://www.linkedin.com/in/crbnii/", "role": {"pt": "Desenvolvedor Sênior · Web e Mobile", "en": "Senior Web and Mobile Developer"}, "rel": {"pt": "Kauan supervisionava João Paulo diretamente", "en": "Kauan directly supervised João Paulo"}, "full": {"pt": "Tive a oportunidade de trabalhar com o João nos últimos 2 anos no desenvolvimento do nosso app mobile, e posso dizer com tranquilidade que ele foi peça-chave na construção do backend.\n\nComo Dev Backend, atuando com Java e Spring, o João participou diretamente de grande parte da implementação da nossa estrutura backend. Além disso, contribuiu bastante para melhorar a performance de consultas e otimizar pontos importantes da aplicação, sempre preocupado com eficiência e qualidade.\n\nO que mais gosto de trabalhar com ele é a postura: aprende rápido, entende o problema com facilidade e sabe discutir soluções de forma madura, sempre buscando a melhor decisão para o produto. Ele entrega rápido, mas sem abrir mão de boas práticas e organização, o que faz muita diferença no dia a dia.\n\nRecomendo o João com total confiança para qualquer time que precise de um backend sólido, responsável e comprometido com resultado.", "en": "I had the opportunity to work with João for the last 2 years on developing our mobile app, and I can confidently say he was a key piece in building the backend.\n\nAs a Backend Developer, working with Java and Spring, João directly participated in a large part of implementing our backend structure. Additionally, he contributed significantly to improving query performance and optimizing important parts of the application, always concerned with efficiency and quality.\n\nWhat I like most about working with him is his attitude: he learns fast, understands problems easily, and knows how to discuss solutions maturely, always seeking the best decision for the product. He delivers quickly, but without compromising on best practices and organization, which makes a huge difference day-to-day.\n\nI recommend João with total confidence for any team that needs a solid, responsible backend developer committed to results."}}, {"n": "Alessandro Elias", "a": "alessandro.webp", "li": "https://www.linkedin.com/in/alessandro-elias-b08b85206/?locale=pt", "role": {"pt": "Tech Lead | Senior Software Engineer", "en": "Tech Lead | Senior Software Engineer"}, "rel": {"pt": "Alessandro supervisionava João Paulo diretamente", "en": "Alessandro directly supervised João Paulo"}, "full": {"pt": "Mentorei o João no desenvolvimento do e-commerce e do aplicativo de força de vendas. Desde o início não hesitou em tirar dúvidas e resolver ambiguidades, e em pouco tempo passou a assumir features complexas com autonomia, como integrações com o ERP e o backend do app mobile. Evoluiu rápido de assistente de TI a desenvolvedor, sempre entregando com qualidade e atenção ao negócio.", "en": "I mentored João on the development of the e-commerce platform and the field sales app. From the start he never hesitated to ask questions and clear up ambiguities, and in a short time he was taking on complex features on his own, such as ERP integrations and the mobile app's backend. He grew quickly from IT assistant to developer, always delivering with quality and attention to the business."}}, {"n": "Fernando Junior", "a": "fernando.webp", "li": "https://www.linkedin.com/in/fernando-junior-bnu/", "role": {"pt": "Engenheiro de software sênior", "en": "Senior Software Engineer"}, "rel": {"pt": "Fernando supervisionava João Paulo diretamente", "en": "Fernando directly supervised João Paulo"}, "full": {"pt": "João é um excelente profissional, tive a oportunidade de trabalhar com ele durante 2 anos e ele sempre foi um profissional dedicado, se mostrou desde o início ter facilidade de aprender e ser capaz de assumir responsabilidades. Desempenhou com excelência os projetos em que participou. João é e será peça fundamental em qualquer equipe que atuar. Contudo deixo minha recomendação de seus serviços.", "en": "João is an excellent professional, I had the opportunity to work with him for 2 years and he has always been a dedicated professional, showing from the beginning that he learns easily and is capable of taking on responsibilities. He performed excellently in the projects he participated in. João is and will be a fundamental piece in any team he works with. Therefore, I leave my recommendation for his services."}}, {"n": "Joao Vargas", "a": "vargas.webp", "li": "https://www.linkedin.com/in/vargxrz/", "role": {"pt": "Desenvolvedor | Full-stack | Java, Spring Boot | React.js, Flutter", "en": "Developer | Full-stack | Java, Spring Boot | React.js, Flutter"}, "rel": {"pt": "Joao trabalhou na mesma equipe que João Paulo", "en": "Joao worked on the same team as João Paulo"}, "full": {"pt": "Tive a sorte de iniciar minha carreira como desenvolvedor ao lado do João Paulo. Desde o começo, sempre ficou evidente a competência e a curiosidade dele na resolução de problemas.\n\nO João foi uma peça fundamental na minha evolução profissional. Como colega e amigo, nunca mediu esforços para ajudar ou explicando algo que eu não entendia ou dedicando horas (às vezes o dia inteiro) para resolver um problema junto. Para ele, o importante sempre foi chegar na melhor solução.\n\nRecomendo o João com total confiança para qualquer empresa. Trabalhar com ele é uma experiência que eleva o nível de quem está ao redor.", "en": "I was lucky to start my career as a developer alongside João Paulo. From the start, his competence and curiosity in problem-solving were always evident.\n\nJoão was a fundamental piece in my professional growth. As a colleague and friend, he never held back from helping — whether explaining something I didn't understand or dedicating hours (sometimes all day) to solve a problem together. What always mattered to him was reaching the best solution.\n\nI recommend João with full confidence to any company. Working with him is an experience that elevates everyone around."}}, {"n": "Felipe Baer", "a": "baer.webp", "li": "https://www.linkedin.com/in/flpbaer/?locale=pt", "role": {"pt": "Desenvolvedor Full-Stack | Web, Mobile e PWA", "en": "Full-Stack Developer | Web, Mobile and PWA"}, "rel": {"pt": "Felipe trabalhou com João Paulo, mas em equipes diferentes", "en": "Felipe worked with João Paulo, but on different teams"}, "full": {"pt": "Tive o prazer de trabalhar com o João e posso afirmar, com total convicção, que seu trabalho é excepcional. Acompanhei de perto sua evolução, assim como sua dedicação e vontade constante de aprender e fazer as coisas acontecerem.\n\nSeu papel sempre foi fundamental, tanto na tomada de decisões quanto na construção de soluções, graças ao seu profundo conhecimento e domínio técnico. Trabalhar com o João é, sem dúvida, uma oportunidade valiosa que todos deveriam ter.", "en": "I had the pleasure of working with João and can state, with full conviction, that his work is exceptional. I followed his evolution closely, as well as his dedication and constant drive to learn and make things happen.\n\nHis role was always fundamental, both in decision-making and solution building, thanks to his deep technical knowledge and domain mastery. Working with João is, without a doubt, a valuable opportunity that everyone should have."}}];
+const HEAD = {pt:['Foi peça-chave na construção do backend.','Evoluiu rápido de assistente de TI a desenvolvedor.','Será peça fundamental em qualquer equipe que atuar.','Trabalhar com ele eleva o nível de quem está ao redor.','Seu trabalho é excepcional.'],
+  en:['He was a key piece in building the backend.','He grew quickly from IT assistant to developer.','He will be a fundamental piece in any team he works with.','Working with him raises the level of everyone around.','His work is exceptional.']};
+let L = 'pt';
+try { L = new URLSearchParams(location.search).get('lang') || localStorage.getItem('jp-lang') || (navigator.language || '').slice(0, 2) === 'en' && 'en' || 'pt'; } catch (e) {}
+if (L !== 'en') L = 'pt';
+const t = (pt, en) => L === 'en' ? en : pt;
+const S = {
+  quips: [['Opa! Bem-vindo.', 'Hey! Welcome.'], ['Dá uma olhada nos casos.', 'Check out the cases.'], ['Bora conversar?', "Let's talk?"], ['Testes passando.', 'Tests passing.'], ['Café primeiro.', 'Coffee first.']],
+};
+function renderTesti() {
+  const li = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>';
+  $('#qs').innerHTML = TESTI.map((x, i) => `<figure class="rv"><blockquote>“${HEAD[L][i]}”</blockquote><details><summary>${t('Ler a recomendação completa', 'Read the full recommendation')}</summary><p>${x.full[L]}</p></details><figcaption><img src="img/avatars/${x.a}" alt="" loading="lazy"><span><b>${x.n}</b>${x.role[L]} · ${x.rel[L].replace(/João Paulo/, 'João')}</span>${x.li ? `<a href="${x.li}" aria-label="LinkedIn ${x.n}">${li}</a>` : ''}</figcaption></figure>`).join('');
+}
+function applyLang() {
+  document.documentElement.lang = L === 'en' ? 'en' : 'pt-BR';
+  document.title = t('João Paulo Oliveira · Engenheiro backend e Flutter', 'João Paulo Oliveira · Backend and Flutter engineer');
+  $$('[data-t]').forEach(el => { if (el.dataset.pt === undefined) el.dataset.pt = el.innerHTML; const en = EN[el.dataset.t]; el.innerHTML = L === 'en' && en !== undefined ? en : el.dataset.pt; });
+  $$('[data-cv]').forEach(a => a.href = L === 'en' ? 'cv/cv-en.pdf' : 'cv/cv-pt.pdf');
+  const b = $('#lang'); b.textContent = L === 'en' ? 'PT' : 'EN'; b.setAttribute('aria-label', L === 'en' ? 'Mudar para português' : 'Switch to English');
+  renderTesti();
+  if (typeof refresh === 'function') refresh();
+}
+$('#lang').addEventListener('click', () => { L = L === 'en' ? 'pt' : 'en'; try { localStorage.setItem('jp-lang', L); } catch (e) {} const u = new URL(location.href); u.searchParams.set('lang', L); history.replaceState(null, '', u); applyLang(); });
 
 /* ---------- o boneco (assinatura) ---------- */
 const P = 'rpg/assets/player/Idle/', dirs = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east'];
@@ -437,7 +472,7 @@ addEventListener('pointermove', e => {
   const d = dirs[(Math.round(a / (Math.PI / 4)) + 8) % 8];
   if (d !== face) { face = d; dimg.src = P + 'rotations/' + d + '.png'; }
 }, { passive: true });
-const quips = ['Opa! Bem-vindo.', 'Dá uma olhada nos casos.', 'Bora conversar?', 'Testes passando.', 'Café primeiro.'];
+
 let qi = 0;
 stage.addEventListener('click', async e => {
   if (walking) return; walking = true;
@@ -449,9 +484,9 @@ stage.addEventListener('click', async e => {
     clearInterval(iv);
   }
   dude.style.transform = `translateX(${x}px)`; dx = x; face = 'south'; dimg.src = P + 'rotations/south.png'; walking = false;
-  say(quips[qi++ % quips.length]);
+  { const q = S.quips[qi++ % S.quips.length]; say(t(q[0], q[1])); }
 });
-setTimeout(() => say('Opa! Bem-vindo.'), reduce ? 0 : 1200);
+setTimeout(() => say(t('Opa! Bem-vindo.', 'Hey! Welcome.')), reduce ? 0 : 1200);
 
 /* ---------- casos: abas ---------- */
 const tabs = $$('#clist button');
@@ -480,21 +515,22 @@ async function hop(i) {
 const setQ = () => { qb.textContent = queue.length; qb.classList.toggle('on', queue.length > 0); };
 async function send(id, dup) {
   log(`POST /pedidos #${id}${dup ? ' (reenvio)' : ''}`, 'in'); await hop(0);
-  if (dup) return log(`409 · #${id} já recebido (chave de idempotência)`, 'wa');
-  log(`201 Created · #${id}`, 'ok'); await hop(1); log('evento PedidoCriado publicado'); await hop(2); log(`ERP confirmou #${id}`, 'ok');
+  if (dup) return log(t(`409 · #${id} já recebido (chave de idempotência)`, `409 · #${id} already received (idempotency key)`), 'wa');
+  log(`201 Created · #${id}`, 'ok'); await hop(1); log(t('evento PedidoCriado publicado', 'OrderCreated event published')); await hop(2); log(t(`ERP confirmou #${id}`, `ERP confirmed #${id}`), 'ok');
 }
-function order() { const id = ++seq; last = id; if (!online) { queue.push(id); setQ(); return log(`sem sinal · #${id} salvo no SQLite do aparelho`, 'wa'); } busy = busy.then(() => send(id)); }
+function order() { const id = ++seq; last = id; if (!online) { queue.push(id); setQ(); return log(t(`sem sinal · #${id} salvo no SQLite do aparelho`, `no signal · #${id} saved to the device's SQLite`), 'wa'); } busy = busy.then(() => send(id)); }
 function setOnline(v) {
-  online = v; sig.setAttribute('aria-checked', v); $('#sigl').textContent = v ? 'Com sinal' : 'Sem sinal'; pipe.classList.toggle('off', !v);
-  if (!v) return log('conexão perdida · app segue vendendo', 'wa');
-  if (!queue.length) return log('sinal de volta', 'in');
-  const q = queue.splice(0); setQ(); log(`sinal de volta · sincronizando ${q.length} pedido(s)`, 'in'); q.forEach(id => { busy = busy.then(() => send(id)); });
+  online = v; sig.setAttribute('aria-checked', v); $('#sigl').textContent = sigText(); pipe.classList.toggle('off', !v);
+  if (!v) return log(t('conexão perdida · app segue vendendo', 'connection lost · app keeps selling'), 'wa');
+  if (!queue.length) return log(t('sinal de volta', 'signal is back'), 'in');
+  const q = queue.splice(0); setQ(); log(t(`sinal de volta · sincronizando ${q.length} pedido(s)`, `signal is back · syncing ${q.length} order(s)`), 'in'); q.forEach(id => { busy = busy.then(() => send(id)); });
 }
 const human = () => { touched = true; };
 $('#order').addEventListener('click', () => { human(); order(); });
-$('#dup').addEventListener('click', () => { human(); if (!last) return log('faça um pedido primeiro'); if (!online) return log('sem sinal · reenvio fica para depois', 'wa'); busy = busy.then(() => send(last, true)); });
+$('#dup').addEventListener('click', () => { human(); if (!last) return log(t('faça um pedido primeiro', 'place an order first')); if (!online) return log(t('sem sinal · reenvio fica para depois', 'no signal · resend will wait'), 'wa'); busy = busy.then(() => send(last, true)); });
 sig.addEventListener('click', () => { human(); setOnline(!online); });
-log('app aberto · fila local vazia');
+const sigText = () => online ? t('Com sinal', 'Online') : t('Sem sinal', 'Offline');
+log(t('app aberto · fila local vazia', 'app opened · local queue empty'));
 async function autoplay() {
   if (reduce) return;
   const steps = [() => order(), () => setOnline(false), () => order(), () => order(), () => setOnline(true), () => { busy = busy.then(() => send(last, true)); }];
@@ -504,85 +540,94 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); a
 
 /* caso 2: preço */
 const rules = [
-  { id: 'cli', n: 'Desconto do cliente', f: p => p * .92, d: '−8%' },
-  { id: 'com', n: 'Faixa de comissão', f: p => p * .97, d: '−3%' },
-  { id: 'aut', n: 'Preço autorizado', f: p => Math.max(p, 90), d: 'piso 90' },
-  { id: 'st', n: 'ST + MVA', f: p => p * 1.12, d: '+12%' },
+  { id: 'cli', n: ['Desconto do cliente', 'Customer discount'], f: p => p * .92, d: ['−8%', '−8%'] },
+  { id: 'com', n: ['Faixa de comissão', 'Commission tier'], f: p => p * .97, d: ['−3%', '−3%'] },
+  { id: 'aut', n: ['Preço autorizado', 'Authorized price'], f: p => Math.max(p, 90), d: ['piso 90', 'floor 90'] },
+  { id: 'st', n: ['ST + MVA', 'Tax (ST + MVA)'], f: p => p * 1.12, d: ['+12%', '+12%'] },
 ];
+const N = a => t(a[0], a[1]);
 const on = new Set(['cli', 'com', 'aut']); let shown = 100;
 function price() {
-  let p = 100; const rows = [`<div><span>tabela</span><span>${brl(100)}</span></div>`];
-  for (const r of rules) if (on.has(r.id)) { p = r.f(p); rows.push(`<div><span>${r.n} <span style="color:var(--ink3)">${r.d}</span></span><span>${brl(p)}</span></div>`); }
+  let p = 100; const rows = [`<div><span>${t('tabela', 'list price')}</span><span>${brl(100)}</span></div>`];
+  for (const r of rules) if (on.has(r.id)) { p = r.f(p); rows.push(`<div><span>${N(r.n)} <span style="color:var(--ink3)">${N(r.d)}</span></span><span>${brl(p)}</span></div>`); }
   $('#steps').innerHTML = rows.join('');
   const el = $('#final'), from = shown; shown = p;
   if (window.gsap && !reduce) { const o = { v: from }; gsap.to(o, { v: p, duration: .5, ease: 'power2.out', onUpdate: () => el.textContent = brl(o.v) }); } else el.textContent = brl(p);
 }
-$('#rules').innerHTML = rules.map(r => `<button class="chip" type="button" data-r="${r.id}" aria-pressed="${on.has(r.id)}">${r.n}</button>`).join('');
+const drawRules = () => { $('#rules').innerHTML = rules.map(r => `<button class="chip" type="button" data-r="${r.id}" aria-pressed="${on.has(r.id)}">${N(r.n)}</button>`).join(''); };
+drawRules();
 $('#rules').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.r; on.has(id) ? on.delete(id) : on.add(id); b.setAttribute('aria-pressed', on.has(id)); price(); });
 price();
 
 /* caso 3: lock */
 const lockBtn = $('#lockon'); let firing = false;
-lockBtn.addEventListener('click', () => { const v = lockBtn.getAttribute('aria-pressed') !== 'true'; lockBtn.setAttribute('aria-pressed', v); lockBtn.textContent = v ? 'Com lock' : 'Sem lock'; });
+lockBtn.addEventListener('click', () => { const v = lockBtn.getAttribute('aria-pressed') !== 'true'; lockBtn.setAttribute('aria-pressed', v); lockBtn.textContent = lockText(); });
+const lockText = () => lockBtn.getAttribute('aria-pressed') === 'true' ? t('Com lock', 'With lock') : t('Sem lock', 'No lock');
 $('#fire').addEventListener('click', async () => {
   if (firing) return; firing = true;
   const wl = lockBtn.getAttribute('aria-pressed') === 'true', inst = [$('#iA'), $('#iB')], res = $('#lockres');
-  inst.forEach(i => { i.className = ''; $('span', i).textContent = 'tentando pegar o lock…'; $('.pg i', i).style.width = '0'; });
+  inst.forEach(i => { i.className = ''; $('span', i).textContent = t('tentando pegar o lock…', 'trying to acquire the lock…'); $('.pg i', i).style.width = '0'; });
   res.innerHTML = '&nbsp;'; await wait(500);
   const win = Math.random() < .5 ? 0 : 1;
   inst.forEach((i, k) => {
     const runs = !wl || k === win; i.className = runs ? (wl ? 'run' : 'dup') : '';
-    $('span', i).textContent = runs ? 'executando' : 'lock ocupado · pulou';
+    $('span', i).textContent = runs ? t('executando', 'running') : t('lock ocupado · pulou', 'lock taken · skipped');
     if (runs) { const b = $('.pg i', i); b.style.background = wl ? 'var(--ok)' : 'var(--warn)'; reduce ? b.style.width = '100%' : b.animate([{ width: '0%' }, { width: '100%' }], { duration: 1300, easing: 'ease-out', fill: 'forwards' }); }
   });
   await wait(1400);
-  res.innerHTML = wl ? '<b>1 execução.</b> Cada cliente recebe o aviso uma vez.' : '<b style="color:var(--warn)">2 execuções.</b> Cada cliente recebe o aviso em dobro.';
+  res.innerHTML = wl ? t('<b>1 execução.</b> Cada cliente recebe o aviso uma vez.', '<b>1 run.</b> Each customer gets the notice once.') : t('<b style="color:var(--warn)">2 execuções.</b> Cada cliente recebe o aviso em dobro.', '<b style="color:var(--warn)">2 runs.</b> Each customer gets the notice twice.');
   firing = false;
 });
 
 /* caso 4: CDC x BULK */
-const items = ['Arroz 5 kg', 'Feijão 1 kg', 'Óleo 900 ml', 'Café 500 g', 'Queijo prato', 'Presunto', 'Leite 1 l', 'Manteiga'];
-$('#tbl').innerHTML = items.map((n, i) => `<div><span>${n}</span><span class="v">v${1 + i % 3}</span></div>`).join('');
+const items = [['Arroz 5 kg', 'Rice 5 kg'], ['Feijão 1 kg', 'Beans 1 kg'], ['Óleo 900 ml', 'Oil 900 ml'], ['Café 500 g', 'Coffee 500 g'], ['Queijo prato', 'Cheese'], ['Presunto', 'Ham'], ['Leite 1 l', 'Milk 1 l'], ['Manteiga', 'Butter']];
+const drawTbl = () => { $('#tbl').innerHTML = items.map((n, i) => `<div><span>${N(n)}</span><span class="v">v${1 + i % 3}</span></div>`).join(''); };
+drawTbl();
 let mode = 'cdc', syncing = false;
 $$('[data-m]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
 $('#sync').addEventListener('click', async () => {
   if (syncing) return; syncing = true;
   const rows = $$('#tbl div'), res = $('#syncres'); rows.forEach(r => r.className = '');
   const ch = new Set(); while (ch.size < 2) ch.add(Math.floor(Math.random() * rows.length));
-  res.textContent = 'check query: algo mudou desde a última execução?'; await wait(600);
-  ch.forEach(i => rows[i].className = 'chg'); res.textContent = `sim, ${ch.size} produtos mudaram.`; await wait(700);
+  res.textContent = t('check query: algo mudou desde a última execução?', 'check query: did anything change since the last run?'); await wait(600);
+  ch.forEach(i => rows[i].className = 'chg'); res.textContent = t(`sim, ${ch.size} produtos mudaram.`, `yes, ${ch.size} products changed.`); await wait(700);
   let n = 0;
   for (let i = 0; i < rows.length; i++) { if (mode === 'cdc' && !ch.has(i)) continue; rows[i].className = 'sent'; const v = $('.v', rows[i]); if (ch.has(i)) v.textContent = 'v' + (+v.textContent.slice(1) + 1); n++; await wait(110); }
-  res.innerHTML = mode === 'cdc' ? `<b>CDC: ${n} linhas enviadas</b> em vez de ${rows.length}.` : `<b style="color:var(--warn)">BULK: ${n} linhas enviadas</b>, inclusive as que não mudaram.`;
+  res.innerHTML = mode === 'cdc' ? t(`<b>CDC: ${n} linhas enviadas</b> em vez de ${rows.length}.`, `<b>CDC: ${n} rows sent</b> instead of ${rows.length}.`) : t(`<b style="color:var(--warn)">BULK: ${n} linhas enviadas</b>, inclusive as que não mudaram.`, `<b style="color:var(--warn)">BULK: ${n} rows sent</b>, including the unchanged ones.`);
   syncing = false;
 });
 
 /* caso 5: relógio */
 const hr = $('#hr'), hro = $('#hro'), tA = $('#tA');
-function clock() { const m = +hr.value, h = Math.floor(m / 60); hro.textContent = `${String(h).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; const bad = h >= 21; tA.textContent = bad ? 'falhou · em UTC já é amanhã' : 'passou'; tA.className = bad ? 'fail' : 'pass'; }
+function clock() { const m = +hr.value, h = Math.floor(m / 60); hro.textContent = `${String(h).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; const bad = h >= 21; tA.textContent = bad ? t('falhou · em UTC já é amanhã', 'failed · it is already tomorrow in UTC') : t('passou', 'passed'); tA.className = bad ? 'fail' : 'pass'; $$('.tres .pass').forEach(x => { if (x !== tA) x.textContent = t('passou', 'passed'); }); }
 hr.addEventListener('input', clock); clock();
 
 /* ---------- projetos ---------- */
 const projects = [
-  { g:'back', img:'segalas-ecommerce.jpg', k:'Backend', t:'Um backend para quatro aplicativos', d:'Monolito Spring Boot multi-tenant que serve loja B2B, painel admin, onboarding e app de vendas.' },
-  { g:'back', img:'integration-platform.jpg', k:'Backend', t:'Integração com ERP legado', d:'Client on-premise, middleware com fila e orquestrador entre o ERP Oracle e a nuvem.' },
-  { g:'flutter', img:'salesforce-mobile.jpg', k:'Flutter', t:'App de vendas offline-first', d:'Preço calculado no aparelho, sincronização em segundo plano e leitor de código de barras.' },
-  { g:'back', img:'offline-integrator.jpg', k:'Backend', t:'Integrador do app offline', d:'Jobs em duas fases, CDC e BULK, versionamento com rollback e configs no DynamoDB.' },
-  { g:'flutter', img:'register-flow.jpg', k:'Flutter', t:'Cadastro de clientes em etapas', d:'Onboarding com upload de documentos e geocoding.' },
-  { g:'back', img:'infra-terraform.jpg', k:'Infra', t:'AWS versionada em Terraform', d:'Boa parte do ecossistema em quatro ambientes, sem clique no console.' },
-  { g:'web', img:'backoffice.jpg', k:'Web', t:'Painel admin com assistente de IA', d:'Next.js 16, Server Components e Vercel AI SDK.' },
-  { g:'web', img:'ecommerce-front.jpg', k:'Web', t:'Loja B2B white-label', d:'SPA React + Vite multi-tenant para clientes e representantes.' },
-  { g:'pessoal', img:'nossomes.jpg', k:'Pessoal', t:'Nosso Mês', d:'As finanças do casal num lugar só.', url:'https://nossomes.jopes.com.br/?demo=exemplo' },
-  { g:'pessoal', img:'commitclock.jpg', k:'Pessoal', t:'CommitClock', d:'Foto do cartão ponto vira lançamentos no Clockify.' },
-  { g:'pessoal', img:'kira-semi-joias.jpg', k:'Pessoal', t:'Kira Semi Joias', d:'Loja Next.js com checkout pelo WhatsApp.' },
+  { g:'back', img:'segalas-ecommerce.jpg', t:['Um backend para quatro aplicativos','One backend for four apps'], d:['Monolito Spring Boot multi-tenant que serve loja B2B, painel admin, onboarding e app de vendas.','Multi-tenant Spring Boot monolith serving the B2B store, admin panel, onboarding and sales app.'] },
+  { g:'back', img:'integration-platform.jpg', t:['Integração com ERP legado','Legacy ERP integration'], d:['Client on-premise, middleware com fila e orquestrador entre o ERP Oracle e a nuvem.','On-premise client, queue-based middleware and orchestrator between the Oracle ERP and the cloud.'] },
+  { g:'flutter', img:'salesforce-mobile.jpg', t:['App de vendas offline-first','Offline-first sales app'], d:['Preço calculado no aparelho, sincronização em segundo plano e leitor de código de barras.','On-device pricing, background sync and a barcode scanner.'] },
+  { g:'back', img:'offline-integrator.jpg', t:['Integrador do app offline','Offline app integrator'], d:['Jobs em duas fases, CDC e BULK, versionamento com rollback e configs no DynamoDB.','Two-phase jobs, CDC and BULK, versioning with rollback and configs in DynamoDB.'] },
+  { g:'flutter', img:'register-flow.jpg', t:['Cadastro de clientes em etapas','Multi-step customer onboarding'], d:['Onboarding com upload de documentos e geocoding.','Onboarding with document upload and geocoding.'] },
+  { g:'back', img:'infra-terraform.jpg', t:['AWS versionada em Terraform','AWS as code with Terraform'], d:['Boa parte do ecossistema em quatro ambientes, sem clique no console.','Most of the ecosystem across four environments, no console clicks.'] },
+  { g:'web', img:'backoffice.jpg', t:['Painel admin com assistente de IA','Admin panel with an AI assistant'], d:['Next.js 16, Server Components e Vercel AI SDK.','Next.js 16, Server Components and the Vercel AI SDK.'] },
+  { g:'web', img:'ecommerce-front.jpg', t:['Loja B2B white-label','White-label B2B store'], d:['SPA React + Vite multi-tenant para clientes e representantes.','Multi-tenant React + Vite SPA for customers and sales reps.'] },
+  { g:'pessoal', img:'nossomes.jpg', t:['Nosso Mês','Nosso Mês'], d:['As finanças do casal num lugar só.','A couple\'s finances in one place.'], url:'https://nossomes.jopes.com.br/?demo=exemplo' },
+  { g:'pessoal', img:'commitclock.jpg', t:['CommitClock','CommitClock'], d:['Foto do cartão ponto vira lançamentos no Clockify.','A timesheet photo becomes Clockify entries.'] },
+  { g:'pessoal', img:'kira-semi-joias.jpg', t:['Kira Semi Joias','Kira Semi Joias'], d:['Loja Next.js com checkout pelo WhatsApp.','Next.js store with WhatsApp checkout.'] },
 ];
-$('#pgrid').innerHTML = projects.map((p, i) => {
-  const tag = p.url ? 'a' : 'article';
-  return `<${tag} class="pc"${p.url ? ` href="${p.url}"` : ''} data-g="${p.g}" data-i="${i}"><div class="im"><img src="img/${p.img}" alt="" loading="lazy"></div><div class="mt"><span class="ty">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p>${p.url ? '<span class="go">Abrir demonstração ↗</span>' : ''}</div></${tag}>`;
-}).join('');
+const KIND = { back: ['Backend', 'Backend'], flutter: ['Flutter', 'Flutter'], web: ['Web', 'Web'], pessoal: ['Pessoal', 'Personal'] };
+function drawProjects() {
+  $('#pgrid').innerHTML = projects.map((p, i) => {
+    const tag = p.url ? 'a' : 'article';
+    return `<${tag} class="pc"${p.url ? ` href="${p.url}"` : ''} data-g="${p.g}" data-i="${i}"><div class="im"><img src="img/${p.img}" alt="" loading="lazy"></div><div class="mt"><span class="ty">${N(KIND[p.g])}</span><h3>${N(p.t)}</h3><p>${N(p.d)}</p>${p.url ? `<span class="go">${t('Abrir demonstração ↗', 'Open demo ↗')}</span>` : ''}</div></${tag}>`;
+  }).join('');
+}
+drawProjects();
 let all = false, grp = 'all';
-const groups = [['all', 'Todos'], ['back', 'Backend'], ['flutter', 'Flutter'], ['web', 'Web'], ['pessoal', 'Pessoais']];
-$('#flt').innerHTML = groups.map(([g, l], i) => `<button class="chip" type="button" data-g="${g}" aria-pressed="${i === 0}">${l}</button>`).join('');
+const groups = [['all', 'Todos', 'All'], ['back', 'Backend', 'Backend'], ['flutter', 'Flutter', 'Flutter'], ['web', 'Web', 'Web'], ['pessoal', 'Pessoais', 'Personal']];
+const drawFlt = () => { $('#flt').innerHTML = groups.map(([g, a, b]) => `<button class="chip" type="button" data-g="${g}" aria-pressed="${g === grp}">${t(a, b)}</button>`).join(''); };
+drawFlt();
 function show() {
   let n = 0;
   $$('.pc').forEach(c => { const ok = grp === 'all' || c.dataset.g === grp; c.hidden = !ok || (!all && grp === 'all' && n >= 6); if (ok) n++; });
@@ -592,12 +637,16 @@ $('#flt').addEventListener('click', e => { const b = e.target.closest('button');
 $('#moreb').addEventListener('click', () => { all = true; show(); });
 show();
 
+/* ---------- troca de idioma: redesenha o que é gerado ---------- */
+function refresh() { $('#sigl').textContent = sigText(); lockBtn.textContent = lockText(); drawRules(); price(); drawTbl(); clock(); drawProjects(); drawFlt(); show(); }
+applyLang();
+
 /* ---------- contato ---------- */
 const copy = $('#copy');
 copy.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('jpauloo.2003@gmail.com'); copy.textContent = 'Copiado ✓'; }
-  catch (e) { copy.textContent = 'Selecione o e-mail'; }
-  setTimeout(() => { copy.textContent = 'Copiar e-mail'; }, 2200);
+  try { await navigator.clipboard.writeText('jpauloo.2003@gmail.com'); copy.textContent = t('Copiado ✓', 'Copied ✓'); }
+  catch (e) { copy.textContent = t('Selecione o e-mail', 'Select the e-mail'); }
+  setTimeout(() => { copy.textContent = t('Copiar e-mail', 'Copy e-mail'); }, 2200);
 });
 
 /* ---------- animações discretas ---------- */
@@ -607,7 +656,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.from('#stage', { y: 20, opacity: 0, duration: .8, ease: 'power3.out', delay: .2 });
   gsap.from('#dude', { y: -180, duration: .8, ease: 'bounce.out', delay: .5 });
   ScrollTrigger.create({ trigger: '.nums', start: 'top 90%', once: true, onEnter: () => $$('.nums b').forEach(el => { const n = +el.dataset.n, o = { v: 0 }; gsap.to(o, { v: n, duration: 1.3, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('pt-BR') }); }) });
-  $$('.head, .cases, .exp > div, .pgrid, .rv').forEach(el => gsap.from(el, { y: 20, opacity: 0, duration: .6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  $$('.head, .cases, .exp > div, .pgrid, .bonus').forEach(el => gsap.from(el, { y: 20, opacity: 0, duration: .6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
 }
 addEventListener('resize', () => { if (!walking) place(); });
 }

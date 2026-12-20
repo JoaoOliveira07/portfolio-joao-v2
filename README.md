@@ -8,6 +8,13 @@ Inclui o **JOPES.EXE** (o currículo como jogo 3D) em [`rpg/`](rpg/).
 - Edição brasileira e internacional (PT/EN) e versão para impressão
 - HTML, CSS e JavaScript puros: sem framework e sem build
 
+## Página inicial nova (dez/2026)
+
+A página inicial (`index.html`) agora é o portfólio escuro com a constelação do ecossistema. O jornal continua
+inteiro em `jornal.html` (mesmos dados, cruzadinha, matérias e edição em inglês), e os endereços antigos do
+`vercel.json` apontam para ele. Na página nova, os dados ficam em listas no `<script>` do fim do arquivo:
+`projects`, `panels`/`queries` (painel do Grafana), `career`, `letters`, `nodes`/`edges` (constelação) e `msgs` (log).
+
 ## Rodar localmente
 
 ```

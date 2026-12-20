@@ -1,18 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>O Jopes — João Paulo Oliveira</title>
-  <meta name="description" content="O Jopes: o portfólio em forma de jornal de João Paulo Oliveira, engenheiro backend em Blumenau. Java, Spring Boot, AWS, projetos, carreira e contato.">
-  <meta name="theme-color" content="#f1ebdf">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/og.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Paulo Oliveira · Engenheiro backend</title>
+<meta name="claude:search" content="Portfólio de um engenheiro backend em uma página escura. A primeira tela mostra o ecossistema de serviços como uma constelação animada, com pedidos viajando entre loja, filas e ERP; passar o mouse acende as conexões. Depois vêm manifesto que se preenche ao rolar, projetos com capturas de tela, linha do tempo da carreira, recomendações de colegas, um jogo 3D e contato.">
+<meta name="description" content="João Paulo Oliveira, engenheiro backend em Blumenau. Java, Spring Boot, AWS, integrações e mensageria.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2307080a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23ffe600%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07080a">
+    <link rel="apple-touch-icon" href="img/og.png">
   <!-- Prévia ao compartilhar (LinkedIn, WhatsApp, X...). Endereço do site: www.jopes.com.br (troque aqui se o domínio mudar). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="O Jopes">
-  <meta property="og:title" content="O Jopes — João Paulo Oliveira, engenheiro backend">
-  <meta property="og:description" content="Portfólio em forma de jornal: projetos, carreira, cartas de colegas, uma palavra cruzada e um jogo 3D do currículo. Java, Spring Boot, AWS e mensageria.">
+  <meta property="og:title" content="João Paulo Oliveira, engenheiro backend">
+  <meta property="og:description" content="Backend em Java, Spring Boot e AWS, e apps Flutter offline-first. Projetos em produção, carreira, recomendações e um jogo 3D do currículo.">
   <meta property="og:url" content="https://www.jopes.com.br/">
   <meta property="og:image" content="https://www.jopes.com.br/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +24,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.jopes.com.br/">
   <link rel="alternate" hreflang="pt-BR" href="https://www.jopes.com.br/">
-  <link rel="alternate" hreflang="en" href="https://www.jopes.com.br/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://www.jopes.com.br/">
   <!-- Dados estruturados: ajudam o Google a entender que a página é o perfil de uma pessoa. -->
   <script type="application/ld+json">
@@ -32,7 +32,7 @@
     "@type": "ProfilePage",
     "inLanguage": "pt-BR",
     "url": "https://www.jopes.com.br/",
-    "name": "O Jopes — João Paulo Oliveira",
+    "name": "João Paulo Oliveira · Engenheiro backend",
     "mainEntity": {
       "@type": "Person",
       "name": "João Paulo Oliveira",
@@ -45,203 +45,534 @@
     }
   }
   </script>
-  <!-- Os três arquivos de dados começam a baixar junto com o CSS, sem esperar o script.js. -->
-  <link rel="preload" href="data/edicao.json" as="fetch" crossorigin="anonymous">
-  <link rel="preload" href="data/profissionais.json" as="fetch" crossorigin="anonymous">
-  <link rel="preload" href="data/entrevista.json" as="fetch" crossorigin="anonymous">
-  <script>
-    // Antes de pintar: idioma e se a abertura da rotativa deve rodar.
-    (function () {
-      var d = document.documentElement, s = {};
-      try { s = { lang: localStorage.getItem('jopes-lang'), seen: localStorage.getItem('jopes-press') }; } catch (e) {}
-      var q = new URLSearchParams(location.search).get('lang');
-      var lang = q || s.lang || 'pt';
-      d.lang = lang === 'en' ? 'en' : 'pt-BR';
-      d.dataset.lang = lang === 'en' ? 'en' : 'pt';
-      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!s.seen && !reduce && !location.hash) d.classList.add('press');
-      d.classList.add('loading');   // some até o script.js montar a edição: nada pula de lugar enquanto os dados chegam
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0e1013;--line:#1d2026;--ink:#eceae4;--mute:#9a978f;--dim:#5d5b56;--hi:#ffe600;--ok:#5bd48a;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+h2{font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:0}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px;border-radius:6px}
+::selection{background:var(--hi);color:#000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#tecnologia" data-i18n="skip">Pular para as notícias</a>
-  <noscript><p style="padding:24px 16px;font-family:Georgia,serif">O Jopes é montado com JavaScript. Sem ele, veja o <a href="cv/cv-pt.pdf">currículo em PDF</a> ou o <a href="https://www.linkedin.com/in/joaooliveira07/">LinkedIn</a> de João Paulo Oliveira.</p></noscript>
-  <!-- Abertura: a edição saindo da rotativa -->
-  <div class="press-overlay" id="press" aria-hidden="true">
-    <div class="press-roller"></div>
-    <div class="press-text"><span id="pressText">Rodando a edição…</span><small data-i18n="press.skip">clique para pular</small></div>
-  </div>
 
-  <!-- Letreiro de logs (topo da página) -->
-  <div class="ticker">
-    <span class="ticker-label" data-i18n="ticker.label"></span>
-    <div class="ticker-viewport" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
-  </div>
+<style>
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid #ffffff14;border-radius:999px;background:#0b0c0fcc;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:14px}
+.nav a{padding:9px 14px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:#ffffff0d}
+.nav .logo{color:var(--hi);font-weight:700;letter-spacing:-.03em;padding-inline:14px 10px}
+.nav .cta{background:var(--ink);color:#000;font-weight:600}
+.nav .cta:hover{background:#fff;color:#000}
+@media(max-width:720px){.nav .opt{display:none}}
+</style>
+<nav class="nav" aria-label="Seções">
+  <a class="logo" href="#topo">JOPES</a>
+  <a class="opt" href="#stack">Backend + Flutter</a>
+  <a class="opt" href="#trabalho">Trabalho</a>
+  <a class="opt" href="#carreira">Carreira</a>
+  <a class="opt" href="#cartas">Recomendações</a>
+  <a href="cidade/">Jogar</a>
+  <a class="cta" href="#contato">Contato</a>
+</nav>
 
-  <!-- Barra de utilidades -->
-  <div class="utility">
-    <div class="wrap utility-inner">
-      <span id="dateline">Blumenau, SC</span>
-      <span class="utility-actions">
-        <button id="langBtn" type="button"></button>
-        <button id="printBtn" type="button" data-i18n="util.print"></button>
-        <a class="game-link" href="cidade/" data-i18n="util.play"></a>
-      </span>
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(to top,var(--bg),transparent);z-index:-1;pointer-events:none}
+.hero .wrap{padding:140px 0 48px;pointer-events:none}
+.hero .wrap a,.hero .wrap button{pointer-events:auto}
+.who{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:15px;margin-bottom:24px}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #ffffff26}
+.hero h1{margin:0;font-size:clamp(52px,7.6vw,124px);line-height:.92;letter-spacing:-.055em;font-weight:600;max-width:10ch}
+.hero p.lede{margin:28px 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#c9c6bf;max-width:560px}
+.acts{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .16s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--hi);color:#000}
+.btn.pri:hover{background:#fff27a}
+.btn.sec{border:1px solid #ffffff24;background:#ffffff08}
+.btn.sec:hover{background:#ffffff14}
+.log{margin-top:56px;display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--mute);overflow:hidden;white-space:nowrap}
+.log b{color:var(--ok);font-weight:500}
+.log .tag{flex:none;color:var(--dim)}
+#feed{overflow:hidden;text-overflow:ellipsis}
+.tip{position:absolute;z-index:3;pointer-events:none;padding:12px 14px;border-radius:12px;background:#111317f2;border:1px solid #ffffff1f;font-size:13px;line-height:1.45;max-width:260px;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s var(--ease)}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-size:14px;margin-bottom:2px}
+.tip span{color:var(--mute)}
+@media(max-width:720px){.hero .wrap{padding-top:46svh}.log .tag{display:none}}
+</style>
+<header class="hero" id="topo">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="tip" id="tip" role="status"></div>
+  <div class="wrap">
+    <div class="who"><img src="img/eu.webp" alt="" width="44" height="44">João Paulo Oliveira · Blumenau, SC</div>
+    <h1>Eu construo o que acontece depois do clique.</h1>
+    <p class="lede">Engenheiro backend que também escreve Flutter. Java, Spring Boot e AWS ligando uma loja B2B, um app de vendas offline e um ERP de décadas, sem perder um pedido no caminho.</p>
+    <div class="acts">
+      <a class="btn pri" href="#trabalho">Ver o trabalho <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn sec" href="cv/cv-pt.pdf">Currículo PDF</a>
     </div>
+    <div class="log mono" aria-hidden="true"><span class="tag">tráfego simulado ·</span><span id="feed">19:24:33 <b>200</b> pedido entregue ao ERP</span></div>
   </div>
+</header>
 
-  <!-- Cabeçalho do jornal -->
-  <header class="masthead wrap" id="capa">
-    <h1 class="title"><a href="#capa" id="paperName">O Jopes</a></h1>
-    <p class="motto"><span id="motto"></span><span id="circulation"></span></p>
-  </header>
+<style>
+.manifesto{padding:clamp(100px,14vw,200px) 0}
+.manifesto p{margin:0;font-size:clamp(30px,4.4vw,60px);line-height:1.12;letter-spacing:-.035em;font-weight:500;max-width:22ch}
+.manifesto .w{color:#2b2c2f;transition:color .3s}
+.manifesto .w.lit{color:var(--ink)}
+.manifesto .w.hl.lit{color:var(--hi)}
+</style>
+<section class="manifesto" aria-label="Sobre">
+  <div class="wrap"><p id="mani">Entrei na TI em 2023 sem formação técnica. Aprendi no código de produção. Hoje desenho integrações que conversam com sistemas legados, filas que absorvem picos e serviços que falham sem derrubar ninguém. Gosto de código limpo, sem purismo.</p></div>
+</section>
 
-  <nav class="sections wrap" id="sections" aria-label="Cadernos">
-    <a href="#capa" data-i18n="nav.front"></a>
-    <a href="#tecnologia" data-i18n="nav.tech"></a>
-    <a href="#entrevista" data-i18n="nav.interview"></a>
-    <a href="#carreira" data-i18n="nav.career"></a>
-    <a href="#classificados" data-i18n="nav.ads"></a>
-    <a href="#passatempos" data-i18n="nav.puzzles"></a>
-    <a href="#cartas" data-i18n="nav.letters"></a>
-    <a href="#expediente" data-i18n="nav.contact"></a>
-  </nav>
-
-  <!-- Masthead compacto ao rolar -->
-  <div class="mini" id="mini" aria-hidden="true" inert>
-    <div class="wrap mini-inner">
-      <a href="#capa" class="mini-title" id="miniName">O Jopes</a>
-      <span class="mini-links">
-        <a href="#tecnologia" data-i18n="nav.tech"></a><a href="#entrevista" data-i18n="nav.interview"></a><a href="#carreira" data-i18n="nav.career"></a><a href="#classificados" data-i18n="nav.ads"></a><a href="#passatempos" data-i18n="nav.puzzles"></a><a href="#cartas" data-i18n="nav.letters"></a><a href="#expediente" data-i18n="nav.contact"></a>
-      </span>
-    </div>
+<style>
+.stats{border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:36px 24px 36px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat:not(:first-child){padding-left:24px}
+.stat b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.04em;font-weight:600}
+.stat span{color:var(--mute);font-size:15px}
+@media(max-width:720px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-right:0;padding:28px 0!important;border-bottom:1px solid var(--line)}}
+</style>
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b>3</b><span>anos em produção</span></div>
+    <div class="stat"><b>3</b><span>promoções desde 2023</span></div>
+    <div class="stat"><b>11</b><span>projetos entregues</span></div>
+    <div class="stat"><b>5</b><span>colegas recomendam</span></div>
   </div>
+</section>
 
-  <main class="wrap">
-    <!-- CAPA -->
-    <section class="front" id="tecnologia">
-      <article class="lead" id="lead"></article>
-      <aside class="side">
-        <div class="profile" id="profile"></div>
-        <div class="numbers">
-          <h2 class="box-title" data-i18n="numbers.title"></h2>
-          <div id="numbers"></div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- Matéria especial: o jogo 3D do currículo -->
-    <section class="feature" id="games"></section>
-
-    <section class="row3" id="row3"></section>
-
-    <section class="more">
-      <h2 class="band"><span data-i18n="more.title"></span></h2>
-      <div class="more-grid" id="more"></div>
-    </section>
-
-    <!-- ENTREVISTA -->
-    <section class="interview" id="entrevista"></section>
-
-    <!-- CARREIRA -->
-    <section class="career" id="carreira">
-      <h2 class="caderno"><span class="caderno-tag" data-i18n="career.tag"></span> <span data-i18n="career.title"></span></h2>
-      <p class="caderno-deck" data-i18n="career.deck"></p>
-      <div class="market" id="market">
-        <div class="market-head">
-          <div><span class="ticker-sym">JPO3</span> <span class="market-name" data-i18n="career.company"></span></div>
-          <div class="market-quote"><b id="quote">—</b> <span id="quoteDelta"></span></div>
-        </div>
-        <svg class="chart" id="chart" aria-hidden="true"></svg>
-        <div class="market-foot" id="marketFoot"></div>
-      </div>
-      <ol class="positions" id="positions"></ol>
-    </section>
-
-    <!-- CLASSIFICADOS -->
-    <section class="classifieds" id="classificados">
-      <h2 class="caderno"><span class="caderno-tag" data-i18n="ads.tag"></span> <span data-i18n="ads.title"></span></h2>
-      <div class="ads" id="ads"></div>
-    </section>
-
-    <!-- PASSATEMPOS -->
-    <section class="puzzles" id="passatempos">
-      <h2 class="caderno"><span class="caderno-tag" data-i18n="pz.tag"></span> <span data-i18n="pz.title"></span></h2>
-      <p class="caderno-deck" data-i18n="pz.deck"></p>
-      <div class="xw">
-        <div class="xw-board">
-          <div class="xw-status">
-            <span id="xwProgress"></span>
-            <span class="xw-tools">
-              <button type="button" id="xwHint" data-i18n="pz.hint"></button>
-              <button type="button" id="xwCheck" data-i18n="pz.check"></button>
-              <button type="button" id="xwReveal" data-i18n="pz.reveal"></button>
-              <button type="button" id="xwReset" data-i18n="pz.reset"></button>
-            </span>
-          </div>
-          <div class="xw-grid-wrap"><div class="xw-grid" id="xwGrid"></div></div>
-          <div class="xw-current" id="xwCurrent"></div>
-        </div>
-        <div class="xw-clues">
-          <div><h3 data-i18n="pz.across"></h3><ol id="xwAcross"></ol></div>
-          <div><h3 data-i18n="pz.down"></h3><ol id="xwDown"></ol></div>
-        </div>
-      </div>
-      <div class="xw-found">
-        <h3 class="box-title" data-i18n="pz.found"></h3>
-        <div class="xw-explain" id="xwExplain"></div>
-      </div>
-    </section>
-
-    <!-- CARTAS -->
-    <section class="letters" id="cartas">
-      <h2 class="caderno"><span class="caderno-tag" data-i18n="letters.tag"></span> <span data-i18n="letters.title"></span></h2>
-      <p class="caderno-deck" data-i18n="letters.deck"></p>
-      <div class="letters-grid" id="letters"></div>
-    </section>
-  </main>
-
-  <!-- EXPEDIENTE -->
-  <footer class="colophon" id="expediente">
-    <div class="wrap">
-      <div class="colophon-title" id="footName">O Jopes</div>
-      <div class="colophon-grid">
-        <div>
-          <h3 data-i18n="col.staff"></h3>
-          <p id="staff"></p>
-        </div>
-        <div>
-          <h3 data-i18n="col.pitch"></h3>
-          <p data-i18n="col.pitchText"></p>
-          <button class="copy" id="copyEmail" type="button"></button>
-        </div>
-        <div>
-          <h3 data-i18n="col.outlets"></h3>
-          <ul class="outlets" id="outlets"></ul>
-        </div>
-      </div>
-      <p class="fine" id="fine"></p>
-    </div>
-  </footer>
-
-  <!-- Leitor de matéria -->
-  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
-    <div class="reader-bar">
-      <span id="readerFolio"></span>
-      <button class="reader-close" id="readerClose" type="button" data-i18n="reader.close"></button>
-    </div>
-    <article class="reader-page" id="readerBody"></article>
+<style>
+.ops{padding:clamp(90px,11vw,150px) 0 0}
+.ops .head p span{color:var(--ok)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.panel{position:relative;background:#111317;border:1px solid var(--line);border-radius:14px;padding:16px 18px 0;min-height:168px;display:flex;flex-direction:column;overflow:hidden}
+.panel h3{margin:0;font-size:14px;font-weight:500;color:#c9c6bf}
+.panel .v{font-size:clamp(34px,3.6vw,48px);font-weight:600;letter-spacing:-.04em;color:var(--ok);line-height:1;margin:18px 0 64px;position:relative;z-index:1}
+.panel .v small{font-size:.5em;margin-left:4px;letter-spacing:0}
+.panel svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:48px}
+.panel.wide{grid-column:span 2;padding-bottom:16px}
+.bars{display:grid;gap:9px;margin-top:14px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:13px}
+.bar span:first-child{color:#c9c6bf;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:14px;background:#22272e;border-radius:3px;overflow:hidden}
+.bar i b{display:block;height:100%;background:#3fa35a;width:0;transition:width 1.2s var(--ease)}
+.bar span:last-child{color:var(--ok);text-align:right}
+.note{margin-top:14px;font-size:13px;color:var(--dim)}
+@media(max-width:960px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bar{grid-template-columns:96px minmax(0,1fr) 56px}}
+</style>
+<section class="ops" id="producao">
+  <div class="wrap">
+    <div class="head"><h2>Em produção,<br>não em slide.</h2><p><span>●</span> O painel do integrador que abastece o app de vendas offline, numa tarde de domingo.</p></div>
+    <div class="board" id="board"></div>
+    <p class="note mono">Números do Grafana do offline-integrator em 20/12/2026, 19:37. Nomes internos omitidos; as curvas são ilustrativas.</p>
   </div>
+</section>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="i18n.js"></script>
-  <script src="diagram.js"></script>
-  <script src="crossword.js"></script>
-  <script src="script.js"></script>
+<style>
+.duo{padding:clamp(90px,11vw,150px) 0 0}
+.duo .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.side{border:1px solid var(--line);border-radius:26px;background:var(--bg2);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px;overflow:hidden}
+.side h3{margin:0;font-size:clamp(28px,3vw,40px);letter-spacing:-.035em;font-weight:600;line-height:1.05}
+.side>p{margin:0;color:var(--mute);max-width:480px}
+.side pre{margin:0;padding:18px 20px;border-radius:14px;background:#08090b;border:1px solid var(--line);font:13px/1.7 'Geist Mono',ui-monospace,monospace;color:#c9c6bf;overflow-x:auto}
+.side pre .k{color:#ff8f6b}.side pre .s{color:var(--ok)}.side pre .c{color:var(--dim)}.side pre .a{color:var(--hi)}
+.side .chips span{font-size:13px;padding:6px 11px}
+.phone{margin:-8px -8px -40px;border-radius:18px;overflow:hidden}
+.phone img{width:100%;aspect-ratio:720/705;object-fit:cover}
+.tagline{font-size:13px;color:var(--hi)}
+@media(max-width:900px){.duo .cols{grid-template-columns:1fr}}
+</style>
+<section class="duo" id="stack">
+  <div class="wrap">
+    <div class="head"><h2>Do servidor<br>ao bolso do vendedor.</h2><p>As mesmas tabelas que o integrador serve aparecem sincronizadas no app Flutter. Eu escrevo as duas pontas.</p></div>
+    <div class="cols">
+      <div class="side">
+        <span class="tagline">Backend</span>
+        <h3>Java, Spring e AWS que aguentam o tranco.</h3>
+        <p>APIs REST, mensageria assíncrona e integrações com sistemas legados, com observabilidade de verdade.</p>
+<pre><span class="a">@Transactional</span>
+<span class="k">public</span> Pedido receber(PedidoDto dto) {
+  <span class="c">// reenvio da fila? devolve o mesmo pedido</span>
+  <span class="k">return</span> repo.findByChave(dto.chave())
+    .orElseGet(() -&gt; erp.enviar(dto));
+}</pre>
+        <div class="chips"><span>Java 21</span><span>Spring Boot</span><span>Spring Integration</span><span>JPA / Hibernate</span><span>AWS SQS · Lambda · ECS</span><span>Terraform</span><span>PostgreSQL · Oracle</span><span>Grafana · Prometheus</span></div>
+      </div>
+      <div class="side">
+        <span class="tagline">Flutter</span>
+        <h3>Apps que funcionam até sem sinal.</h3>
+        <p>Offline-first com Clean Architecture e BLoC: o representante vende no interior e tudo sincroniza quando a conexão volta.</p>
+        <div class="chips"><span>Flutter · Dart</span><span>Drift (SQLite)</span><span>BLoC / Cubit</span><span>Clean Architecture</span><span>Sync em segundo plano</span><span>Geolocalização</span></div>
+        <div class="phone"><img src="img/salesforce-mobile.jpg" alt="Três telas do app de vendas: mapa de clientes, início com o aviso do modo offline e o monitor de sincronização de tabelas" loading="lazy"></div>
+      </div>
+    </div>
+    <p class="note mono">Trecho de código ilustrativo, escrito para esta página.</p>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:-24px 0 28px}
+.filters button{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px Geist,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.card[hidden]{display:none}
+.go{color:var(--hi);font-weight:600;font-size:15px;align-self:flex-start;padding:6px 0}
+.go:hover{text-decoration:underline}
+.work{padding:clamp(90px,11vw,150px) 0 40px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head p{margin:0;color:var(--mute);max-width:420px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.card{position:relative;grid-column:span 2;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .3s}
+.card.big{grid-column:span 3}
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),#ffe60014,transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:#ffffff2b;transform:translateY(-4px)}
+.card:hover::before{opacity:1}
+.shot{aspect-ratio:16/10;overflow:hidden;background:#15171b}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .shot img{transform:scale(1.04)}
+.meta{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kind{font-size:13px;color:var(--hi)}
+.card h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:600}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.chips span{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:#bab7af}
+@media(max-width:960px){.card,.card.big{grid-column:span 3}}
+@media(max-width:640px){.card,.card.big{grid-column:1/-1}}
+</style>
+<section class="work" id="trabalho">
+  <div class="wrap">
+    <div class="head"><h2>Um ecossistema inteiro,<br>do banco ao balcão.</h2><p>Sistemas que rodam todo dia no e-commerce B2B da Segala's Alimentos, e alguns projetos meus.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar projetos"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.game{padding:60px 0}
+.game a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--hi);color:#000;transition:transform .35s var(--ease)}
+.game a:hover{transform:scale(.99)}
+.game img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.game div{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.game h2{font-size:clamp(32px,3.6vw,48px)}
+.game p{margin:0;font-size:17px;max-width:420px}
+.game span{font-weight:600;display:inline-flex;gap:8px;align-items:center}
+@media(max-width:820px){.game a{grid-template-columns:1fr}.game img{min-height:220px}}
+</style>
+<section class="game">
+  <div class="wrap">
+    <a href="cidade/">
+      <img src="img/cidade-preview.webp" alt="A cidade 3D do jogo, com o prédio do portfólio ao centro" loading="lazy">
+      <div><h2>Ou explore tudo isso dirigindo por uma cidade 3D.</h2><p>Cada prédio guarda uma parte do portfólio. Tem carro, helicóptero e os colegas que viraram personagens.</p><span>Abrir o JOPES.EXE <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    </a>
+  </div>
+</section>
+
+<style>
+.career{padding:clamp(90px,11vw,150px) 0}
+.career .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,96px)}
+.career .sticky{position:sticky;top:120px;align-self:start}
+.career .sticky p{color:var(--mute);margin:20px 0 0;max-width:380px}
+.steps{position:relative;list-style:none;margin:0;padding:0 0 0 36px}
+.rail,.fill{position:absolute;left:7px;top:8px;width:2px;bottom:8px;background:var(--line);border-radius:2px}
+.fill{background:var(--hi);transform-origin:top;transform:scaleY(var(--p,1))}
+.steps li{position:relative;padding:0 0 56px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--hi)}
+.steps li:first-child::before{background:var(--hi);box-shadow:0 0 0 6px #ffe60026}
+.when{font-size:14px;color:var(--mute)}
+.steps h3{margin:6px 0 8px;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;font-weight:600;line-height:1.1}
+.steps p{margin:0;color:#c3c0b8;max-width:520px}
+@media(max-width:820px){.career .wrap{grid-template-columns:1fr}.career .sticky{position:static}}
+</style>
+<section class="career" id="carreira">
+  <div class="wrap">
+    <div class="sticky"><h2>De assistente de TI a pleno em dois anos.</h2><p>Sempre na Segala's Alimentos, em Gaspar (SC). Cada cargo veio com um problema maior que o anterior.</p></div>
+    <ol class="steps" id="steps"><span class="rail" aria-hidden="true"></span><span class="fill" id="fill" aria-hidden="true"></span></ol>
+  </div>
+</section>
+
+<style>
+.letters{padding:20px 0 clamp(90px,11vw,150px)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(440px,82vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(20px,calc((100vw - 1240px)/2)) 24px;scroll-padding-inline:max(20px,calc((100vw - 1240px)/2));scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.letter{scroll-snap-align:start;margin:0;border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--bg2);display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+.letter blockquote{margin:0;font-size:22px;line-height:1.35;letter-spacing:-.02em;font-weight:500}
+.letter figcaption{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.letter figcaption img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.letter figcaption b{display:block;color:var(--ink);font-weight:600}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff24;background:#ffffff08;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .16s var(--ease)}
+.arrows button:hover{background:#ffffff14}
+.arrows button:active{transform:scale(.95)}
+</style>
+<section class="letters" id="cartas">
+  <div class="wrap head"><h2>O que dizem<br>os colegas.</h2><div class="arrows"><button type="button" id="prev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="next" aria-label="Próxima"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+  <div class="track" id="track" tabindex="0" aria-label="Recomendações"></div>
+</section>
+
+<style>
+.contact{border-top:1px solid var(--line);padding:clamp(90px,12vw,170px) 0 40px;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(48px,10vw,150px);letter-spacing:-.06em;line-height:.9}
+.mail{margin-top:40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mail .addr{font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em}
+.links{display:flex;gap:24px;margin-top:28px;color:var(--mute);flex-wrap:wrap}
+.links a:hover{color:var(--ink)}
+.foot{margin-top:clamp(80px,10vw,140px);padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+</style>
+<section class="contact" id="contato">
+  <div class="wrap">
+    <h2>Bora conversar?</h2>
+    <div class="mail"><span class="addr">jpauloo.2003@gmail.com</span><button class="btn pri" type="button" id="copy">Copiar e-mail</button></div>
+    <div class="links"><a href="https://www.linkedin.com/in/joaooliveira07/">LinkedIn ↗</a><a href="https://github.com/JoaoOliveira07">GitHub ↗</a><a href="cv/cv-pt.pdf">Currículo ↗</a><a href="jornal.html">O Jopes, a versão jornal ↗</a></div>
+    <div class="foot"><span>© 2026 João Paulo Oliveira</span><span>HTML, CSS e JavaScript puros</span></div>
+  </div>
+</section>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s) => document.querySelector(s);
+
+/* ---------- projetos ---------- */
+const projects = [
+  { big:1, g:'back', img:'segalas-ecommerce.jpg', kind:'Backend · Segala\'s · 2026', t:'Um backend, quatro aplicativos', d:'Monolito Spring Boot multi-tenant que serve a loja B2B, o painel admin, o onboarding e o app de vendas.', s:['Java 21','Spring Boot','PostgreSQL','Redis'] },
+  { big:1, g:'back', img:'integration-platform.jpg', kind:'Backend · Segala\'s · 2026', t:'ERP legado e nuvem trocando pedidos', d:'Client on-premise, middleware em SQS e orquestrador: ponte bidirecional entre o Oracle Winthor e a plataforma B2B.', s:['Java','Oracle','AWS SQS','Idempotência'] },
+  { g:'flutter', img:'salesforce-mobile.jpg', kind:'Flutter · Segala\'s · 2026', t:'Vender até sem sinal', d:'App offline-first da força de vendas, com Drift e sincronização em segundo plano.', s:['Flutter','Drift','BLoC'] },
+  { g:'back', img:'offline-integrator.jpg', kind:'Backend · Segala\'s · 2026', t:'A API que abastece o app offline', d:'Spring Boot 3.5 que gera jobs, consulta o banco do parceiro e entrega os dados ao app.', s:['Spring Boot 3.5','Jobs','Oracle'] },
+  { g:'flutter', img:'register-flow.jpg', kind:'Flutter · Segala\'s · 2026', t:'Cadastro em etapas no celular', d:'Onboarding de clientes e vendedores com upload de documentos e geocoding.', s:['Flutter','Multi-step','Geocoding'] },
+  { g:'web', img:'backoffice.jpg', kind:'Web · Segala\'s · 2026', t:'Painel admin com assistente de IA', d:'Next.js 16 com Server Components, shadcn/ui e Vercel AI SDK.', s:['Next.js','React 19','AI SDK'] },
+  { g:'web', img:'ecommerce-front.jpg', kind:'Web · Segala\'s · 2026', t:'Loja B2B white-label', d:'SPA React 18 + Vite multi-tenant para clientes e representantes.', s:['React 18','Vite','TypeScript'] },
+  { g:'back', img:'infra-terraform.jpg', kind:'Infra · Segala\'s · 2025', t:'Nenhum clique no console', d:'Boa parte do ecossistema na AWS versionada em Terraform, em test, hmg, prod e shared.', s:['Terraform','AWS','GitHub Actions'] },
+  { g:'pessoal', img:'commitclock.jpg', kind:'Projeto pessoal · 2026', t:'CommitClock', d:'Foto do cartão ponto vira lançamentos no Clockify, cruzados com os commits do GitHub.', s:['Groq','Clockify','GitHub API'] },
+  { g:'pessoal', img:'kira-semi-joias.jpg', kind:'Projeto pessoal · 2025', t:'Kira Semi Joias', d:'Loja Next.js com catálogo, checkout pelo WhatsApp e backoffice editável pela dona.', s:['Next.js','TypeScript'] },
+  { g:'pessoal', img:'nossomes.jpg', kind:'Projeto pessoal · 2026', t:'Nosso Mês', d:'As finanças do casal num lugar só: cada um lança o seu, e os dois veem o mês inteiro. Funciona como app no celular.', s:['PWA','Finanças a dois'], url:'https://nossomes.jopes.com.br/?demo=exemplo', cta:'Abrir a demonstração' },
+];
+$('#grid').innerHTML = projects.map(p => `
+  <article class="card${p.big ? ' big' : ''}" data-g="${p.g}">
+    <div class="shot"><img src="img/${p.img}" alt="" loading="lazy"></div>
+    <div class="meta"><span class="kind">${p.kind}</span><h3>${p.t}</h3><p>${p.d}</p>${p.url ? `<a class="go" href="${p.url}">${p.cta} ↗</a>` : ''}<div class="chips">${p.s.map(x => `<span>${x}</span>`).join('')}</div></div>
+  </article>`).join('');
+const groups = [['all','Tudo'],['back','Backend'],['flutter','Flutter'],['web','Web'],['pessoal','Pessoais']];
+const filters = $('#filters');
+filters.innerHTML = groups.map(([g, l], i) => `<button type="button" data-g="${g}" aria-pressed="${i === 0}">${l} <span class="mono" style="opacity:.6">${g === 'all' ? projects.length : projects.filter(p => p.g === g).length}</span></button>`).join('');
+filters.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.card').forEach(c => { c.hidden = b.dataset.g !== 'all' && c.dataset.g !== b.dataset.g; c.classList.toggle('big', b.dataset.g === 'all' && projects[[...c.parentNode.children].indexOf(c)].big === 1); });
+});
+
+/* ---------- painel de produção ---------- */
+const panels = [
+  ['Usuários agora', '46', '', 'blue'], ['Jobs por minuto', '801', '', 'blue'], ['Taxa de falha de jobs', '0', '%'], ['Uptime', '5,2', 'dias'],
+  ['Response time P99', '37,8', 'ms'], ['Duração média de sync', '55,4', 'ms'],
+];
+const queries = [['PRODUCT_IMAGES', 71.28], ['PRODUCTS_PACKAGES', 65.34], ['PRODUCTS_LAST_PURCHASE', 50.02], ['PRODUCT_STOCK', 48.06], ['AVAILABLE_DELIVERY_DATES', 42.81], ['CUSTOMER_PAYMENT_PLAN', 34.48]];
+const spark = (seed, blue) => {
+  let y = 30, d = 'M0 ' + y;
+  for (let i = 1; i <= 40; i++) { y = Math.max(12, Math.min(48, y + Math.sin(i * seed) * 6 + (Math.random() - .5) * 8)); d += ` L${i * 5} ${y.toFixed(1)}`; }
+  const c = blue ? '#5794f2' : '#5bd48a';
+  return `<svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="${d} L200 56 L0 56Z" fill="${c}" fill-opacity=".14"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+};
+$('#board').innerHTML = panels.map((p, i) => `<div class="panel"><h3>${p[0]}</h3><div class="v" style="${p[3] ? 'color:#8ab8ff' : ''}">${p[1]}<small>${p[2]}</small></div>${spark(1.3 + i * .7, p[3])}</div>`).join('') +
+  `<div class="panel wide"><h3>Duração média das consultas por tabela (3 min)</h3><div class="bars">${queries.map(q => `<div class="bar"><span class="mono">${q[0]}</span><i><b data-w="${(q[1] / 80 * 100).toFixed(1)}"></b></i><span class="mono">${q[1].toFixed(2).replace('.', ',')} ms</span></div>`).join('')}</div></div>`;
+const fillBars = () => document.querySelectorAll('.bar b').forEach(b => b.style.width = b.dataset.w + '%');
+if (reduce) fillBars(); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { fillBars(); o.disconnect(); } }, { threshold: .3 }).observe($('#board'));
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--x', (e.clientX - r.left) + 'px');
+  c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+}));
+
+/* ---------- carreira ---------- */
+const career = [
+  { w:'set 2025 — hoje', t:'Desenvolvedor Pleno', d:'Decisões de arquitetura, code review e infraestrutura AWS versionada em Terraform.' },
+  { w:'ago 2024 — ago 2025', t:'Desenvolvedor Júnior', d:'Entregas de ponta a ponta, da análise ao deploy, com Lambda, SQS, ECS e S3.' },
+  { w:'mar 2024 — jul 2024', t:'Trainee', d:'Java, Spring Boot e bancos relacionais no dia a dia do time.' },
+  { w:'ago 2023 — fev 2024', t:'Assistente de TI', d:'Onde tudo começou: sem formação técnica, aprendendo com TDD e design patterns.' },
+];
+$('#steps').insertAdjacentHTML('beforeend', career.map(c => `<li><span class="when">${c.w}</span><h3>${c.t}</h3><p>${c.d}</p></li>`).join(''));
+
+/* ---------- cartas ---------- */
+const letters = [
+  { q:'Peça-chave na construção do backend. Entrega rápido, sem abrir mão de boas práticas.', n:'Kauan Curbani', r:'Supervisionou o João por 2 anos', a:'kauan-curbani.webp' },
+  { q:'Evoluiu rápido de assistente de TI a desenvolvedor.', n:'Alessandro Elias', r:'Tech Lead', a:'alessandro.webp' },
+  { q:'Será peça fundamental em qualquer equipe que atuar.', n:'Fernando Junior', r:'Engenheiro de software sênior', a:'fernando.webp' },
+  { q:'Trabalhar com ele eleva o nível de quem está ao redor.', n:'Joao Vargas', r:'Trabalhou na mesma equipe', a:'vargas.webp' },
+  { q:'Seu trabalho é excepcional.', n:'Felipe Baer', r:'Desenvolvedor full-stack', a:'baer.webp' },
+];
+const track = $('#track');
+track.innerHTML = letters.map(l => `<figure class="letter"><blockquote>“${l.q}”</blockquote><figcaption><img src="img/avatars/${l.a}" alt="" loading="lazy"><span><b>${l.n}</b>${l.r}</span></figcaption></figure>`).join('');
+const step = (d) => track.scrollBy({ left: d * (track.firstElementChild.offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
+$('#prev').addEventListener('click', () => step(-1));
+$('#next').addEventListener('click', () => step(1));
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+/* ---------- copiar e-mail ---------- */
+const copy = $('#copy');
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('jpauloo.2003@gmail.com'); copy.textContent = 'Copiado ✓'; }
+  catch (e) { copy.textContent = 'Selecione o e-mail ao lado'; }
+  setTimeout(() => { copy.textContent = 'Copiar e-mail'; }, 2200);
+});
+
+/* ---------- manifesto que acende ao rolar + linha da carreira ---------- */
+const mani = $('#mani');
+const hl = new Set(['sem', 'formação', 'técnica.', 'limpo,', 'purismo.']);
+mani.innerHTML = mani.textContent.split(' ').map(w => `<span class="w${hl.has(w) ? ' hl' : ''}">${w}</span>`).join(' ');
+const words = [...mani.querySelectorAll('.w')];
+const fill = $('#fill'), steps = $('#steps');
+function onScroll() {
+  const vh = innerHeight;
+  const r = mani.getBoundingClientRect();
+  const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+  const n = Math.round(p * words.length);
+  words.forEach((w, i) => w.classList.toggle('lit', i < n));
+  const s = steps.getBoundingClientRect();
+  const q = reduce ? 1 : Math.min(1, Math.max(0, (vh * .6 - s.top) / s.height));
+  fill.style.setProperty('--p', q.toFixed(3));
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- a constelação do ecossistema ---------- */
+const nodes = [
+  { id:'loja', x:.56, y:.20, n:'Loja B2B', d:'SPA React multi-tenant para clientes e representantes' },
+  { id:'adm', x:.70, y:.12, n:'Backoffice', d:'Painel admin Next.js com assistente de IA' },
+  { id:'cad', x:.84, y:.20, n:'Onboarding', d:'App Flutter de cadastro com upload de documentos' },
+  { id:'app', x:.93, y:.42, n:'App de vendas', d:'Flutter offline-first, sincroniza em segundo plano' },
+  { id:'api', x:.70, y:.36, n:'API monolito', d:'Spring Boot multi-tenant: o coração do ecossistema', core:1 },
+  { id:'pg', x:.58, y:.52, n:'PostgreSQL', d:'Dados da plataforma B2B' },
+  { id:'sqs', x:.76, y:.56, n:'Fila SQS', d:'Absorve picos e desacopla o ERP do resto' },
+  { id:'off', x:.92, y:.64, n:'Offline integrator', d:'Gera jobs e abastece o app sem sinal' },
+  { id:'mid', x:.66, y:.70, n:'Middleware', d:'Traduz pedidos entre a nuvem e o ERP' },
+  { id:'orq', x:.80, y:.78, n:'Orquestrador', d:'PIX, crédito e liberação de pedidos' },
+  { id:'erp', x:.58, y:.86, n:'ERP Winthor', d:'Oracle legado, décadas de dados', core:1 },
+  { id:'ia', x:.48, y:.30, n:'LLM', d:'Assistente do backoffice' },
+];
+const edges = [['loja','api'],['adm','api'],['cad','api'],['adm','ia'],['api','pg'],['api','sqs'],['app','off'],['off','erp'],['sqs','mid'],['mid','orq'],['orq','erp'],['mid','erp'],['app','api']];
+const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+const sky = $('#sky'), ctx = sky.getContext('2d'), tip = $('#tip');
+let W = 0, H = 0, dpr = 1, hover = null, packets = [], t0 = performance.now(), running = true;
+const mobile = () => W < 720;
+function pos(n) {
+  if (mobile()) return { x: (n.x - .45) / .52 * W * .84 + W * .06, y: n.y * H * .30 + H * .09 };
+  return { x: W * .60 + (n.x - .48) / .45 * W * .34, y: n.y * H * .86 + H * .08 };
+}
+function size() {
+  dpr = Math.min(2, devicePixelRatio || 1);
+  W = sky.clientWidth; H = sky.clientHeight;
+  sky.width = W * dpr; sky.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (reduce) draw(performance.now());
+}
+const ro = new ResizeObserver(size); ro.observe(sky);
+const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.1 + .2, a: Math.random() * .35 + .05 }));
+function spawn() {
+  const e = edges[Math.floor(Math.random() * edges.length)];
+  const back = Math.random() < .35;
+  packets.push({ a: back ? e[1] : e[0], b: back ? e[0] : e[1], t: 0, v: .0045 + Math.random() * .004 });
+}
+function linked(id) { return edges.some(e => (e[0] === hover && e[1] === id) || (e[1] === hover && e[0] === id)); }
+function draw(now) {
+  ctx.clearRect(0, 0, W, H);
+  for (const s of stars) { ctx.fillStyle = `rgba(236,234,228,${s.a})`; ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.283); ctx.fill(); }
+  for (const [a, b] of edges) {
+    const p = pos(byId[a]), q = pos(byId[b]);
+    const on = hover && (a === hover || b === hover);
+    ctx.strokeStyle = on ? 'rgba(255,230,0,.55)' : hover ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.10)';
+    ctx.lineWidth = on ? 1.4 : 1;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+  }
+  for (const k of packets) {
+    const p = pos(byId[k.a]), q = pos(byId[k.b]);
+    const x = p.x + (q.x - p.x) * k.t, y = p.y + (q.y - p.y) * k.t;
+    const dim = hover && k.a !== hover && k.b !== hover;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 10);
+    g.addColorStop(0, dim ? 'rgba(255,230,0,.25)' : 'rgba(255,240,120,1)');
+    g.addColorStop(1, 'rgba(255,230,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 10, 0, 6.283); ctx.fill();
+  }
+  const pulse = (Math.sin((now - t0) / 700) + 1) / 2;
+  ctx.font = '500 12px "Geist Mono", ui-monospace, monospace';
+  for (const n of nodes) {
+    const p = pos(n);
+    const on = hover === n.id || (hover && linked(n.id));
+    const faded = hover && !on;
+    const r = n.core ? 7 : 5;
+    if (n.core || hover === n.id) { ctx.fillStyle = `rgba(255,230,0,${.10 + pulse * .10})`; ctx.beginPath(); ctx.arc(p.x, p.y, r + 10 + pulse * 4, 0, 6.283); ctx.fill(); }
+    ctx.fillStyle = faded ? '#3a3a38' : n.core || on ? '#ffe600' : '#eceae4';
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill();
+    if (!mobile() || n.core) {
+      ctx.fillStyle = faded ? 'rgba(236,234,228,.18)' : 'rgba(236,234,228,.72)';
+      const tw = ctx.measureText(n.n).width;
+      ctx.fillText(n.n, p.x + r + 8 + tw > W - 12 ? p.x - r - 8 - tw : p.x + r + 8, p.y + 4);
+    }
+  }
+}
+function tick(now) {
+  if (!running) return;
+  if (packets.length < (mobile() ? 10 : 22) && Math.random() < .12) spawn();
+  for (const k of packets) k.t += k.v;
+  packets = packets.filter(k => k.t < 1);
+  draw(now);
+  requestAnimationFrame(tick);
+}
+if (reduce) { for (let i = 0; i < 14; i++) { spawn(); packets[i].t = Math.random(); } size(); }
+else requestAnimationFrame(tick);
+new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting && !reduce; if (running && !was) requestAnimationFrame(tick); }).observe(sky);
+
+const hero = $('.hero');
+hero.addEventListener('pointermove', e => {
+  const r = sky.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  let best = null, bd = 34;
+  for (const n of nodes) { const p = pos(n); const d = Math.hypot(p.x - mx, p.y - my); if (d < bd) { bd = d; best = n; } }
+  hover = best ? best.id : null;
+  hero.style.cursor = best ? 'pointer' : '';
+  if (best) {
+    const p = pos(best);
+    tip.innerHTML = `<b>${best.n}</b><span>${best.d}</span>`;
+    tip.style.left = Math.min(p.x + 18, W - 280) + 'px';
+    tip.style.top = (p.y + 18) + 'px';
+    tip.classList.add('on');
+  } else tip.classList.remove('on');
+  if (reduce) draw(performance.now());
+});
+hero.addEventListener('pointerleave', () => { hover = null; tip.classList.remove('on'); if (reduce) draw(performance.now()); });
+hero.addEventListener('click', () => { if (hover) document.getElementById('trabalho').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+
+/* ---------- log de tráfego simulado ---------- */
+const feed = $('#feed');
+const msgs = [
+  ['200', 'pedido entregue ao ERP'], ['200', 'app de vendas sincronizou 38 itens'], ['409', 'reenvio duplicado barrado (idempotência)'],
+  ['200', 'PIX confirmado pelo orquestrador'], ['202', 'pedido na fila SQS'], ['200', 'preços atualizados do Winthor'], ['200', 'cadastro aprovado no onboarding'],
+];
+let mi = 0;
+function log() {
+  const d = new Date(), [c, m] = msgs[mi++ % msgs.length];
+  const hh = [d.getHours(), d.getMinutes(), d.getSeconds()].map(v => String(v).padStart(2, '0')).join(':');
+  feed.innerHTML = `${hh} <b>${c}</b> ${m}`;
+}
+log();
+if (!reduce) setInterval(log, 2200);
+}
+</script>
 </body>
 </html>

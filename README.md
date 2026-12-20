@@ -10,10 +10,11 @@ Inclui o **JOPES.EXE** (o currículo como jogo 3D) em [`rpg/`](rpg/).
 
 ## Página inicial nova (dez/2026)
 
-A página inicial (`index.html`) agora é o portfólio escuro com a constelação do ecossistema. O jornal continua
-inteiro em `jornal.html` (mesmos dados, cruzadinha, matérias e edição em inglês), e os endereços antigos do
-`vercel.json` apontam para ele. Na página nova, os dados ficam em listas no `<script>` do fim do arquivo:
-`projects`, `panels`/`queries` (painel do Grafana), `career`, `letters`, `nodes`/`edges` (constelação) e `msgs` (log).
+A página inicial (`index.html`) é o portfólio animado (GSAP pela cdnjs): demo de pedido offline no topo com o boneco
+do jogo (`rpg/assets/player`), laboratórios de backend (motor de preço, lock de job, CDC x BULK, relógio dos testes),
+o app Flutter em rolagem, números do git, projetos, carreira e recomendações. O jornal continua inteiro em
+`jornal.html`, e os endereços antigos do `vercel.json` apontam para ele. Os dados ficam em listas no `<script>` do fim
+do `index.html`: `months` (commits por mês), `rules`, `projects`, `letters` e `stack`.
 
 ## Rodar localmente
 

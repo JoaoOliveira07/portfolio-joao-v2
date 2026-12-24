@@ -11,10 +11,13 @@ Inclui o **JOPES.EXE** (o currículo como jogo 3D) em [`rpg/`](rpg/).
 ## Página inicial nova (dez/2026)
 
 A página inicial (`index.html`) é o portfólio profissional, em português e inglês (botão PT/EN no menu, `?lang=en`
-ou o idioma do navegador; a escolha fica salva). Tem casos técnicos com cinco demos, experiência, stack, projetos e as
+ou o idioma do navegador; a escolha fica salva). Tem casos técnicos com seis demos, experiência, stack, projetos e as
 cinco recomendações completas. Textos fixos: atributo `data-t` no HTML, com a versão em inglês no objeto `EN` do
 `<script>`. Textos gerados: pares `[pt, en]` nas listas `projects`, `rules`, `items` e `S.quips`. As recomendações
 vêm de `data/edicao.json` (copiadas para `TESTI`). O jornal continua em `jornal.html`.
+
+Cada projeto abre a matéria do jornal pelo `slug` (ou a `url`, se tiver). Logo: `img/logo.svg` (também em `favicon.ico` e
+`apple-touch-icon.png`). A prévia de compartilhamento é `img/og-portfolio.jpg`, capturada de `tools/og-portfolio.html` em 1200×630.
 
 ## Rodar localmente
 

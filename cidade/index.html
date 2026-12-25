@@ -130,7 +130,7 @@ body { background: #0b1020; color: #fff; overflow: hidden; touch-action: none;
 
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13726688,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":20460036,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -229,6 +229,54 @@ const engine = new Engine(GODOT_CONFIG);
     fail('Seu navegador não tem o que o jogo precisa:\n' + missing.join('\n') + '\nTente o Chrome, Edge ou Firefox atualizados.');
     return;
   }
+
+  // Compila os shaders do jogo em paralelo, fora da linha principal, enquanto o
+  // resto baixa. Quando o jogo pede cada um, o navegador já tem o resultado pronto.
+  // No Windows cada shader leva quase 1 s; em fila, era isso que segurava a abertura.
+  window.p3dShaders = -1; // -1 = não atrapalha o jogo; 0..100 = progresso
+  (async function () {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl2', { powerPreference: 'high-performance' });
+      const par = gl && gl.getExtension('KHR_parallel_shader_compile');
+      if (!par) return;
+      gl.getExtension('OVR_multiview2');
+      window.p3dShaders = 0; window.p3dNight = 0;
+      const d = await (await fetch('shaders.json')).json();
+      const lines = [], src = [];
+      for (const ops of d.sh) {
+        const a = [];
+        for (let j = 0; j < ops.length;) {
+          if (typeof ops[j] === 'string') { for (const l of ops[j].split('\n')) a.push(l); j++; }
+          else { for (let k = 0; k < ops[j + 1]; k++) a.push(lines[ops[j] + k]); j += 2; }
+        }
+        for (const l of a) lines.push(l);
+        src.push(a.join('\n'));
+      }
+      const max = Math.max(2, Math.min(12, (navigator.hardwareConcurrency || 4) - 2));
+      const run = []; let next = 0, done = 0;
+      const shader = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+      const step = () => {
+        for (let i = run.length - 1; i >= 0; i--) {
+          if (!gl.getProgramParameter(run[i], par.COMPLETION_STATUS_KHR)) continue;
+          gl.getProgramParameter(run[i], gl.LINK_STATUS);
+          run.splice(i, 1); done++;
+        }
+        while (run.length < max && next < d.pr.length) {
+          const e = d.pr[next++], p = gl.createProgram();
+          gl.attachShader(p, shader(gl.VERTEX_SHADER, src[e[0]]));
+          gl.attachShader(p, shader(gl.FRAGMENT_SHADER, src[e[1]]));
+          if (e[2]) gl.transformFeedbackVaryings(p, e[2][0], e[2][1]);
+          gl.linkProgram(p); run.push(p);
+        }
+        window.p3dShaders = done >= d.day ? 100 : Math.min(99, Math.floor(done / d.day * 100));
+        if (run.length || next < d.pr.length) setTimeout(step, 30);
+        else { window.p3dNight = 1; window.p3dShadersMs = Math.round(performance.now()); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+      };
+      gl.canvas.addEventListener('webglcontextlost', () => { if (window.p3dShaders < 100) window.p3dShaders = -1; window.p3dNight = 1; });
+      step();
+    } catch (e) { console.warn('[cidade] pré-compilação ignorada:', e); window.p3dShaders = -1; window.p3dNight = 1; }
+  }());
+
   const mb = (b) => (b / 1048576).toFixed(0);
   engine.startGame({
     onProgress: function (current, total) {

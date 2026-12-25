@@ -697,12 +697,12 @@
                                        "en":  "AWS Infrastructure as Code"
                                    },
                          "subtitle":  {
-                                          "pt":  "Terraform versionando a infraestrutura do ecossistema em vários ambientes",
-                                          "en":  "Terraform versioning the ecosystem\u0027s infrastructure across several environments"
+                                          "pt":  "Terraform versionando a infraestrutura do ecossistema em homologação e produção",
+                                          "en":  "Terraform versioning the ecosystem\u0027s infrastructure across staging and production"
                                       },
                          "description":  {
-                                             "pt":  "Infraestrutura como código na AWS: Lambdas, API Gateway, RDS, S3, VPC, Parameter Store e ECR, em ambientes de teste, homologação e produção, com state remoto e pipelines de CI/CD.",
-                                             "en":  "Infrastructure as code on AWS: Lambdas, API Gateway, RDS, S3, VPC, Parameter Store and ECR, across test, staging and production environments, with remote state and CI/CD pipelines."
+                                             "pt":  "Infraestrutura como código na AWS: Lambdas, API Gateway, RDS, S3, VPC, Parameter Store e ECR, em ambientes de homologação e produção, com state remoto e pipelines de CI/CD.",
+                                             "en":  "Infrastructure as code on AWS: Lambdas, API Gateway, RDS, S3, VPC, Parameter Store and ECR, across staging and production environments, with remote state and CI/CD pipelines."
                                          },
                          "problem":  {
                                          "pt":  "Recursos criados à mão no console são difíceis de auditar, de repetir em outro ambiente e de desfazer.",
@@ -726,7 +726,7 @@
                          "highlights":  {
                                             "pt":  [
                                                        "Módulos reutilizáveis para Lambda, API Gateway, RDS, S3, VPC e ECR",
-                                                       "Vários ambientes isolados",
+                                                       "Homologação e produção isoladas",
                                                        "State remoto no S3",
                                                        "Convenções de nomes que facilitam encontrar cada recurso",
                                                        "Permissões seguindo o princípio do menor privilégio",
@@ -734,7 +734,7 @@
                                                    ],
                                             "en":  [
                                                        "Reusable modules for Lambda, API Gateway, RDS, S3, VPC and ECR",
-                                                       "Several isolated environments",
+                                                       "Isolated staging and production",
                                                        "Remote state in S3",
                                                        "Naming conventions that make every resource easy to find",
                                                        "Permissions following least privilege",
@@ -764,12 +764,12 @@
                          "results":  {
                                          "pt":  [
                                                     "Infraestrutura auditável pelo Git",
-                                                    "Provisionamento reproduzível do teste à produção",
+                                                    "Provisionamento reproduzível da homologação à produção",
                                                     "Rollback rápido revertendo um pull request"
                                                 ],
                                          "en":  [
                                                     "Infrastructure auditable through Git",
-                                                    "Reproducible provisioning from test to production",
+                                                    "Reproducible provisioning from staging to production",
                                                     "Fast rollback by reverting a pull request"
                                                 ]
                                      },

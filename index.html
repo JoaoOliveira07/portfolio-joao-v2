@@ -95,7 +95,7 @@ h2{font-size:clamp(26px,2.6vw,34px)}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#topo"><img src="img/eu.webp" alt="" width="34" height="34"><span class="bt"><b>João Paulo<span class="ln"> Oliveira</span></b><small>backend java</small></span></a>
-    <nav aria-label="Seções"><a data-t="t1" class="o" href="#casos">Casos</a><a data-t="t2" class="o" href="#experiencia">Experiência</a><a class="o" href="#stack">Stack</a><a data-t="t3" class="o" href="#projetos">Projetos</a><a data-t="t4" href="#contato">Contato</a><button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button><a class="btn" href="cv/cv-pt.pdf" data-cv data-t="cvn">Currículo</a></nav>
+    <nav aria-label="Seções"><a data-t="t1" class="o" href="#casos">Casos</a><a data-t="t2" class="o" href="#experiencia">Experiência</a><a class="o" href="#stack">Stack</a><a data-t="t3" class="o" href="#projetos">Projetos</a><a data-t="t4" href="#contato">Contato</a><button class="lang" id="lang" type="button" aria-label="EN: switch to English">EN</button><a class="btn" href="cv/cv-pt.pdf" data-cv data-t="cvn">Currículo</a></nav>
   </div>
 </header>
 
@@ -183,6 +183,7 @@ h2{font-size:clamp(26px,2.6vw,34px)}
 .demo{border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:16px}
 .dt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;color:var(--ink3)}
 .panel .tags{margin-top:18px}
+.lim{margin:16px 0 0;padding-left:12px;border-left:2px solid var(--line);font-size:14.5px;color:var(--ink2)}.lim b{color:var(--ink);font-weight:600;margin-right:4px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 /* pedido offline */
 .sw{display:inline-flex;align-items:center;gap:8px;background:none;border:0;font:500 14px Geist;color:var(--ink);cursor:pointer;min-height:36px;padding:0}
@@ -203,7 +204,8 @@ h2{font-size:clamp(26px,2.6vw,34px)}
 .cons .ok{color:#86efac}.cons .wa{color:#fca5a5}.cons .in{color:#93c5fd}
 /* demais */
 .steps{display:grid;gap:4px;margin-top:12px;font:13.5px 'Geist Mono',monospace}
-.steps div{display:flex;justify-content:space-between;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.steps div{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.steps div>span:last-child{white-space:nowrap;flex:none}
 .price{font-size:30px;font-weight:600;letter-spacing:-.03em}
 .st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .st div{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;transition:border-color .2s,background .2s}
@@ -226,7 +228,7 @@ h2{font-size:clamp(26px,2.6vw,34px)}
 .pass{color:var(--ok);font-weight:500}.fail{color:var(--warn);font-weight:500}
 pre.code{margin:12px 0 0;padding:12px 14px;background:#0f1115;color:#cfd4dc;border-radius:8px;font:12.5px/1.65 'Geist Mono',monospace;white-space:pre-wrap;word-break:break-word}
 pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pre.code .a{color:#93c5fd}
-@media(max-width:900px){.cases{grid-template-columns:1fr}.clist{position:static;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);overflow-x:auto;padding-bottom:4px}.panel{min-height:0}.pm{grid-template-columns:1fr}.res{min-height:48px}}
+@media(max-width:900px){.cases{grid-template-columns:1fr}.clist{position:static;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.clist button{height:100%;padding:10px 12px;border-color:var(--line);align-content:center}.clist button b{font-size:14px;line-height:1.3}.clist button small{display:none}.panel{min-height:0}.pm{grid-template-columns:1fr}.res{min-height:48px}}
 @media(max-width:480px){.lx{display:none}.tl{font-size:12px}.tl div{grid-template-columns:76px minmax(0,1fr);gap:8px;padding:6px 8px}.wt div{grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:6px;padding:8px;font-size:12px}.clk{gap:10px}.clk input{min-width:90px}.clk output{font-size:18px;min-width:50px}.demo .chip{font-size:13px;padding:0 10px}.demo .dt>span[data-t=sim]{display:none}.nd .ic{width:42px;height:42px}.pipe::before,.pipe.off::after{top:21px}.pk{top:16px}}
 </style>
 <section class="sec" id="casos" aria-labelledby="cs-t">
@@ -234,15 +236,16 @@ pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pr
     <div class="head"><div><span data-t="t20" class="lbl">Casos técnicos</span><h2 data-t="t21" id="cs-t">Problemas reais, resolvidos em produção.</h2><p data-t="t22">Cada caso tem uma demonstração simplificada para você testar. Sem dados da empresa; valores ilustrativos.</p></div></div>
     <div class="cases">
       <ul class="clist" role="tablist" aria-label="Casos" id="clist">
-        <li><button role="tab" type="button" id="t0" aria-controls="c0" aria-selected="true"><b data-t="t23">Vender sem sinal</b><small data-t="t24">Flutter + backend</small></button></li>
-        <li><button role="tab" type="button" id="t1" aria-controls="c1" aria-selected="false" tabindex="-1"><b data-t="ka1">Cache que voltava no tempo</b><small data-t="ka2">corrida entre commit e Redis</small></button></li>
-        <li><button role="tab" type="button" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1"><b data-t="kb1">Registros que o CDC pulava</b><small data-t="kb2">atraso de réplica</small></button></li>
-        <li><button role="tab" type="button" id="t3" aria-controls="c3" aria-selected="false" tabindex="-1"><b data-t="kc1">Timeout não é falha</b><small data-t="kc2">resultado incerto</small></button></li>
-        <li><button role="tab" type="button" id="t4" aria-controls="c4" aria-selected="false" tabindex="-1"><b data-t="kd1">Rollback em cascata</b><small data-t="kd2">automação que se protege</small></button></li>
-        <li><button role="tab" type="button" id="t5" aria-controls="c5" aria-selected="false" tabindex="-1"><b data-t="t25">Motor de preço</b><small data-t="t26">Strategy · backend e app</small></button></li>
+        <li role="presentation"><button role="tab" type="button" id="t0" aria-controls="c0" aria-selected="true"><b data-t="t23">Vender sem sinal</b><small data-t="t24">Flutter + backend</small></button></li>
+        <li role="presentation"><button role="tab" type="button" id="t1" aria-controls="c1" aria-selected="false" tabindex="-1"><b data-t="ka1">Cache que voltava no tempo</b><small data-t="ka2">corrida entre commit e Redis</small></button></li>
+        <li role="presentation"><button role="tab" type="button" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1"><b data-t="kb1">Registros que o CDC pulava</b><small data-t="kb2">atraso de réplica</small></button></li>
+        <li role="presentation"><button role="tab" type="button" id="t3" aria-controls="c3" aria-selected="false" tabindex="-1"><b data-t="kc1">Timeout não é falha</b><small data-t="kc2">resultado incerto</small></button></li>
+        <li role="presentation"><button role="tab" type="button" id="t4" aria-controls="c4" aria-selected="false" tabindex="-1"><b data-t="ke1">Dois caminhos para o ERP</b><small data-t="ke2">ordem e duplicidade</small></button></li>
+        <li role="presentation"><button role="tab" type="button" id="t5" aria-controls="c5" aria-selected="false" tabindex="-1"><b data-t="kd1">Rollback em cascata</b><small data-t="kd2">automação que se protege</small></button></li>
+        <li role="presentation"><button role="tab" type="button" id="t6" aria-controls="c6" aria-selected="false" tabindex="-1"><b data-t="t25">Motor de preço</b><small data-t="t26">Strategy · backend e app</small></button></li>
       </ul>
       <div>
-        <article class="panel" role="tabpanel" id="c0" aria-labelledby="t0">
+        <div class="panel" role="tabpanel" id="c0" aria-labelledby="t0">
           <h3 data-t="t33">Pedidos que não se perdem sem internet</h3>
           <div class="pm"><div data-t="t34"><small>Problema</small><p>Vendedores visitam clientes sem sinal e não podem perder pedido nem gravar em duplicidade.</p></div><div data-t="t35"><small>O que eu fiz</small><p>Fila local no app (SQLite), envio em segundo plano, chave de idempotência na API e evento na fila até o ERP.</p></div></div>
           <div class="demo">
@@ -256,10 +259,11 @@ pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pr
             <div class="cons" id="cons" aria-live="polite"></div>
             <div class="row" style="margin-top:12px;justify-content:flex-start"><button data-t="t36" class="btn" id="order" type="button">Fazer pedido</button><button data-t="t37" class="btn o" id="dup" type="button">Reenviar o último</button></div>
           </div>
+          <p class="lim" data-t="lm0"><b>Limite</b> Enquanto não sincroniza, o pedido só existe naquele aparelho. Se o celular se perder antes disso, o pedido se perde junto.</p>
           <div class="tags"><span>Flutter</span><span>SQLite</span><span>Spring Boot</span><span data-t="tg0">Idempotência</span><span>SQS</span></div>
-        </article>
+        </div>
 
-        <article class="panel" role="tabpanel" id="c1" aria-labelledby="t1" hidden>
+        <div class="panel" role="tabpanel" id="c1" aria-labelledby="t1" hidden>
           <h3 data-t="kah">A versão antiga que voltava para o cache</h3>
           <div class="pm"><div data-t="kap"><small>Problema</small><p>Depois de publicar uma configuração nova, os jobs continuavam na anterior por até 1 hora. Uma leitura feita antes do commit gravava o valor velho no Redis depois da limpeza.</p></div><div data-t="kaf"><small>O que eu fiz</small><p>Limpar o cache após o commit só diminuía a janela. Troquei por write-through: quem salva grava depois do commit, quem lê só preenche chave vazia. Um teste segura a leitura no meio e reproduz a corrida.</p></div></div>
           <div class="demo"><div class="dt"><div class="row" id="cst" style="gap:6px"></div><span data-t="sim">simulação</span></div><div class="st"><div><small data-t="dbl">Banco</small><b id="cdb">v1</b></div><div><small>Redis</small><b id="crd">v1</b></div></div><div class="tl" id="ctl" style="min-height:196px"></div><div class="row" style="margin-top:12px;justify-content:flex-start"><button data-t="kab" class="btn" id="crun" type="button">Rodar a corrida</button></div><p class="res" id="cres" aria-live="polite">&nbsp;</p>
@@ -267,36 +271,49 @@ pre.code .k{color:#f9a8d4}pre.code .s{color:#86efac}pre.code .c{color:#7c8594}pr
 cache.<span class="a">putIfAbsent</span>(tipo, lido);
 <span data-t="kac2" class="c">// escritor: publica depois do commit</span>
 <span class="a">afterCommit</span>(() -> cache.<span class="a">put</span>(tipo, salvo));</pre></div>
+          <p class="lim" data-t="lm1"><b>Limite</b> Se a instância cair entre o commit e a gravação no Redis, o valor antigo continua lá até o TTL expirar.</p>
           <div class="tags"><span>Redis</span><span>Spring Transactions</span><span>SET NX</span><span data-t="tg2">Teste de concorrência</span></div>
-        </article>
+        </div>
 
-        <article class="panel" role="tabpanel" id="c2" aria-labelledby="t2" hidden>
+        <div class="panel" role="tabpanel" id="c2" aria-labelledby="t2" hidden>
           <h3 data-t="kbh">O CDC que perdia registros sem dar erro</h3>
           <div class="pm"><div data-t="kbp"><small>Problema</small><p>A sincronização lia de uma réplica que podia atrasar 1 a 2 minutos. O marcador avançava até a hora do job, e o que ainda não tinha chegado à réplica nunca mais era buscado.</p></div><div data-t="kbf"><small>O que eu fiz</small><p>O marcador passou a recuar uma margem fixa de 1 minuto. Cada execução relê esse trecho: prefiro reprocessar a perder. Mexa no atraso para ver também o limite da solução.</p></div></div>
           <div class="demo"><div class="dt"><div class="row" id="wst" style="gap:6px"></div><span data-t="sim">simulação</span></div><div class="clk"><label data-t="kbl" for="lag">Atraso da réplica</label><input type="range" id="lag" min="0" max="120" step="10" value="50"><output id="lago" for="lag">50 s</output></div><div class="wt" id="wt"></div><p class="res" id="wres" aria-live="polite">&nbsp;</p></div>
+          <p class="lim" data-t="lm2"><b>Limite</b> A margem é fixa. Um atraso maior que ela ainda perde registro, então o atraso da réplica precisa de alerta.</p>
           <div class="tags"><span>CDC</span><span data-t="tg1">Réplica de leitura</span><span>Watermark</span><span>Spring Boot 3.5</span><span>PostgreSQL</span></div>
-        </article>
+        </div>
 
-        <article class="panel" role="tabpanel" id="c3" aria-labelledby="t3" hidden>
+        <div class="panel" role="tabpanel" id="c3" aria-labelledby="t3" hidden>
           <h3 data-t="kch">Deu timeout. O pedido chegou ou não?</h3>
           <div class="pm"><div data-t="kcp"><small>Problema</small><p>Sem resposta do integrador, o app tentava a rota direta para o e-commerce. Mas timeout não prova que falhou: se o integrador ainda estivesse processando, o mesmo pedido era enviado duas vezes.</p></div><div data-t="kcf"><small>O que eu fiz</small><p>Separei as falhas em três: não chegou, incerto e recusado. Só a primeira libera a outra rota. No caso incerto, o pedido fica pendente no aparelho até o próximo sync.</p></div></div>
           <div class="demo"><div class="dt"><div class="row" id="fst" style="gap:6px"></div><span data-t="sim">simulação</span></div><div class="row" id="fk" style="gap:6px;justify-content:flex-start;margin-bottom:12px"></div><div class="st"><div><small data-t="kcs1">Classificação</small><b id="fcl">—</b></div><div><small data-t="kcs2">Envios que podem ser processados</small><b id="fct">0</b></div></div><div class="tl" id="ftl" style="min-height:128px"></div><p class="res" id="fres" aria-live="polite">&nbsp;</p></div>
+          <p class="lim" data-t="lm3"><b>Limite</b> No caso incerto, o pedido demora mais para chegar. Troquei velocidade por não duplicar.</p>
           <div class="tags"><span>Flutter</span><span>Dio</span><span data-t="tg3">Sistemas distribuídos</span><span>Offline-first</span></div>
-        </article>
+        </div>
 
-        <article class="panel" role="tabpanel" id="c4" aria-labelledby="t4" hidden>
+        <div class="panel" role="tabpanel" id="c4" aria-labelledby="t4" hidden>
+          <h3 data-t="keh">O mesmo pedido por dois caminhos</h3>
+          <div class="pm"><div data-t="kep"><small>Problema</small><p>Se o vendedor fica muito tempo sem conexão, o pedido pode ir ao ERP por um arquivo. Quando o sinal volta, o mesmo pedido chega pela fila: repetido ou fora de ordem.</p></div><div data-t="kef"><small>O que eu fiz</small><p>Os dois caminhos passam pela mesma checagem: versão que não é mais nova é descartada. Edição cancela e recria com o mesmo número. Se o serviço cai no meio do lote, ele retoma e pula o que já foi tratado.</p></div></div>
+          <div class="demo"><div class="dt"><div class="row" id="est" style="gap:6px"></div><span data-t="sim">simulação</span></div><div class="row" id="ek" style="gap:6px;justify-content:flex-start;margin-bottom:12px"></div><div class="st"><div><small data-t="kes1">No ERP</small><b id="ecur">—</b></div><div><small data-t="kes2">Esperado</small><b id="eexp">—</b></div></div><div class="tl" id="etl" style="min-height:162px"></div><div class="row" style="margin-top:12px;justify-content:flex-start"><button data-t="keb" class="btn" id="erun" type="button">Simular chegada</button></div><p class="res" id="eres" aria-live="polite">&nbsp;</p></div>
+          <p class="lim" data-t="lm4"><b>Limite</b> A ordem depende da hora da última edição, gravada no celular. Um relógio errado pode fazer uma versão nova parecer antiga.</p>
+          <div class="tags"><span>Spring Boot</span><span>Oracle</span><span>SQS</span><span data-t="tg0">Idempotência</span><span data-t="tg7">Ordem de eventos</span></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="c5" aria-labelledby="t5" hidden>
           <h3 data-t="kdh">O rollback automático que não sabia parar</h3>
           <div class="pm"><div data-t="kdp"><small>Problema</small><p>Após 3 falhas seguidas, a integração voltava sozinha à última versão estável. Quando a causa era externa, a versão estável também falhava e disparava outro rollback, em cascata pelo histórico.</p></div><div data-t="kdf"><small>O que eu fiz</small><p>Um intervalo de 30 minutos bloqueia novos rollbacks da mesma integração. Versão com defeito continua sendo revertida; falha externa não destrói mais o histórico.</p></div></div>
           <div class="demo"><div class="dt"><div class="row" id="rst" style="gap:6px"></div><span data-t="sim">simulação</span></div><div class="row" id="rk" style="gap:6px;justify-content:flex-start;margin-bottom:12px"></div><div class="vs" id="vs"></div><div class="tl" id="rtl" style="min-height:162px"></div><div class="row" style="margin-top:12px;justify-content:flex-start"><button data-t="kdb" class="btn" id="rrun" type="button">Simular falhas</button></div><p class="res" id="rres" aria-live="polite">&nbsp;</p></div>
+          <p class="lim" data-t="lm5"><b>Limite</b> Durante os 30 minutos, se a versão restaurada também tiver defeito, alguém precisa agir manualmente.</p>
           <div class="tags"><span data-t="tg4">Versionamento</span><span data-t="tg5">Rollback automático</span><span>Cooldown</span><span>Spring Boot 3.5</span></div>
-        </article>
+        </div>
 
-        <article class="panel" role="tabpanel" id="c5" aria-labelledby="t5" hidden>
+        <div class="panel" role="tabpanel" id="c6" aria-labelledby="t6" hidden>
           <h3 data-t="t38">Um motor de preço com regras que se encaixam</h3>
           <div class="pm"><div data-t="t39"><small>Problema</small><p>Descontos, comissões, preço autorizado e impostos mudam com frequência e precisam dar o mesmo resultado no servidor e no app offline.</p></div><div data-t="t40"><small>O que eu fiz</small><p>Cada regra virou uma Strategy com a mesma interface, aplicada em ordem. O app replica o cálculo e envia a memória para conferência.</p></div></div>
           <div class="demo"><div class="dt"><span data-t="t41">Ligue e desligue as regras</span><span data-t="t42">valores ilustrativos</span></div><div class="row" id="rules" style="justify-content:flex-start;gap:6px"></div><div class="steps" id="steps"></div><div class="row" style="margin-top:12px"><span data-t="t43" style="color:var(--ink2)">Preço final</span><span class="price" id="final">R$ 100,00</span></div></div>
-          <div class="tags"><span>Java 21</span><span>Strategy</span><span>Dart</span><span data-t="tg6">Testes de regra</span></div>
-        </article>
+          <p class="lim" data-t="lm6"><b>Limite</b> A regra existe em Java e em Dart. Toda mudança precisa sair nos dois lados, com os mesmos testes.</p>
+          <div class="tags"><span>Java</span><span>Strategy</span><span>Dart</span><span data-t="tg6">Testes de regra</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -383,7 +400,7 @@ cache.<span class="a">putIfAbsent</span>(tipo, lido);
 .pc h3{font-size:17px;letter-spacing:-.015em}
 .pc p{margin:0;font-size:14px;color:var(--ink2)}
 .pc .go{margin-top:4px;font-size:14px;font-weight:500;color:var(--acc)}
-.more{display:flex;justify-content:center;margin-top:24px}
+.more{display:flex;justify-content:center;margin-top:24px}.more[hidden]{display:none}
 @media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pgrid{grid-template-columns:1fr}}
 </style>
@@ -391,7 +408,7 @@ cache.<span class="a">putIfAbsent</span>(tipo, lido);
   <div class="wrap">
     <div class="head"><div><span data-t="t80" class="lbl">Projetos</span><h2 data-t="t81" id="pj-t">O que já está no ar.</h2></div><div class="row" id="flt" role="group" aria-label="Filtrar projetos" style="gap:6px"></div></div>
     <div class="pgrid" id="pgrid"></div>
-    <div class="more"><button data-t="t82" class="btn o" id="moreb" type="button">Ver todos os 11 projetos</button></div>
+    <div class="more"><button data-t="t82" class="btn o" id="moreb" type="button">Ver todos os 12 projetos</button></div>
   </div>
 </section>
 
@@ -404,16 +421,16 @@ cache.<span class="a">putIfAbsent</span>(tipo, lido);
 .ql img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .ql b{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.3}.ql small{display:block;font-size:13px;line-height:1.35}
 .qp{display:grid;border:1px solid var(--line);border-radius:12px;background:#fff}
-.qp figure{grid-area:1/1;margin:0;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:16px}
-.qp figure[hidden]{visibility:hidden}
+.qp .qf{grid-area:1/1;margin:0;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:16px}
+.qp .qf[hidden]{visibility:hidden}
 .qp h3{font-size:22px;line-height:1.25}
 .qp blockquote{margin:0;display:grid;gap:12px;font-size:15.5px;color:var(--ink2);max-width:70ch}.qp blockquote p{margin:0}
-.qp figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
-.qp figcaption a{color:var(--acc);font-weight:500;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.qp figcaption a:hover{text-decoration:underline}
+.qp .qc{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+.qp .qc a{color:var(--acc);font-weight:500;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.qp .qc a:hover{text-decoration:underline}
 .bonus{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--soft);text-decoration:none}
 .bonus img{width:72px;height:72px;image-rendering:pixelated}
 .bonus b{display:block;font-weight:600}.bonus span{color:var(--ink2);font-size:15px}
-@media(max-width:900px){.qs{grid-template-columns:minmax(0,1fr);gap:16px}.ql{grid-auto-flow:column;grid-auto-columns:210px;overflow-x:auto;padding-bottom:4px}.qp figure[hidden]{display:none}}
+@media(max-width:900px){.qs{grid-template-columns:minmax(0,1fr);gap:16px}.ql{grid-auto-flow:column;grid-auto-columns:210px;overflow-x:auto;padding-bottom:4px}.qp .qf[hidden]{display:none}}
 @media(max-width:640px){.bonus{grid-template-columns:auto 1fr}.bonus .btn{grid-column:1/-1;justify-self:start}}
 </style>
 <section class="sec" id="recomendacoes" aria-labelledby="rc-t">
@@ -459,7 +476,7 @@ const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
 /* ---------- idioma ---------- */
-const EN = {"t1": "Case studies", "t2": "Experience", "t3": "Projects", "t4": "Contact", "cvn": "Résumé", "t5": "<i></i>Mid-level engineer at Segala's Alimentos", "t6": "Backend engineer who also ships <em>Flutter</em>.", "t7": "On the B2B e-commerce team at Segala's Alimentos (Brazil), I work on the APIs, the integrations with the ERP and the Flutter sales app.", "t8": "Level", "t9": "Mid-level", "t10": "Experience", "t11": "3 years", "t12": "Location", "t13": "Blumenau, Brazil", "t14": "See case studies", "cvd": "Download résumé", "t15": "me, in my game · click", "t16": "commits in production", "t17": "systems I work on", "t18": "of commits include tests", "t19": "recommendations from peers", "t20": "Case studies", "t21": "Real problems, solved in production.", "t22": "Each case has a simplified demo you can try. No company data; values are illustrative.", "t23": "Selling with no signal", "t24": "Flutter + backend", "t25": "Pricing engine", "t26": "Strategy · backend and app", "t33": "Orders that never get lost offline", "t34": "<small>Problem</small><p>Sales reps visit customers with no signal and can neither lose an order nor save it twice.</p>", "t35": "<small>What I did</small><p>Local queue in the app (SQLite), background sending, an idempotency key in the API and a queue event all the way to the ERP.</p>", "sim": "simulation", "t36": "Place order", "t37": "Resend last one", "t38": "A pricing engine with pluggable rules", "t39": "<small>Problem</small><p>Discounts, commissions, authorized prices and taxes change often and must give the same result on the server and in the offline app.</p>", "t40": "<small>What I did</small><p>Each rule became a Strategy with the same interface, applied in order. The app replicates the calculation and sends its breakdown for verification.</p>", "t41": "Toggle the rules on and off", "t42": "illustrative values", "t43": "Final price", "t56": "Experience", "t57": "From IT assistant to mid-level engineer in two years.", "t58": "I started in 2023 with no technical degree and learned on production code.", "t59": "Gaspar, Brazil · Aug 2023 — present", "t60": "Mid-Level Software Developer", "t61": "Sep 2025 — present", "t62": "Architecture, code review and AWS infrastructure with Terraform.", "t63": "Junior Software Developer", "t64": "Aug 2024 — Aug 2025", "t65": "End-to-end delivery with Lambda, SQS, ECS and S3.", "t66": "Software Developer Trainee", "t67": "Mar 2024 — Jul 2024", "t68": "Java, Spring Boot and relational databases day to day.", "t69": "IT Assistant", "t70": "Aug 2023 — Feb 2024", "t71": "First steps with TDD and design patterns.", "t72": "What I do today", "t73": "I ship critical features with maintainable, tested code.", "t74": "I take part in architecture and system design decisions.", "t75": "I review code to keep the team's quality and standards.", "t76": "I work on AWS infrastructure and automation with Terraform.", "t80": "Projects", "t81": "Shipped and running.", "t82": "See all 11 projects", "skh": "Stack, with proof.", "skp": "Each technology shows where I use it: my commits in the company repositories or the case study where it shows up.", "skn": "Commit counts taken from git across the three repositories, without duplicates.", "rcl": "Recommendations", "rch": "Five peers, five recommendations.", "rcp": "Written on LinkedIn by people who supervised me or worked with me.", "bnb": "Bonus: my résumé is also a 3D game.", "bns": "A city where every building holds a part of the portfolio.", "bnp": "Play ↗", "t83": "Let's talk?", "t84": "Roles, projects or a chat about backend and Flutter.", "t85": "Copy e-mail", "t86": "Résumé (PT)", "t87": "Newspaper edition", "ka1": "The cache that went back in time", "ka2": "race between commit and Redis", "kb1": "Records that CDC skipped", "kb2": "replica lag", "kc1": "A timeout is not a failure", "kc2": "uncertain outcome", "kd1": "Cascading rollback", "kd2": "automation that protects itself", "kap": "<small>Problem</small><p>After publishing a new configuration, jobs kept running the previous one for up to 1 hour. A read made before the commit wrote the old value to Redis after it had been cleared.</p>", "kaf": "<small>What I did</small><p>Clearing the cache after the commit only narrowed the window. I moved to write-through: writers publish after the commit, readers only fill an empty key. A test pauses the read midway and reproduces the race.</p>", "dbl": "Database", "kab": "Run the race", "kac1": "// reader: only fills an empty key (SET NX)", "kac2": "// writer: publishes after the commit", "kah": "The old version that kept returning to the cache", "kbp": "<small>Problem</small><p>The sync read from a replica that could lag 1 to 2 minutes. The watermark moved up to the job's start time, so anything that had not reached the replica yet was never fetched again.</p>", "kbf": "<small>What I did</small><p>The watermark now steps back by a fixed 1-minute margin. Each run rereads that stretch: better to reprocess than to lose. Move the lag to see the limit of the solution too.</p>", "kbl": "Replica lag", "kbh": "The CDC that lost records without an error", "kcp": "<small>Problem</small><p>With no answer from the integrator, the app tried the direct route to the e-commerce. But a timeout does not prove failure: if the integrator was still processing, the same order was sent twice.</p>", "kcf": "<small>What I did</small><p>I split failures into three: never arrived, uncertain and rejected. Only the first one unlocks the other route. When uncertain, the order stays pending on the device until the next sync.</p>", "kcs1": "Classification", "kcs2": "Sends that may be processed", "kch": "It timed out. Did the order arrive?", "kdp": "<small>Problem</small><p>After 3 failures in a row, the integration went back to the last stable version by itself. When the cause was external, the stable version failed too and triggered another rollback, cascading through the history.</p>", "kdf": "<small>What I did</small><p>A 30-minute cooldown blocks further rollbacks of the same integration. A faulty version is still reverted; an external failure no longer burns through the history.</p>", "kdb": "Simulate failures", "kdh": "The automatic rollback that could not stop", "tg0": "Idempotency", "tg1": "Read replica", "tg2": "Concurrency test", "tg3": "Distributed systems", "tg4": "Versioning", "tg5": "Automatic rollback", "tg6": "Rule tests"};
+const EN = {"t1": "Case studies", "t2": "Experience", "t3": "Projects", "t4": "Contact", "cvn": "Résumé", "t5": "<i></i>Mid-level engineer at Segala's Alimentos", "t6": "Backend engineer who also ships <em>Flutter</em>.", "t7": "On the B2B e-commerce team at Segala's Alimentos (Brazil), I work on the APIs, the integrations with the ERP and the Flutter sales app.", "t8": "Level", "t9": "Mid-level", "t10": "Experience", "t11": "3 years", "t12": "Location", "t13": "Blumenau, Brazil", "t14": "See case studies", "cvd": "Download résumé", "t15": "me, in my game · click", "t16": "commits in production", "t17": "systems I work on", "t18": "of commits include tests", "t19": "recommendations from peers", "t20": "Case studies", "t21": "Real problems, solved in production.", "t22": "Each case has a simplified demo you can try. No company data; values are illustrative.", "t23": "Selling with no signal", "t24": "Flutter + backend", "t25": "Pricing engine", "t26": "Strategy · backend and app", "t33": "Orders that never get lost offline", "t34": "<small>Problem</small><p>Sales reps visit customers with no signal and can neither lose an order nor save it twice.</p>", "t35": "<small>What I did</small><p>Local queue in the app (SQLite), background sending, an idempotency key in the API and a queue event all the way to the ERP.</p>", "sim": "simulation", "t36": "Place order", "t37": "Resend last one", "t38": "A pricing engine with pluggable rules", "t39": "<small>Problem</small><p>Discounts, commissions, authorized prices and taxes change often and must give the same result on the server and in the offline app.</p>", "t40": "<small>What I did</small><p>Each rule became a Strategy with the same interface, applied in order. The app replicates the calculation and sends its breakdown for verification.</p>", "t41": "Toggle the rules on and off", "t42": "illustrative values", "t43": "Final price", "t56": "Experience", "t57": "From IT assistant to mid-level engineer in two years.", "t58": "I started in 2023 with no technical degree and learned on production code.", "t59": "Gaspar, Brazil · Aug 2023 — present", "t60": "Mid-Level Software Developer", "t61": "Sep 2025 — present", "t62": "Architecture, code review and AWS infrastructure with Terraform.", "t63": "Junior Software Developer", "t64": "Aug 2024 — Aug 2025", "t65": "End-to-end delivery with Lambda, SQS, ECS and S3.", "t66": "Software Developer Trainee", "t67": "Mar 2024 — Jul 2024", "t68": "Java, Spring Boot and relational databases day to day.", "t69": "IT Assistant", "t70": "Aug 2023 — Feb 2024", "t71": "First steps with TDD and design patterns.", "t72": "What I do today", "t73": "I ship critical features with maintainable, tested code.", "t74": "I take part in architecture and system design decisions.", "t75": "I review code to keep the team's quality and standards.", "t76": "I work on AWS infrastructure and automation with Terraform.", "t80": "Projects", "t81": "Shipped and running.", "t82": "See all 12 projects", "skh": "Stack, with proof.", "skp": "Each technology shows where I use it: my commits in the company repositories or the case study where it shows up.", "skn": "Commit counts taken from git across the three repositories, without duplicates.", "rcl": "Recommendations", "rch": "Five peers, five recommendations.", "rcp": "Written on LinkedIn by people who supervised me or worked with me.", "bnb": "Bonus: my résumé is also a 3D game.", "bns": "A city where every building holds a part of the portfolio.", "bnp": "Play ↗", "t83": "Let's talk?", "t84": "Roles, projects or a chat about backend and Flutter.", "t85": "Copy e-mail", "t86": "Résumé (PT)", "t87": "Newspaper edition", "ka1": "The cache that went back in time", "ka2": "race between commit and Redis", "kb1": "Records that CDC skipped", "kb2": "replica lag", "kc1": "A timeout is not a failure", "kc2": "uncertain outcome", "kd1": "Cascading rollback", "kd2": "automation that protects itself", "kap": "<small>Problem</small><p>After publishing a new configuration, jobs kept running the previous one for up to 1 hour. A read made before the commit wrote the old value to Redis after it had been cleared.</p>", "kaf": "<small>What I did</small><p>Clearing the cache after the commit only narrowed the window. I moved to write-through: writers publish after the commit, readers only fill an empty key. A test pauses the read midway and reproduces the race.</p>", "dbl": "Database", "kab": "Run the race", "kac1": "// reader: only fills an empty key (SET NX)", "kac2": "// writer: publishes after the commit", "kah": "The old version that kept returning to the cache", "kbp": "<small>Problem</small><p>The sync read from a replica that could lag 1 to 2 minutes. The watermark moved up to the job's start time, so anything that had not reached the replica yet was never fetched again.</p>", "kbf": "<small>What I did</small><p>The watermark now steps back by a fixed 1-minute margin. Each run rereads that stretch: better to reprocess than to lose. Move the lag to see the limit of the solution too.</p>", "kbl": "Replica lag", "kbh": "The CDC that lost records without an error", "kcp": "<small>Problem</small><p>With no answer from the integrator, the app tried the direct route to the e-commerce. But a timeout does not prove failure: if the integrator was still processing, the same order was sent twice.</p>", "kcf": "<small>What I did</small><p>I split failures into three: never arrived, uncertain and rejected. Only the first one unlocks the other route. When uncertain, the order stays pending on the device until the next sync.</p>", "kcs1": "Classification", "kcs2": "Sends that may be processed", "kch": "It timed out. Did the order arrive?", "kdp": "<small>Problem</small><p>After 3 failures in a row, the integration went back to the last stable version by itself. When the cause was external, the stable version failed too and triggered another rollback, cascading through the history.</p>", "kdf": "<small>What I did</small><p>A 30-minute cooldown blocks further rollbacks of the same integration. A faulty version is still reverted; an external failure no longer burns through the history.</p>", "kdb": "Simulate failures", "kdh": "The automatic rollback that could not stop", "tg0": "Idempotency", "tg1": "Read replica", "tg2": "Concurrency test", "tg3": "Distributed systems", "tg4": "Versioning", "tg5": "Automatic rollback", "tg6": "Rule tests", "lm0": "<b>Limit</b> Until it syncs, the order exists only on that device. If the phone is lost before that, so is the order.", "lm1": "<b>Limit</b> If the instance dies between the commit and the Redis write, the old value stays there until the TTL expires.", "lm2": "<b>Limit</b> The margin is fixed. A longer lag still loses records, so replica lag needs an alert.", "lm3": "<b>Limit</b> In the uncertain case, the order takes longer to arrive. I traded speed for no duplicates.", "lm4": "<b>Limit</b> Ordering relies on the last-edit time recorded on the phone. A wrong clock can make a new version look old.", "lm5": "<b>Limit</b> During those 30 minutes, if the restored version is faulty too, someone has to step in.", "lm6": "<b>Limit</b> The rule lives in both Java and Dart. Every change has to ship on both sides, with the same tests.", "ke1": "Two routes to the ERP", "ke2": "ordering and duplicates", "keh": "The same order through two routes", "kep": "<small>Problem</small><p>If a sales rep stays offline for long, the order can go to the ERP as a file. When the signal returns, the same order arrives through the queue: repeated or out of order.</p>", "kef": "<small>What I did</small><p>Both routes go through the same check: a version that is not newer is discarded. An edit cancels and recreates the order with the same number. If the service dies mid-batch, it resumes and skips what was already handled.</p>", "kes1": "In the ERP", "kes2": "Expected", "keb": "Simulate arrival", "tg7": "Event ordering"};
 const TESTI = [{"n": "Kauan Curbani", "a": "kauan-curbani.webp", "li": "https://www.linkedin.com/in/crbnii/", "role": {"pt": "Desenvolvedor Sênior · Web e Mobile", "en": "Senior Web and Mobile Developer"}, "rel": {"pt": "Kauan supervisionava João Paulo diretamente", "en": "Kauan directly supervised João Paulo"}, "full": {"pt": "Tive a oportunidade de trabalhar com o João nos últimos 2 anos no desenvolvimento do nosso app mobile, e posso dizer com tranquilidade que ele foi peça-chave na construção do backend.\n\nComo Dev Backend, atuando com Java e Spring, o João participou diretamente de grande parte da implementação da nossa estrutura backend. Além disso, contribuiu bastante para melhorar a performance de consultas e otimizar pontos importantes da aplicação, sempre preocupado com eficiência e qualidade.\n\nO que mais gosto de trabalhar com ele é a postura: aprende rápido, entende o problema com facilidade e sabe discutir soluções de forma madura, sempre buscando a melhor decisão para o produto. Ele entrega rápido, mas sem abrir mão de boas práticas e organização, o que faz muita diferença no dia a dia.\n\nRecomendo o João com total confiança para qualquer time que precise de um backend sólido, responsável e comprometido com resultado.", "en": "I had the opportunity to work with João for the last 2 years on developing our mobile app, and I can confidently say he was a key piece in building the backend.\n\nAs a Backend Developer, working with Java and Spring, João directly participated in a large part of implementing our backend structure. Additionally, he contributed significantly to improving query performance and optimizing important parts of the application, always concerned with efficiency and quality.\n\nWhat I like most about working with him is his attitude: he learns fast, understands problems easily, and knows how to discuss solutions maturely, always seeking the best decision for the product. He delivers quickly, but without compromising on best practices and organization, which makes a huge difference day-to-day.\n\nI recommend João with total confidence for any team that needs a solid, responsible backend developer committed to results."}}, {"n": "Alessandro Elias", "a": "alessandro.webp", "li": "https://www.linkedin.com/in/alessandro-elias-b08b85206/?locale=pt", "role": {"pt": "Tech Lead | Senior Software Engineer", "en": "Tech Lead | Senior Software Engineer"}, "rel": {"pt": "Alessandro supervisionava João Paulo diretamente", "en": "Alessandro directly supervised João Paulo"}, "full": {"pt": "Mentorei o João no desenvolvimento do e-commerce e do aplicativo de força de vendas. Desde o início não hesitou em tirar dúvidas e resolver ambiguidades, e em pouco tempo passou a assumir features complexas com autonomia, como integrações com o ERP e o backend do app mobile. Evoluiu rápido de assistente de TI a desenvolvedor, sempre entregando com qualidade e atenção ao negócio.", "en": "I mentored João on the development of the e-commerce platform and the field sales app. From the start he never hesitated to ask questions and clear up ambiguities, and in a short time he was taking on complex features on his own, such as ERP integrations and the mobile app's backend. He grew quickly from IT assistant to developer, always delivering with quality and attention to the business."}}, {"n": "Fernando Junior", "a": "fernando.webp", "li": "https://www.linkedin.com/in/fernando-junior-bnu/", "role": {"pt": "Engenheiro de software sênior", "en": "Senior Software Engineer"}, "rel": {"pt": "Fernando supervisionava João Paulo diretamente", "en": "Fernando directly supervised João Paulo"}, "full": {"pt": "João é um excelente profissional, tive a oportunidade de trabalhar com ele durante 2 anos e ele sempre foi um profissional dedicado, se mostrou desde o início ter facilidade de aprender e ser capaz de assumir responsabilidades. Desempenhou com excelência os projetos em que participou. João é e será peça fundamental em qualquer equipe que atuar. Contudo deixo minha recomendação de seus serviços.", "en": "João is an excellent professional, I had the opportunity to work with him for 2 years and he has always been a dedicated professional, showing from the beginning that he learns easily and is capable of taking on responsibilities. He performed excellently in the projects he participated in. João is and will be a fundamental piece in any team he works with. Therefore, I leave my recommendation for his services."}}, {"n": "Joao Vargas", "a": "vargas.webp", "li": "https://www.linkedin.com/in/vargxrz/", "role": {"pt": "Desenvolvedor | Full-stack | Java, Spring Boot | React.js, Flutter", "en": "Developer | Full-stack | Java, Spring Boot | React.js, Flutter"}, "rel": {"pt": "Joao trabalhou na mesma equipe que João Paulo", "en": "Joao worked on the same team as João Paulo"}, "full": {"pt": "Tive a sorte de iniciar minha carreira como desenvolvedor ao lado do João Paulo. Desde o começo, sempre ficou evidente a competência e a curiosidade dele na resolução de problemas.\n\nO João foi uma peça fundamental na minha evolução profissional. Como colega e amigo, nunca mediu esforços para ajudar ou explicando algo que eu não entendia ou dedicando horas (às vezes o dia inteiro) para resolver um problema junto. Para ele, o importante sempre foi chegar na melhor solução.\n\nRecomendo o João com total confiança para qualquer empresa. Trabalhar com ele é uma experiência que eleva o nível de quem está ao redor.", "en": "I was lucky to start my career as a developer alongside João Paulo. From the start, his competence and curiosity in problem-solving were always evident.\n\nJoão was a fundamental piece in my professional growth. As a colleague and friend, he never held back from helping — whether explaining something I didn't understand or dedicating hours (sometimes all day) to solve a problem together. What always mattered to him was reaching the best solution.\n\nI recommend João with full confidence to any company. Working with him is an experience that elevates everyone around."}}, {"n": "Felipe Baer", "a": "baer.webp", "li": "https://www.linkedin.com/in/flpbaer/?locale=pt", "role": {"pt": "Desenvolvedor Full-Stack | Web, Mobile e PWA", "en": "Full-Stack Developer | Web, Mobile and PWA"}, "rel": {"pt": "Felipe trabalhou com João Paulo, mas em equipes diferentes", "en": "Felipe worked with João Paulo, but on different teams"}, "full": {"pt": "Tive o prazer de trabalhar com o João e posso afirmar, com total convicção, que seu trabalho é excepcional. Acompanhei de perto sua evolução, assim como sua dedicação e vontade constante de aprender e fazer as coisas acontecerem.\n\nSeu papel sempre foi fundamental, tanto na tomada de decisões quanto na construção de soluções, graças ao seu profundo conhecimento e domínio técnico. Trabalhar com o João é, sem dúvida, uma oportunidade valiosa que todos deveriam ter.", "en": "I had the pleasure of working with João and can state, with full conviction, that his work is exceptional. I followed his evolution closely, as well as his dedication and constant drive to learn and make things happen.\n\nHis role was always fundamental, both in decision-making and solution building, thanks to his deep technical knowledge and domain mastery. Working with João is, without a doubt, a valuable opportunity that everyone should have."}}];
 const HEAD = {pt:['Foi peça-chave na construção do backend.','Evoluiu rápido de assistente de TI a desenvolvedor.','Será peça fundamental em qualquer equipe que atuar.','Trabalhar com ele eleva o nível de quem está ao redor.','Seu trabalho é excepcional.'],
   en:['He was a key piece in building the backend.','He grew quickly from IT assistant to developer.','He will be a fundamental piece in any team he works with.','Working with him raises the level of everyone around.','His work is exceptional.']};
@@ -474,7 +491,7 @@ let who = 0;
 const ROLE = { pt: ['Dev Sênior', 'Tech Lead', 'Engenheiro Sênior', 'Dev Full-Stack', 'Dev Full-Stack'], en: ['Senior Developer', 'Tech Lead', 'Senior Engineer', 'Full-Stack Developer', 'Full-Stack Developer'] };
 function renderTesti() {
   const tabs = TESTI.map((x, i) => `<button role="tab" type="button" id="r${i}" aria-controls="q${i}" aria-selected="${i === who}" tabindex="${i === who ? 0 : -1}"><img src="img/avatars/${x.a}" alt="" width="40" height="40" loading="lazy"><span><b>${x.n}</b><small>${ROLE[L][i]}</small></span></button>`).join('');
-  const texts = TESTI.map((x, i) => `<figure role="tabpanel" id="q${i}" aria-labelledby="r${i}"${i === who ? '' : ' hidden'}><h3>“${HEAD[L][i]}”</h3><blockquote>${x.full[L].split('\n\n').map(p => `<p>${p}</p>`).join('')}</blockquote><figcaption><span>${x.rel[L].replace(/João Paulo/, 'João')}</span><a href="${x.li}">${t('Ver perfil no LinkedIn ↗', 'View LinkedIn profile ↗')}</a></figcaption></figure>`).join('');
+  const texts = TESTI.map((x, i) => `<div class="qf" role="tabpanel" id="q${i}" aria-labelledby="r${i}"${i === who ? '' : ' hidden'}><h3>“${HEAD[L][i]}”</h3><blockquote>${x.full[L].split('\n\n').map(p => `<p>${p}</p>`).join('')}</blockquote><div class="qc"><span>${x.rel[L].replace(/João Paulo/, 'João')}</span><a href="${x.li}">${t('Ver perfil no LinkedIn ↗', 'View LinkedIn profile ↗')}</a></div></div>`).join('');
   $('#qs').innerHTML = `<div class="ql" role="tablist" aria-label="${t('Recomendações', 'Recommendations')}">${tabs}</div><div class="qp">${texts}</div>`;
 }
 function openTesti(i, focus) {
@@ -493,7 +510,7 @@ function applyLang() {
   document.title = t('João Paulo Oliveira · Engenheiro backend e Flutter', 'João Paulo Oliveira · Backend and Flutter engineer');
   $$('[data-t]').forEach(el => { if (el.dataset.pt === undefined) el.dataset.pt = el.innerHTML; const en = EN[el.dataset.t]; el.innerHTML = L === 'en' && en !== undefined ? en : el.dataset.pt; });
   $$('[data-cv]').forEach(a => a.href = L === 'en' ? 'cv/cv-en.pdf' : 'cv/cv-pt.pdf');
-  const b = $('#lang'); b.textContent = L === 'en' ? 'PT' : 'EN'; b.setAttribute('aria-label', L === 'en' ? 'Mudar para português' : 'Switch to English');
+  const b = $('#lang'); b.textContent = L === 'en' ? 'PT' : 'EN'; b.setAttribute('aria-label', L === 'en' ? 'PT: mudar para português' : 'EN: switch to English');
   renderTesti();
   if (typeof refresh === 'function') refresh();
 }
@@ -535,7 +552,7 @@ const tabs = $$('#clist button');
 function openTab(i, focus) {
   tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; $('#c' + k).hidden = k !== i; });
   if (focus) tabs[i].focus();
-  if (i === 1) cacheRun(); if (i === 4) rollRun();
+  if (i === 1) cacheRun(); if (i === 4) erpRun(); if (i === 5) rollRun();
   if (window.gsap && !reduce) gsap.fromTo('#c' + i, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'power2.out', overwrite: true, clearProps: 'all' });
 }
 tabs.forEach((t, i) => t.addEventListener('click', () => openTab(i)));
@@ -581,7 +598,7 @@ async function autoplay() {
 }
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); autoplay(); } }, { threshold: .6 }).observe(pipe);
 
-/* caso 6: preço */
+/* caso 7: preço */
 const rules = [
   { id: 'cli', n: ['Desconto do cliente', 'Customer discount'], f: p => p * .92, d: ['−8%', '−8%'] },
   { id: 'com', n: ['Faixa de comissão', 'Commission tier'], f: p => p * .97, d: ['−3%', '−3%'] },
@@ -683,7 +700,40 @@ function failDraw() {
 }
 pick($('#fst'), v => { fNew = v === 'new'; failDraw(); }); pick($('#fk'), v => { fKind = v; failDraw(); }); failDraw();
 
-/* caso 5: rollback em cascata */
+/* caso 5: o mesmo pedido chega ao ERP por arquivo e por fila. Passo: [linha, estado no ERP depois do passo] */
+let eOn = false, eKind = 'dup', eTok = 0, eN = 0; const ARQ = ['arquivo', 'file'], FIL = ['fila', 'queue'], ERP = ['ERP', 'ERP'], SRV = ['serviço', 'service'];
+const ped = (n, v) => [`${n} pedido${n === 1 ? '' : 's'}${v ? ' · ' + v : ''}`, `${n} order${n === 1 ? '' : 's'}${v ? ' · ' + v : ''}`];
+function erpCase() {
+  const one = ped(1, '09:10'), neu = ped(1, '09:20');
+  if (eKind === 'dup') return { exp: one, ok: !!eOn, steps: [
+    [[ARQ, 'chega o pedido, versão 09:10', 'the order arrives, version 09:10', 'in'], ped(0)],
+    [[ERP, 'cria o pedido', 'creates the order'], one],
+    [[FIL, 'sinal voltou: a mesma versão 09:10 chega', 'signal is back: the same 09:10 version arrives', 'in'], one],
+    eOn ? [[ERP, 'versão não é mais nova: descarta', 'version is not newer: discarded', 'ok'], one] : [[ERP, 'cria outro pedido igual', 'creates another identical order', 'wa'], ped(2, '09:10')]] };
+  if (eKind === 'ord') return { exp: neu, ok: !!eOn, steps: [
+    [[FIL, 'chega o pedido editado, versão 09:20', 'the edited order arrives, version 09:20', 'in'], ped(0)],
+    [[ERP, 'cria o pedido', 'creates the order'], neu],
+    [[ARQ, 'chega atrasada a versão 09:10', 'the 09:10 version arrives late', 'in'], neu],
+    eOn ? [[ERP, '09:10 é mais antiga que 09:20: descarta', '09:10 is older than 09:20: discarded', 'ok'], neu] : [[ERP, 'recria com os dados antigos', 'recreates it with the old data', 'wa'], one]] };
+  return { exp: ped(3), ok: !!eOn, steps: [
+    [[ARQ, 'lote com 3 pedidos', 'batch with 3 orders', 'in'], ped(0)],
+    [[ERP, 'cria os pedidos 1 e 2', 'creates orders 1 and 2'], ped(2)],
+    [[SRV, 'cai no meio do lote', 'dies mid-batch', 'wa'], ped(2)],
+    ...(eOn ? [[[SRV, 'volta e pula 1 e 2, já tratados', 'comes back and skips 1 and 2, already handled', 'ok'], ped(2)], [[ERP, 'cria o pedido 3', 'creates order 3', 'ok'], ped(3)]] : [[[SRV, 'volta e recomeça do zero', 'comes back and starts over'], ped(2)], [[ERP, 'cria 1, 2 e 3 de novo', 'creates 1, 2 and 3 again', 'wa'], ped(5)]])] };
+}
+function erpDraw(n) {
+  const c = erpCase(), end = n === c.steps.length;
+  $('#ecur').textContent = N(n ? c.steps[n - 1][1] : ped(0)); $('#eexp').textContent = N(c.exp);
+  $('#ecur').parentNode.className = end ? (c.ok ? 'good' : 'bad') : '';
+  $('#etl').innerHTML = c.steps.slice(0, n).map(x => tlRow(x[0])).join('');
+  $('#eres').innerHTML = !end ? '&nbsp;' : c.ok ? good('ERP correto.', 'ERP is correct.') + { dup: t('Mandar de novo é seguro.', 'Sending it again is safe.'), ord: t('Vale a última edição, não a última chegada.', 'The last edit wins, not the last arrival.'), lote: t('O lote termina sem repetir ninguém.', 'The batch finishes without repeating any order.') }[eKind] : { dup: bad('Pedido em dobro.', 'Duplicate order.') + t('O cliente receberia duas entregas.', 'The customer would get two deliveries.'), ord: bad('A edição foi perdida.', 'The edit was lost.') + t('O ERP ficou com a versão antiga.', 'The ERP kept the old version.'), lote: bad('Dois pedidos repetidos.', 'Two repeated orders.') + t('Reprocessar o lote criou tudo outra vez.', 'Reprocessing the batch created everything again.') }[eKind];
+}
+function erpReset() { eTok++; eN = 0; chips($('#est'), [['0', 'Sem checagem', 'No check'], ['1', 'Com checagem', 'With the check']], eOn ? '1' : '0'); chips($('#ek'), [['dup', 'Chega duas vezes', 'Arrives twice'], ['ord', 'Fora de ordem', 'Out of order'], ['lote', 'Queda no meio do lote', 'Crash mid-batch']], eKind); erpDraw(0); }
+async function erpRun() { const k = ++eTok; for (eN = 0; eN <= erpCase().steps.length; eN++) { erpDraw(eN); await wait(750); if (k !== eTok) return; } }
+pick($('#est'), v => { eOn = v === '1'; erpReset(); erpRun(); }); pick($('#ek'), v => { eKind = v; erpReset(); erpRun(); });
+$('#erun').addEventListener('click', erpRun); erpReset();
+
+/* caso 6: rollback em cascata */
 let rCool = false, rExt = true, rTok = 0, rN = 0; const JOB = ['jobs', 'jobs'], RB = ['rollback', 'rollback'];
 function rollSteps() { // [linha, versão atual]
   const f = v => [JOB, `v${v} falhou 3 vezes seguidas`, `v${v} failed 3 times in a row`, 'wa'];
@@ -705,14 +755,15 @@ $('#rrun').addEventListener('click', rollRun); rollReset();
 
 /* ---------- projetos ---------- */
 const projects = [
-  { g:'back', img:'segalas-ecommerce.jpg', slug:'backend-ecommerce', t:['Um backend para quatro aplicativos','One backend for four apps'], d:['Monolito Spring Boot multi-tenant que serve loja B2B, painel admin, onboarding e app de vendas.','Multi-tenant Spring Boot monolith serving the B2B store, admin panel, onboarding and sales app.'] },
-  { g:'back', img:'integration-platform.jpg', slug:'integracao-erp', t:['Integração com ERP legado','Legacy ERP integration'], d:['Client on-premise, middleware com fila e orquestrador entre o ERP Oracle e a nuvem.','On-premise client, queue-based middleware and orchestrator between the Oracle ERP and the cloud.'] },
+  { g:'back', dg:1, slug:'backend-ecommerce', t:['Um backend para quatro aplicativos','One backend for four apps'], d:['Monolito Spring Boot multi-tenant que serve loja B2B, painel admin, onboarding e app de vendas.','Multi-tenant Spring Boot monolith serving the B2B store, admin panel, onboarding and sales app.'] },
+  { g:'back', dg:1, slug:'integracao-erp', t:['Integração com ERP legado','Legacy ERP integration'], d:['Client on-premise, middleware com fila e orquestrador entre o ERP Oracle e a nuvem.','On-premise client, queue-based middleware and orchestrator between the Oracle ERP and the cloud.'] },
   { g:'flutter', img:'salesforce-mobile.jpg', slug:'app-vendas', t:['App de vendas offline-first','Offline-first sales app'], d:['Preço calculado no aparelho, sincronização em segundo plano e leitor de código de barras.','On-device pricing, background sync and a barcode scanner.'] },
-  { g:'back', img:'offline-integrator.jpg', slug:'api-sync', t:['Integrador do app offline','Offline app integrator'], d:['Jobs em duas fases, CDC e BULK, versionamento com rollback e configs no DynamoDB.','Two-phase jobs, CDC and BULK, versioning with rollback and configs in DynamoDB.'] },
-  { g:'flutter', img:'register-flow.jpg', slug:'app-cadastro', t:['Cadastro de clientes em etapas','Multi-step customer onboarding'], d:['Onboarding com upload de documentos e geocoding.','Onboarding with document upload and geocoding.'] },
-  { g:'back', img:'infra-terraform.jpg', slug:'infra-aws', t:['AWS versionada em Terraform','AWS as code with Terraform'], d:['Boa parte do ecossistema em quatro ambientes, sem clique no console.','Most of the ecosystem across four environments, no console clicks.'] },
+  { g:'back', dg:1, slug:'api-sync', t:['Integrador do app offline','Offline app integrator'], d:['Jobs em duas fases, CDC e BULK, versionamento com rollback e configs no DynamoDB.','Two-phase jobs, CDC and BULK, versioning with rollback and configs in DynamoDB.'] },
+  { g:'flutter', img:'register-flow.jpg', pos:'50% 12%', slug:'app-cadastro', t:['Cadastro de clientes em etapas','Multi-step customer onboarding'], d:['Onboarding com upload de documentos e geocoding.','Onboarding with document upload and geocoding.'] },
+  { g:'back', dg:1, slug:'infra-aws', t:['AWS versionada em Terraform','AWS as code with Terraform'], d:['Boa parte do ecossistema em homologação e produção, sem clique no console.','Most of the ecosystem across staging and production, no console clicks.'] },
   { g:'web', img:'backoffice.jpg', slug:'painel-admin', t:['Painel admin com assistente de IA','Admin panel with an AI assistant'], d:['Next.js 16, Server Components e Vercel AI SDK.','Next.js 16, Server Components and the Vercel AI SDK.'] },
   { g:'web', img:'ecommerce-front.jpg', slug:'loja-b2b', t:['Loja B2B white-label','White-label B2B store'], d:['SPA React + Vite multi-tenant para clientes e representantes.','Multi-tenant React + Vite SPA for customers and sales reps.'] },
+  { g:'pessoal', img:'gbpericias.jpg', t:['GB Perícias','GB Perícias'], d:['Site de um escritório de cálculos trabalhistas, com pedido de orçamento pelo WhatsApp.','Website for a labor-law calculation practice, with quote requests via WhatsApp.'], url:'https://www.gbpericias.com.br/', go:['Visitar site ↗','Visit website ↗'] },
   { g:'pessoal', img:'nossomes.jpg', t:['Nosso Mês','Nosso Mês'], d:['As finanças do casal num lugar só.','A couple\'s finances in one place.'], url:'https://nossomes.jopes.com.br/?demo=exemplo' },
   { g:'pessoal', img:'commitclock.jpg', slug:'commitclock', t:['CommitClock','CommitClock'], d:['Foto do cartão ponto vira lançamentos no Clockify.','A timesheet photo becomes Clockify entries.'] },
   { g:'pessoal', img:'kira-semi-joias.jpg', slug:'kira-semi-joias', t:['Kira Semi Joias','Kira Semi Joias'], d:['Loja Next.js com checkout pelo WhatsApp.','Next.js store with WhatsApp checkout.'] },
@@ -721,7 +772,7 @@ const KIND = { back: ['Backend', 'Backend'], flutter: ['Flutter', 'Flutter'], we
 function drawProjects() {
   $('#pgrid').innerHTML = projects.map((p, i) => {
     const href = p.url || `jornal.html?lang=${L}#/materia/${p.slug}`; // sem url própria, abre a matéria no jornal
-    return `<a class="pc" href="${href}" data-g="${p.g}" data-i="${i}"><div class="im"><img src="img/${p.img}" alt="" loading="lazy"></div><div class="mt"><span class="ty">${N(KIND[p.g])}</span><h3>${N(p.t)}</h3><p>${N(p.d)}</p><span class="go">${p.url ? t('Abrir demonstração ↗', 'Open demo ↗') : t('Ver detalhes →', 'See details →')}</span></div></a>`;
+    return `<a class="pc" href="${href}" data-g="${p.g}" data-i="${i}"><div class="im"><img src="img/${p.dg ? `diagramas/${p.slug}.${L}.svg` : p.img}" alt=""${p.pos ? ` style="object-position:${p.pos}"` : ''} loading="lazy"></div><div class="mt"><span class="ty">${N(KIND[p.g])}</span><h3>${N(p.t)}</h3><p>${N(p.d)}</p><span class="go">${p.go ? N(p.go) : p.url ? t('Abrir demonstração ↗', 'Open demo ↗') : t('Ver detalhes →', 'See details →')}</span></div></a>`;
   }).join('');
 }
 drawProjects();
@@ -743,7 +794,7 @@ show();
 /* ---------- stack com prova ---------- */
 const STACK = [
   [['Backend','Backend'], [
-    ['java','Java 21',['1.070 commits','1,070 commits']],
+    ['java',['Java 17 e 21','Java 17 and 21'],['1.070 commits','1,070 commits']],
     ['spring','Spring Boot',['API principal e integrador','main API and integrator']],
     ['hibernate','JPA / Hibernate',['182 commits em entidades','182 commits on entities']],
     ['junit','JUnit',['1.005 commits com teste','1,005 commits with tests']] ]],
@@ -757,7 +808,7 @@ const STACK = [
     ['redis','Redis',['33 commits · caso 2','33 commits · case 2']] ]],
   [['Cloud','Cloud'], [
     ['aws','AWS',['SQS, ECS, Lambda, S3 e DynamoDB · caso 1','SQS, ECS, Lambda, S3 and DynamoDB · case 1']],
-    ['terraform','Terraform',['4 ambientes versionados','4 versioned environments']],
+    ['terraform','Terraform',['homologação e produção versionadas','staging and production as code']],
     ['docker','Docker',['serviços em contêiner','containerized services']] ]],
   [['Qualidade','Quality'], [
     ['githubactions','GitHub Actions',['CI dos testes','test CI']],
@@ -766,12 +817,12 @@ const STACK = [
     ['sentry','Sentry',['erros do app Flutter','Flutter app errors']] ]],
 ];
 function drawStack() {
-  $('#sk').innerHTML = STACK.map(([g, items]) => `<div class="skg"><h3>${N(g)}</h3><div class="skl">${items.map(([ic, n, e]) => `<div class="ski"><img src="img/stack/${ic}.svg" alt="" width="30" height="30" loading="lazy"><span><b>${n}</b><small>${N(e)}</small></span></div>`).join('')}</div></div>`).join('');
+  $('#sk').innerHTML = STACK.map(([g, items]) => `<div class="skg"><h3>${N(g)}</h3><div class="skl">${items.map(([ic, n, e]) => `<div class="ski"><img src="img/stack/${ic}.svg" alt="" width="30" height="30" loading="lazy"><span><b>${Array.isArray(n) ? N(n) : n}</b><small>${N(e)}</small></span></div>`).join('')}</div></div>`).join('');
 }
 drawStack();
 
 /* ---------- troca de idioma: redesenha o que é gerado ---------- */
-function refresh() { drawStack(); $('#sigl').textContent = sigText(); drawRules(); price(); cacheReset(); cdcDraw(); failDraw(); rollReset(); drawProjects(); drawFlt(); show(); }
+function refresh() { drawStack(); $('#sigl').textContent = sigText(); drawRules(); price(); cacheReset(); cdcDraw(); failDraw(); erpReset(); rollReset(); drawProjects(); drawFlt(); show(); }
 applyLang();
 
 /* ---------- contato ---------- */

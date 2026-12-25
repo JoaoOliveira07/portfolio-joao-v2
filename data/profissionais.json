@@ -279,14 +279,14 @@
     "type": "professional",
     "year": 2025,
     "title": { "pt": "Infraestrutura AWS como Código", "en": "AWS Infrastructure as Code" },
-    "subtitle": { "pt": "Terraform versionando a infraestrutura do ecossistema em vários ambientes", "en": "Terraform versioning the ecosystem's infrastructure across several environments" },
-    "description": { "pt": "Infraestrutura como código na AWS: Lambdas, API Gateway, RDS, S3, VPC, Parameter Store e ECR, em ambientes de teste, homologação e produção, com state remoto e pipelines de CI/CD.", "en": "Infrastructure as code on AWS: Lambdas, API Gateway, RDS, S3, VPC, Parameter Store and ECR, across test, staging and production environments, with remote state and CI/CD pipelines." },
+    "subtitle": { "pt": "Terraform versionando a infraestrutura do ecossistema em homologação e produção", "en": "Terraform versioning the ecosystem's infrastructure across staging and production" },
+    "description": { "pt": "Infraestrutura como código na AWS: Lambdas, API Gateway, RDS, S3, VPC, Parameter Store e ECR, em ambientes de homologação e produção, com state remoto e pipelines de CI/CD.", "en": "Infrastructure as code on AWS: Lambdas, API Gateway, RDS, S3, VPC, Parameter Store and ECR, across staging and production environments, with remote state and CI/CD pipelines." },
     "problem": { "pt": "Recursos criados à mão no console são difíceis de auditar, de repetir em outro ambiente e de desfazer.", "en": "Resources created by hand in the console are hard to audit, repeat in another environment or roll back." },
     "solution": { "pt": "Tudo descrito em Terraform, revisado por pull request e aplicado por pipeline.", "en": "Everything described in Terraform, reviewed through pull requests and applied by a pipeline." },
     "role": { "pt": "Contribuição contínua em provisionamento, módulos e ajustes de permissões", "en": "Continuous contribution to provisioning, modules and permission tweaks" },
     "highlights": {
-      "pt": ["Módulos reutilizáveis para Lambda, API Gateway, RDS, S3, VPC e ECR", "Vários ambientes isolados", "State remoto no S3", "Convenções de nomes que facilitam encontrar cada recurso", "Permissões seguindo o princípio do menor privilégio", "Plan e apply automatizados no GitHub Actions"],
-      "en": ["Reusable modules for Lambda, API Gateway, RDS, S3, VPC and ECR", "Several isolated environments", "Remote state in S3", "Naming conventions that make every resource easy to find", "Permissions following least privilege", "Automated plan and apply in GitHub Actions"]
+      "pt": ["Módulos reutilizáveis para Lambda, API Gateway, RDS, S3, VPC e ECR", "Homologação e produção isoladas", "State remoto no S3", "Convenções de nomes que facilitam encontrar cada recurso", "Permissões seguindo o princípio do menor privilégio", "Plan e apply automatizados no GitHub Actions"],
+      "en": ["Reusable modules for Lambda, API Gateway, RDS, S3, VPC and ECR", "Isolated staging and production", "Remote state in S3", "Naming conventions that make every resource easy to find", "Permissions following least privilege", "Automated plan and apply in GitHub Actions"]
     },
     "technicalDecisions": {
       "pt": ["Módulos em vez de copiar e colar entre ambientes", "Pipeline aplicando mudanças, nunca uma pessoa no console", "Histórico do Git como trilha de auditoria"],
@@ -297,12 +297,12 @@
       "en": ["Bringing existing resources into code", "Changing permissions without taking services down", "Keeping environments similar without being identical"]
     },
     "results": {
-      "pt": ["Infraestrutura auditável pelo Git", "Provisionamento reproduzível do teste à produção", "Rollback rápido revertendo um pull request"],
-      "en": ["Infrastructure auditable through Git", "Reproducible provisioning from test to production", "Fast rollback by reverting a pull request"]
+      "pt": ["Infraestrutura auditável pelo Git", "Provisionamento reproduzível da homologação à produção", "Rollback rápido revertendo um pull request"],
+      "en": ["Infrastructure auditable through Git", "Reproducible provisioning from staging to production", "Fast rollback by reverting a pull request"]
     },
     "techStack": ["Terraform", "AWS Lambda", "AWS API Gateway", "AWS RDS", "AWS S3", "AWS VPC", "AWS SSM", "AWS ECR", "GitHub Actions"],
     "diagram": {
-      "groups": [{ "label": { "pt": "AWS · teste / homologação / produção", "en": "AWS · test / staging / production" }, "x": 20, "y": 262, "w": 600, "h": 118 }],
+      "groups": [{ "label": { "pt": "AWS · homologação / produção", "en": "AWS · staging / production" }, "x": 20, "y": 262, "w": 600, "h": 118 }],
       "nodes": [
         { "id": "pr", "label": "Pull request", "sub": { "pt": "revisão de código", "en": "code review" }, "x": 105, "y": 85 },
         { "id": "ci", "label": "GitHub Actions", "sub": "plan · apply", "x": 320, "y": 85, "w": 170 },

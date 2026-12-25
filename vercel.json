@@ -9,7 +9,7 @@
     },
     {
       "source": "/en",
-      "destination": "/jornal.html?lang=en",
+      "destination": "/?lang=en",
       "permanent": false
     },
     {

@@ -11,12 +11,13 @@ Inclui o **JOPES.EXE** (o currículo como jogo 3D) em [`rpg/`](rpg/).
 ## Página inicial nova (dez/2026)
 
 A página inicial (`index.html`) é o portfólio profissional, em português e inglês (botão PT/EN no menu, `?lang=en`
-ou o idioma do navegador; a escolha fica salva). Tem casos técnicos com seis demos, experiência, stack, projetos e as
+ou o idioma do navegador; a escolha fica salva). Tem casos técnicos com sete demos, experiência, stack, projetos e as
 cinco recomendações completas. Textos fixos: atributo `data-t` no HTML, com a versão em inglês no objeto `EN` do
 `<script>`. Textos gerados: pares `[pt, en]` nas listas `projects`, `rules`, `items` e `S.quips`. As recomendações
 vêm de `data/edicao.json` (copiadas para `TESTI`). O jornal continua em `jornal.html`.
 
-Cada projeto abre a matéria do jornal pelo `slug` (ou a `url`, se tiver). Logo: `img/logo.svg` (também em `favicon.ico` e
+Cada projeto abre a matéria do jornal pelo `slug` (ou a `url`, se tiver). Projetos com `dg:1` usam o diagrama
+`img/diagramas/<slug>.<pt|en>.svg`, gerado a partir de `data/profissionais.json` com `node tools/gerar-diagramas.js`. Logo: `img/logo.svg` (também em `favicon.ico` e
 `apple-touch-icon.png`). A prévia de compartilhamento é `img/og-portfolio.jpg`, capturada de `tools/og-portfolio.html` em 1200×630.
 
 ## Rodar localmente
@@ -70,7 +71,7 @@ npx @gltf-transform/cli meshopt modelo.glb modelo.glb --level medium
 
 No ar em **https://www.jopes.com.br**, pela Vercel (projeto ligado a este repositório: cada push na `main` publica).
 O `vercel.json` marca o site como estático (sem build) e redireciona os endereços do portfólio antigo
-(`/en`, `/pt/about`, `/pt/projects/...`) para as seções do jornal.
+(`/pt/about`, `/pt/projects/...`) para as seções do jornal; `/en` abre a página inicial em inglês.
 
 Se o endereço mudar, atualize `og:url`, `og:image` e `canonical` no `index.html` e o link em `tools/cv.html`.
 

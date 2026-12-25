@@ -230,11 +230,28 @@ const engine = new Engine(GODOT_CONFIG);
     return;
   }
 
+  // Para cada material o motor compila uma versão "completa" do shader, com luz de
+  // área e mapa de luz, que esta cidade nunca usa. Era 3,5 s cada no Windows.
+  // Aqui essa versão sai enxuta; as que aparecem na tela não mudam.
+  {
+    const G = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+    if (G) {
+      const set = G.shaderSource;
+      const off = ['LIGHTMAP', 'LIGHT_DIRECTIONAL', 'LIGHT_AREA', 'LIGHT_OMNI', 'LIGHT_SPOT'].map((k) => '\n#define DISABLE_' + k).join('');
+      G.shaderSource = function (sh, s) {
+        if (s.startsWith('#version 300 es') && s.includes('#define BASE_PASS') && !s.includes('#define DISABLE_LIGHT_AREA') && !s.includes('#define MODE_')) {
+          const i = s.indexOf('\n'); s = s.slice(0, i) + off + s.slice(i);
+        }
+        return set.call(this, sh, s);
+      };
+    }
+  }
+
   // Compila os shaders do jogo em paralelo, fora da linha principal, enquanto o
   // resto baixa. Quando o jogo pede cada um, o navegador já tem o resultado pronto.
   // No Windows cada shader leva quase 1 s; em fila, era isso que segurava a abertura.
   window.p3dShaders = -1; // -1 = não atrapalha o jogo; 0..100 = progresso
-  (async function () {
+  window.p3dShadersDone = (async function () {
     try {
       const gl = document.createElement('canvas').getContext('webgl2', { powerPreference: 'high-performance' });
       const par = gl && gl.getExtension('KHR_parallel_shader_compile');
@@ -268,17 +285,21 @@ const engine = new Engine(GODOT_CONFIG);
           if (e[2]) gl.transformFeedbackVaryings(p, e[2][0], e[2][1]);
           gl.linkProgram(p); run.push(p);
         }
+        if (!window.p3dEngineOn) { const q = done / d.pr.length; stage.textContent = `Preparando os gráficos… ${Math.round(q * 100)}%`; setPct(q * 55); }
         window.p3dShaders = done >= d.day ? 100 : Math.min(99, Math.floor(done / d.day * 100));
         if (run.length || next < d.pr.length) setTimeout(step, 30);
-        else { window.p3dNight = 1; window.p3dShadersMs = Math.round(performance.now()); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+        else { window.p3dNight = 1; window.p3dShadersMs = Math.round(performance.now()); window.p3dShadersOk(); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
       };
-      gl.canvas.addEventListener('webglcontextlost', () => { if (window.p3dShaders < 100) window.p3dShaders = -1; window.p3dNight = 1; });
-      step();
+      gl.canvas.addEventListener('webglcontextlost', () => { if (window.p3dShaders < 100) window.p3dShaders = -1; window.p3dNight = 1; window.p3dShadersOk(); });
+      await new Promise((ok) => { window.p3dShadersOk = ok; step(); });
     } catch (e) { console.warn('[cidade] pré-compilação ignorada:', e); window.p3dShaders = -1; window.p3dNight = 1; }
   }());
 
   const mb = (b) => (b / 1048576).toFixed(0);
-  engine.startGame({
+  // baixa em paralelo com a compilação; o motor só liga depois, para não disputarem a placa
+  const pre = ['index.wasm', 'index.pck'].map((u) => fetch(u).then((r) => r.arrayBuffer()).catch(() => 0));
+  const limit = new Promise((ok) => setTimeout(ok, 75000));
+  Promise.race([Promise.all([window.p3dShadersDone, ...pre]), limit]).then(() => { window.p3dEngineOn = true; return engine.startGame({
     onProgress: function (current, total) {
       if (current > 0 && total > 0) {
         setPct(current / total * 70);
@@ -288,7 +309,7 @@ const engine = new Engine(GODOT_CONFIG);
         stage.textContent = 'Baixando a cidade…';
       }
     },
-  }).then(() => { stage.textContent = 'Montando a cidade…'; setPct(72); }, fail);
+  }); }).then(() => { stage.textContent = 'Montando a cidade…'; setPct(72); }, fail);
 }());
 </script>
 </body>
